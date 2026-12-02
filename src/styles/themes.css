@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Dark Theme Override — Doloris (Ave Mujica Gothic Masquerade)
+   Restores the exact velvet abyss, antique gold, and crimson palette.
+   ========================================================================== */
+
+html[data-persona='doloris'] {
+  /* Surfaces */
+  --uika-bg: #07050a;
+  --uika-surface: #140f1d;
+  --uika-bg-subtle: #110c18;
+  --uika-card: #140f1d;
+  --uika-card-hover: #1d152b;
+  --uika-glass: rgba(9, 7, 14, 0.92);
+  --uika-stage-bg: radial-gradient(circle at 50% 45%, #231c35 0%, #0c0914 85%);
+  --uika-portrait-bg: radial-gradient(ellipse at 50% 25%, #2a1b38 0%, #100b16 68%, #07050a 100%);
+
+  /* Text Hierarchy */
+  --uika-text: #ede6d6;
+  --uika-text-soft: #c2b8aa;
+  --uika-text-muted: #9e9385;
+
+  /* Borders & Accents */
+  --uika-accent: #d4af6a;
+  --uika-accent-strong: #f3dc99;
+  --uika-accent-dim: #7e6335;
+  --uika-accent-soft: rgba(212, 175, 106, 0.16);
+  --uika-secondary: #7b182c;
+  --uika-secondary-glow: #b32441;
+  --uika-secondary-soft: rgba(123, 24, 44, 0.28);
+  --uika-border: rgba(212, 175, 106, 0.34);
+  --uika-border-subtle: rgba(212, 175, 106, 0.2);
+  --uika-gold-glow: rgba(212, 175, 106, 0.24);
+
+  /* Semantic Status */
+  --uika-status-ok-bg: rgba(46, 204, 113, 0.16);
+  --uika-status-ok-text: #56e393;
+  --uika-status-warn-bg: rgba(212, 175, 106, 0.18);
+  --uika-status-warn-text: #f3dc99;
+  --uika-status-info-bg: rgba(155, 89, 182, 0.18);
+  --uika-status-info-text: #d3a6f2;
+  --uika-danger: #ff7666;
+
+  /* Elevation & Gradients */
+  --uika-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --uika-shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.72);
+  --uika-codename-grad: linear-gradient(180deg, #fff6df 0%, #d4af6a 55%, #8f6c32 100%);
+  --uika-quote-bg: linear-gradient(90deg, rgba(123, 24, 44, 0.26) 0%, rgba(17, 12, 24, 0.65) 100%);
+  --uika-btn-primary-bg: linear-gradient(135deg, #7b182c 0%, #2b1825 100%);
+  --uika-backdrop-glow: radial-gradient(circle at 50% 10%, rgba(92, 43, 105, 0.24) 0%, transparent 55%),
+    radial-gradient(circle at 85% 60%, rgba(123, 24, 44, 0.14) 0%, transparent 50%);
+}

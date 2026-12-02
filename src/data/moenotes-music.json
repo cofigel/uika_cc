@@ -1,0 +1,2394 @@
+[
+  {
+    "id": 100026,
+    "musicType": "cover",
+    "title": {
+      "zh-CN": "Ave Mujica",
+      "zh-TW": "Ave Mujica",
+      "ja": "Ave Mujica",
+      "en": "Ave Mujica"
+    },
+    "lyricist": {
+      "zh-CN": "上松範康（Elements Garden）、織田あすか（Elements Garden）",
+      "zh-TW": "上松範康（Elements Garden）、織田あすか（Elements Garden）",
+      "ja": "上松範康（Elements Garden）、織田あすか（Elements Garden）",
+      "en": "Noriyasu Agematsu (Elements Garden), Asuka Oda (Elements Garden)"
+    },
+    "composer": {
+      "zh-CN": "上松範康（Elements Garden）",
+      "zh-TW": "上松範康（Elements Garden）",
+      "ja": "上松範康（Elements Garden）",
+      "en": "Noriyasu Agematsu (Elements Garden)"
+    },
+    "arranger": {
+      "zh-CN": "藤間仁（Elements Garden）",
+      "zh-TW": "藤間仁（Elements Garden）",
+      "ja": "藤間仁（Elements Garden）",
+      "en": "Hitoshi Fujima (Elements Garden)"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": true,
+    "jacketAssetName": "jkt_002_100026",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100026/jkt_002_100026.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_AveMujica_short/A_AveMujica_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_AveMujica/A_AveMujica.m4a",
+    "charts": {
+      "easy": {
+        "level": 8,
+        "notes": 257
+      },
+      "normal": {
+        "level": 13,
+        "notes": 575
+      },
+      "hard": {
+        "level": 21,
+        "notes": 766
+      },
+      "expert": {
+        "level": 27.5,
+        "notes": 1018
+      }
+    }
+  },
+  {
+    "id": 100027,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "KiLLKiSS",
+      "zh-TW": "KiLLKiSS",
+      "ja": "KiLLKiSS",
+      "en": "KiLLKiSS"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "長谷川大介(SUPA LOVE)、Diggy-MO’",
+      "zh-TW": "長谷川大介(SUPA LOVE)、Diggy-MO’",
+      "ja": "長谷川大介(SUPA LOVE)、Diggy-MO’",
+      "en": "Daisuke Hasegawa (SUPA LOVE), Diggy-MO’"
+    },
+    "arranger": {
+      "zh-CN": "長谷川大介(SUPA LOVE)",
+      "zh-TW": "長谷川大介(SUPA LOVE)",
+      "ja": "長谷川大介(SUPA LOVE)",
+      "en": "Daisuke Hasegawa (SUPA LOVE)"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": true,
+    "jacketAssetName": "jkt_002_100027",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100027/jkt_002_100027.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_KiLLKiSS_short/A_KiLLKiSS_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_KiLLKiSS/A_KiLLKiSS.m4a",
+    "charts": {
+      "easy": {
+        "level": 8,
+        "notes": 339
+      },
+      "normal": {
+        "level": 13,
+        "notes": 497
+      },
+      "hard": {
+        "level": 21,
+        "notes": 647
+      },
+      "expert": {
+        "level": 28,
+        "notes": 749
+      }
+    }
+  },
+  {
+    "id": 100028,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "Imprisoned XII",
+      "zh-TW": "Imprisoned XII",
+      "ja": "Imprisoned XII",
+      "en": "Imprisoned XII"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "松坂康司(SUPA LOVE)、Diggy-MO’",
+      "zh-TW": "松坂康司(SUPA LOVE)、Diggy-MO’",
+      "ja": "松坂康司(SUPA LOVE)、Diggy-MO’",
+      "en": "Koji Matsuzaka (SUPA LOVE), Diggy-MO’"
+    },
+    "arranger": {
+      "zh-CN": "松坂康司(SUPA LOVE)",
+      "zh-TW": "松坂康司(SUPA LOVE)",
+      "ja": "松坂康司(SUPA LOVE)",
+      "en": "Koji Matsuzaka (SUPA LOVE)"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": false,
+    "jacketAssetName": "jkt_002_100028",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100028/jkt_002_100028.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Imprisoned12_short/A_Imprisoned12_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Imprisoned12/A_Imprisoned12.m4a",
+    "charts": {
+      "easy": {
+        "level": 7,
+        "notes": 307
+      },
+      "normal": {
+        "level": 12,
+        "notes": 410
+      },
+      "hard": {
+        "level": 17,
+        "notes": 520
+      },
+      "expert": {
+        "level": 22,
+        "notes": 536
+      }
+    }
+  },
+  {
+    "id": 100029,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "Crucifix X",
+      "zh-TW": "Crucifix X",
+      "ja": "Crucifix X",
+      "en": "Crucifix X"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "o-saka(SUPA LOVE)、Diggy-MO’",
+      "zh-TW": "o-saka(SUPA LOVE)、Diggy-MO’",
+      "ja": "o-saka(SUPA LOVE)、Diggy-MO’",
+      "en": "o-saka (SUPA LOVE), Diggy-MO’"
+    },
+    "arranger": {
+      "zh-CN": "o-saka(SUPA LOVE)",
+      "zh-TW": "o-saka(SUPA LOVE)",
+      "ja": "o-saka(SUPA LOVE)",
+      "en": "o-saka (SUPA LOVE)"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": false,
+    "jacketAssetName": "jkt_002_100029",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100029/jkt_002_100029.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_CrucifixX_short/A_CrucifixX_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_CrucifixX/A_CrucifixX.m4a",
+    "charts": {
+      "easy": {
+        "level": 8,
+        "notes": 188
+      },
+      "normal": {
+        "level": 11,
+        "notes": 289
+      },
+      "hard": {
+        "level": 16,
+        "notes": 422
+      },
+      "expert": {
+        "level": 23,
+        "notes": 626
+      }
+    }
+  },
+  {
+    "id": 100030,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "八芒星之舞",
+      "zh-TW": "八芒星之舞",
+      "ja": "八芒星ダンス",
+      "en": "Octagram Dance"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "あらケン(SUPA LOVE)、Diggy-MO’",
+      "zh-TW": "あらケン(SUPA LOVE)、Diggy-MO’",
+      "ja": "あらケン(SUPA LOVE)、Diggy-MO’",
+      "en": "araken (SUPA LOVE), Diggy-MO’"
+    },
+    "arranger": {
+      "zh-CN": "あらケン(SUPA LOVE)",
+      "zh-TW": "あらケン(SUPA LOVE)",
+      "ja": "あらケン(SUPA LOVE)",
+      "en": "araken (SUPA LOVE)"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": false,
+    "jacketAssetName": "jkt_002_100030",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100030/jkt_002_100030.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_HachibouseiDance_short/A_HachibouseiDance_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_HachibouseiDance/A_HachibouseiDance.m4a",
+    "charts": {
+      "easy": {
+        "level": 7,
+        "notes": 156
+      },
+      "normal": {
+        "level": 15,
+        "notes": 291
+      },
+      "hard": {
+        "level": 17,
+        "notes": 531
+      },
+      "expert": {
+        "level": 26.5,
+        "notes": 723
+      }
+    }
+  },
+  {
+    "id": 100031,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "颜",
+      "zh-TW": "顏",
+      "ja": "顔",
+      "en": "Alter Ego"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "木下龍平(SUPA LOVE)、Diggy-MO’",
+      "zh-TW": "木下龍平(SUPA LOVE)、Diggy-MO’",
+      "ja": "木下龍平(SUPA LOVE)、Diggy-MO’",
+      "en": "Ryuhei Kinoshita (SUPA LOVE), Diggy-MO’"
+    },
+    "arranger": {
+      "zh-CN": "木下龍平(SUPA LOVE)",
+      "zh-TW": "木下龍平(SUPA LOVE)",
+      "ja": "木下龍平(SUPA LOVE)",
+      "en": "Ryuhei Kinoshita (SUPA LOVE)"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": true,
+    "jacketAssetName": "jkt_002_100031",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100031/jkt_002_100031.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Kao_short/A_Kao_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Kao/A_Kao.m4a",
+    "charts": {
+      "easy": {
+        "level": 7,
+        "notes": 265
+      },
+      "normal": {
+        "level": 11,
+        "notes": 382
+      },
+      "hard": {
+        "level": 17,
+        "notes": 538
+      },
+      "expert": {
+        "level": 24,
+        "notes": 767
+      }
+    }
+  },
+  {
+    "id": 100032,
+    "musicType": "cover",
+    "title": {
+      "zh-CN": "天球的Música",
+      "zh-TW": "天球的Música",
+      "ja": "天球(そら)のMúsica",
+      "en": "Musica Caelestis"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "高橋涼(SUPA LOVE)、Diggy-MO’",
+      "zh-TW": "高橋涼(SUPA LOVE)、Diggy-MO’",
+      "ja": "高橋涼(SUPA LOVE)、Diggy-MO’",
+      "en": "Ryo Takahashi (SUPA LOVE), Diggy-MO’"
+    },
+    "arranger": {
+      "zh-CN": "高橋涼(SUPA LOVE)",
+      "zh-TW": "高橋涼(SUPA LOVE)",
+      "ja": "高橋涼(SUPA LOVE)",
+      "en": "Ryo Takahashi (SUPA LOVE)"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": false,
+    "jacketAssetName": "jkt_002_100032",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100032/jkt_002_100032.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_SoranoMusica_short/A_SoranoMusica_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_SoranoMusica/A_SoranoMusica.m4a",
+    "charts": {
+      "easy": {
+        "level": 7.5,
+        "notes": 549
+      },
+      "normal": {
+        "level": 15,
+        "notes": 663
+      },
+      "hard": {
+        "level": 18,
+        "notes": 1022
+      },
+      "expert": {
+        "level": 25.5,
+        "notes": 1229
+      }
+    }
+  },
+  {
+    "id": 100033,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "Symbol I : △",
+      "zh-TW": "Symbol I : △",
+      "ja": "Symbol I : △",
+      "en": "Symbol I : △"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "長谷川大介(SUPA LOVE)、Diggy-MO’",
+      "zh-TW": "長谷川大介(SUPA LOVE)、Diggy-MO’",
+      "ja": "長谷川大介(SUPA LOVE)、Diggy-MO’",
+      "en": "Daisuke Hasegawa (SUPA LOVE), Diggy-MO’"
+    },
+    "arranger": {
+      "zh-CN": "長谷川大介(SUPA LOVE)",
+      "zh-TW": "長谷川大介(SUPA LOVE)",
+      "ja": "長谷川大介(SUPA LOVE)",
+      "en": "Daisuke Hasegawa (SUPA LOVE)"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": false,
+    "jacketAssetName": "jkt_002_100033",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100033/jkt_002_100033.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Symbol1_short/A_Symbol1_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Symbol1/A_Symbol1.m4a",
+    "charts": {
+      "easy": {
+        "level": 8,
+        "notes": 538
+      },
+      "normal": {
+        "level": 13,
+        "notes": 885
+      },
+      "hard": {
+        "level": 19,
+        "notes": 1023
+      },
+      "expert": {
+        "level": 26,
+        "notes": 1227
+      }
+    }
+  },
+  {
+    "id": 100034,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "Symbol II : 🜁",
+      "zh-TW": "Symbol II : 🜁",
+      "ja": "Symbol II : 🜁",
+      "en": "Symbol II : 🜁"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "高橋涼(SUPA LOVE)",
+      "zh-TW": "高橋涼(SUPA LOVE)",
+      "ja": "高橋涼(SUPA LOVE)",
+      "en": "Ryo Takahashi (SUPA LOVE)"
+    },
+    "arranger": {
+      "zh-CN": "高橋涼(SUPA LOVE)",
+      "zh-TW": "高橋涼(SUPA LOVE)",
+      "ja": "高橋涼(SUPA LOVE)",
+      "en": "Ryo Takahashi (SUPA LOVE)"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": true,
+    "jacketAssetName": "jkt_002_100034",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100034/jkt_002_100034.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Symbol2_short/A_Symbol2_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Symbol2/A_Symbol2.m4a",
+    "charts": {
+      "easy": {
+        "level": 8,
+        "notes": 304
+      },
+      "normal": {
+        "level": 11,
+        "notes": 548
+      },
+      "hard": {
+        "level": 20.5,
+        "notes": 818
+      },
+      "expert": {
+        "level": 25.5,
+        "notes": 1162
+      }
+    }
+  },
+  {
+    "id": 100035,
+    "musicType": "cover",
+    "title": {
+      "zh-CN": "Symbol III : ▽",
+      "zh-TW": "Symbol III : ▽",
+      "ja": "Symbol III : ▽",
+      "en": "Symbol III : ▽"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "トミタカズキ(SUPA LOVE)、Diggy-MO'",
+      "zh-TW": "トミタカズキ(SUPA LOVE)、Diggy-MO'",
+      "ja": "トミタカズキ(SUPA LOVE)、Diggy-MO'",
+      "en": "Kazuki Tomita (SUPA LOVE), Diggy-MO'"
+    },
+    "arranger": {
+      "zh-CN": "トミタカズキ(SUPA LOVE)",
+      "zh-TW": "トミタカズキ(SUPA LOVE)",
+      "ja": "トミタカズキ(SUPA LOVE)",
+      "en": "Kazuki Tomita (SUPA LOVE)"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": true,
+    "jacketAssetName": "jkt_002_100035",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100035/jkt_002_100035.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Symbol3_short/A_Symbol3_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Symbol3/A_Symbol3.m4a",
+    "charts": {
+      "easy": {
+        "level": 5,
+        "notes": 115
+      },
+      "normal": {
+        "level": 9,
+        "notes": 196
+      },
+      "hard": {
+        "level": 15,
+        "notes": 319
+      },
+      "expert": {
+        "level": 21,
+        "notes": 456
+      }
+    }
+  },
+  {
+    "id": 100036,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "Symbol IV : 🜃",
+      "zh-TW": "Symbol IV : 🜃",
+      "ja": "Symbol IV : 🜃",
+      "en": "Symbol IV : 🜃"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "長谷川大介(SUPA LOVE)、Diggy-MO’",
+      "zh-TW": "長谷川大介(SUPA LOVE)、Diggy-MO’",
+      "ja": "長谷川大介(SUPA LOVE)、Diggy-MO’",
+      "en": "Daisuke Hasegawa (SUPA LOVE), Diggy-MO’"
+    },
+    "arranger": {
+      "zh-CN": "長谷川大介(SUPA LOVE)",
+      "zh-TW": "長谷川大介(SUPA LOVE)",
+      "ja": "長谷川大介(SUPA LOVE)",
+      "en": "Daisuke Hasegawa (SUPA LOVE)"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": true,
+    "jacketAssetName": "jkt_002_100036",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100036/jkt_002_100036.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Symbol4_short/A_Symbol4_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Symbol4/A_Symbol4.m4a",
+    "charts": {
+      "easy": {
+        "level": 8,
+        "notes": 436
+      },
+      "normal": {
+        "level": 13,
+        "notes": 610
+      },
+      "hard": {
+        "level": 17,
+        "notes": 702
+      },
+      "expert": {
+        "level": 24,
+        "notes": 896
+      }
+    }
+  },
+  {
+    "id": 100037,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "Ether",
+      "zh-TW": "Ether",
+      "ja": "Ether",
+      "en": "Ether"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "長谷川大介(SUPA LOVE)、Diggy-MO’",
+      "zh-TW": "長谷川大介(SUPA LOVE)、Diggy-MO’",
+      "ja": "長谷川大介(SUPA LOVE)、Diggy-MO’",
+      "en": "Daisuke Hasegawa (SUPA LOVE), Diggy-MO’"
+    },
+    "arranger": {
+      "zh-CN": "長谷川大介(SUPA LOVE)",
+      "zh-TW": "長谷川大介(SUPA LOVE)",
+      "ja": "長谷川大介(SUPA LOVE)",
+      "en": "Daisuke Hasegawa (SUPA LOVE)"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": false,
+    "jacketAssetName": "jkt_002_100037",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100037/jkt_002_100037.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Ether_short/A_Ether_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Ether/A_Ether.m4a",
+    "charts": {
+      "easy": {
+        "level": 8,
+        "notes": 306
+      },
+      "normal": {
+        "level": 11,
+        "notes": 486
+      },
+      "hard": {
+        "level": 18,
+        "notes": 665
+      },
+      "expert": {
+        "level": 26.5,
+        "notes": 1020
+      }
+    }
+  },
+  {
+    "id": 100038,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "黑色生日",
+      "zh-TW": "黑色生日",
+      "ja": "黒のバースデイ",
+      "en": "Black Birthday"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "賀佐泰洋(SUPA LOVE)",
+      "zh-TW": "賀佐泰洋(SUPA LOVE)",
+      "ja": "賀佐泰洋 (SUPA LOVE)",
+      "en": "Yasuhiro Gasa (SUPA LOVE)"
+    },
+    "arranger": {
+      "zh-CN": "賀佐泰洋(SUPA LOVE)",
+      "zh-TW": "賀佐泰洋(SUPA LOVE)",
+      "ja": "賀佐泰洋 (SUPA LOVE)",
+      "en": "Yasuhiro Gasa (SUPA LOVE)"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": false,
+    "jacketAssetName": "jkt_002_100038",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100038/jkt_002_100038.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Kuronobirthday_short/A_Kuronobirthday_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Kuronobirthday/A_Kuronobirthday.m4a",
+    "charts": {
+      "easy": {
+        "level": 6,
+        "notes": 266
+      },
+      "normal": {
+        "level": 13,
+        "notes": 387
+      },
+      "hard": {
+        "level": 20,
+        "notes": 519
+      },
+      "expert": {
+        "level": 26.3,
+        "notes": 747
+      }
+    }
+  },
+  {
+    "id": 100039,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "Choir ‘S’ Choir",
+      "zh-TW": "Choir ‘S’ Choir",
+      "ja": "Choir ‘S’ Choir",
+      "en": "Choir ‘S’ Choir"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "角本麻衣 (SUPA LOVE)",
+      "zh-TW": "角本麻衣 (SUPA LOVE)",
+      "ja": "角本麻衣 (SUPA LOVE)",
+      "en": "Mai Kakumoto (SUPA LOVE)"
+    },
+    "arranger": {
+      "zh-CN": "角本麻衣 (SUPA LOVE)",
+      "zh-TW": "角本麻衣 (SUPA LOVE)",
+      "ja": "角本麻衣 (SUPA LOVE)",
+      "en": "Mai Kakumoto (SUPA LOVE)"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": true,
+    "jacketAssetName": "jkt_002_100039",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100039/jkt_002_100039.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_ChoirSChoir_short/A_ChoirSChoir_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_ChoirSChoir/A_ChoirSChoir.m4a",
+    "charts": {
+      "easy": {
+        "level": 6,
+        "notes": 241
+      },
+      "normal": {
+        "level": 13,
+        "notes": 492
+      },
+      "hard": {
+        "level": 18,
+        "notes": 624
+      },
+      "expert": {
+        "level": 25.5,
+        "notes": 802
+      }
+    }
+  },
+  {
+    "id": 100040,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "Mas?uerade Rhapsody Re?uest",
+      "zh-TW": "Mas?uerade Rhapsody Re?uest",
+      "ja": "Mas?uerade Rhapsody Re?uest",
+      "en": "Mas?uerade Rhapsody Re?uest"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "あらケン(SUPA LOVE)",
+      "zh-TW": "あらケン(SUPA LOVE)",
+      "ja": "あらケン (SUPA LOVE)",
+      "en": "araken (SUPA LOVE)"
+    },
+    "arranger": {
+      "zh-CN": "あらケン(SUPA LOVE)",
+      "zh-TW": "あらケン(SUPA LOVE)",
+      "ja": "あらケン (SUPA LOVE)",
+      "en": "araken (SUPA LOVE)"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": true,
+    "jacketAssetName": "jkt_002_100040",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100040/jkt_002_100040.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_MasqueradeRhapsodyRequest_short/A_MasqueradeRhapsodyRequest_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_MasqueradeRhapsodyRequest/A_MasqueradeRhapsodyRequest.m4a",
+    "charts": {
+      "easy": {
+        "level": 10,
+        "notes": 393
+      },
+      "normal": {
+        "level": 15,
+        "notes": 584
+      },
+      "hard": {
+        "level": 22,
+        "notes": 752
+      },
+      "expert": {
+        "level": 28.5,
+        "notes": 1054
+      }
+    }
+  },
+  {
+    "id": 100092,
+    "musicType": "cover",
+    "title": {
+      "zh-CN": "in your blue eyes",
+      "zh-TW": "in your blue eyes",
+      "ja": "碧い瞳の中に",
+      "en": "in your blue eyes"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "Diggy-MO’、松坂康司(SUPA LOVE)",
+      "zh-TW": "Diggy-MO’、松坂康司(SUPA LOVE)",
+      "ja": "Diggy-MO’、松坂康司(SUPA LOVE)",
+      "en": "Diggy-MO’, Koji Matsuzaka (SUPA LOVE)"
+    },
+    "arranger": {
+      "zh-CN": "Diggy-MO’、松坂康司(SUPA LOVE)",
+      "zh-TW": "Diggy-MO’、松坂康司(SUPA LOVE)",
+      "ja": "Diggy-MO’、松坂康司(SUPA LOVE)",
+      "en": "Diggy-MO’, Koji Matsuzaka (SUPA LOVE)"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": true,
+    "jacketAssetName": "jkt_002_100092",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100092/jkt_002_100092.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Aoihitominonakani_short/A_Aoihitominonakani_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Aoihitominonakani/A_Aoihitominonakani.m4a",
+    "charts": {
+      "easy": {
+        "level": 5,
+        "notes": 185
+      },
+      "normal": {
+        "level": 9,
+        "notes": 342
+      },
+      "hard": {
+        "level": 15,
+        "notes": 416
+      },
+      "expert": {
+        "level": 21,
+        "notes": 497
+      }
+    }
+  },
+  {
+    "id": 100096,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "The Whole Blue World",
+      "zh-TW": "The Whole Blue World",
+      "ja": "The Whole Blue World",
+      "en": "The Whole Blue World"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "Diggy-MO’、植木建象",
+      "zh-TW": "Diggy-MO’、植木建象",
+      "ja": "Diggy-MO’、植木建象",
+      "en": "Diggy-MO’, KENZO UEKI"
+    },
+    "arranger": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": true,
+    "jacketAssetName": "jkt_002_100096",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100096/jkt_002_100096.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_TheWholeBlueWorld_short/A_TheWholeBlueWorld_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_TheWholeBlueWorld/A_TheWholeBlueWorld.m4a",
+    "charts": {
+      "easy": {
+        "level": 10,
+        "notes": 255
+      },
+      "normal": {
+        "level": 13,
+        "notes": 440
+      },
+      "hard": {
+        "level": 19,
+        "notes": 647
+      },
+      "expert": {
+        "level": 27,
+        "notes": 850
+      }
+    }
+  },
+  {
+    "id": 100113,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "God's Blood",
+      "zh-TW": "God's Blood",
+      "ja": "神の名を",
+      "en": "God's Blood"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "Diggy-MO’, hisakuni(SUPA LOVE)",
+      "zh-TW": "Diggy-MO’、hisakuni(SUPA LOVE)",
+      "ja": "Diggy-MO’, hisakuni(SUPA LOVE)",
+      "en": "Diggy-MO’, hisakuni (SUPA LOVE)"
+    },
+    "arranger": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/10/16 15:00:00",
+    "defaultUnlock": true,
+    "jacketAssetName": "jkt_002_100113",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100113/jkt_002_100113.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_KamiNoNawo_short/A_KamiNoNawo_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_KamiNoNawo/A_KamiNoNawo.m4a",
+    "charts": {
+      "easy": {
+        "level": 6,
+        "notes": 336
+      },
+      "normal": {
+        "level": 11,
+        "notes": 449
+      },
+      "hard": {
+        "level": 18,
+        "notes": 651
+      },
+      "expert": {
+        "level": 26.5,
+        "notes": 846
+      }
+    }
+  },
+  {
+    "id": 100116,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "双月~Deep Into The Forest~",
+      "zh-TW": "雙月~Deep Into The Forest~",
+      "ja": "ふたつの月  ~Deep Into The Forest~",
+      "en": "Two Moons"
+    },
+    "lyricist": {
+      "zh-CN": "Diggy-MO’",
+      "zh-TW": "Diggy-MO’",
+      "ja": "Diggy-MO’",
+      "en": "Diggy-MO’"
+    },
+    "composer": {
+      "zh-CN": "長谷川大介(SUPA LOVE)",
+      "zh-TW": "長谷川大介(SUPA LOVE)",
+      "ja": "長谷川大介(SUPA LOVE)",
+      "en": "Daisuke Hasegawa (SUPA LOVE)"
+    },
+    "arranger": {
+      "zh-CN": "長谷川大介(SUPA LOVE)",
+      "zh-TW": "長谷川大介(SUPA LOVE)",
+      "ja": "長谷川大介(SUPA LOVE)",
+      "en": "Daisuke Hasegawa (SUPA LOVE)"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/11/17 15:00:00",
+    "defaultUnlock": true,
+    "jacketAssetName": "jkt_002_100116",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100116/jkt_002_100116.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_FutatsunoTsuki_short/A_FutatsunoTsuki_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_FutatsunoTsuki/A_FutatsunoTsuki.m4a",
+    "charts": {
+      "easy": {
+        "level": 6,
+        "notes": 243
+      },
+      "normal": {
+        "level": 11,
+        "notes": 473
+      },
+      "hard": {
+        "level": 18,
+        "notes": 677
+      },
+      "expert": {
+        "level": 25.5,
+        "notes": 893
+      }
+    }
+  },
+  {
+    "id": 100041,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "残酷な天使のテーゼ",
+      "zh-TW": "残酷な天使のテーゼ",
+      "ja": "残酷な天使のテーゼ",
+      "en": "A Cruel Angel's Thesis"
+    },
+    "lyricist": {
+      "zh-CN": "及川眠子",
+      "zh-TW": "及川眠子",
+      "ja": "及川　眠子",
+      "en": "Neko Oikawa"
+    },
+    "composer": {
+      "zh-CN": "佐藤英敏",
+      "zh-TW": "佐藤英敏",
+      "ja": "佐藤　英敏",
+      "en": "Hidetoshi Sato"
+    },
+    "arranger": {
+      "zh-CN": "植木建象、冬真",
+      "zh-TW": "植木建象、冬真",
+      "ja": "植木建象、冬真",
+      "en": "KENZO UEKI, TOUMA"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": false,
+    "jacketAssetName": "jkt_002_100041",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100041/jkt_002_100041.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_ZankokunaTenshinoThesis_short/A_ZankokunaTenshinoThesis_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_ZankokunaTenshinoThesis/A_ZankokunaTenshinoThesis.m4a",
+    "charts": {
+      "easy": {
+        "level": 6,
+        "notes": 255
+      },
+      "normal": {
+        "level": 13,
+        "notes": 307
+      },
+      "hard": {
+        "level": 17,
+        "notes": 480
+      },
+      "expert": {
+        "level": 23.9,
+        "notes": 693
+      }
+    }
+  },
+  {
+    "id": 100042,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "堕天",
+      "zh-TW": "堕天",
+      "ja": "堕天",
+      "en": "DATEN"
+    },
+    "lyricist": {
+      "zh-CN": "R-指定",
+      "zh-TW": "R-指定",
+      "ja": "R-指定",
+      "en": "R-Shitei"
+    },
+    "composer": {
+      "zh-CN": "DJ松永",
+      "zh-TW": "DJ松永",
+      "ja": "DJ松永",
+      "en": "DJ Matsunaga"
+    },
+    "arranger": {
+      "zh-CN": "UYKADO",
+      "zh-TW": "UYKADO",
+      "ja": "UYKADO",
+      "en": "UYKADO"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": false,
+    "jacketAssetName": "jkt_002_100042",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100042/jkt_002_100042.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Daten_short/A_Daten_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Daten/A_Daten.m4a",
+    "charts": {
+      "easy": {
+        "level": 9,
+        "notes": 306
+      },
+      "normal": {
+        "level": 14,
+        "notes": 467
+      },
+      "hard": {
+        "level": 18,
+        "notes": 707
+      },
+      "expert": {
+        "level": 26.5,
+        "notes": 934
+      }
+    }
+  },
+  {
+    "id": 100043,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "暗黒天国",
+      "zh-TW": "暗黒天国",
+      "ja": "暗黒天国",
+      "en": "ANKOKUTENGOKU"
+    },
+    "lyricist": {
+      "zh-CN": "宝野　アリカ",
+      "zh-TW": "宝野　アリカ",
+      "ja": "宝野　アリカ",
+      "en": "Arika Takarano"
+    },
+    "composer": {
+      "zh-CN": "片倉　三起也",
+      "zh-TW": "片倉　三起也",
+      "ja": "片倉　三起也",
+      "en": "Mikiya Katakura"
+    },
+    "arranger": {
+      "zh-CN": "UYKADO",
+      "zh-TW": "UYKADO",
+      "ja": "UYKADO",
+      "en": "UYKADO"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": false,
+    "jacketAssetName": "jkt_002_100043",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100043/jkt_002_100043.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Ankokutengoku_short/A_Ankokutengoku_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Ankokutengoku/A_Ankokutengoku.m4a",
+    "charts": {
+      "easy": {
+        "level": 6,
+        "notes": 374
+      },
+      "normal": {
+        "level": 12,
+        "notes": 484
+      },
+      "hard": {
+        "level": 20,
+        "notes": 782
+      },
+      "expert": {
+        "level": 25.5,
+        "notes": 920
+      }
+    }
+  },
+  {
+    "id": 100044,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "KINGS",
+      "zh-TW": "KINGS",
+      "ja": "KINGS",
+      "en": "KINGS"
+    },
+    "lyricist": {
+      "zh-CN": "atsuko",
+      "zh-TW": "atsuko",
+      "ja": "atsuko",
+      "en": "atsuko"
+    },
+    "composer": {
+      "zh-CN": "atsuko/KATSU",
+      "zh-TW": "atsuko/KATSU",
+      "ja": "atsuko/KATSU",
+      "en": "atsuko/KATSU"
+    },
+    "arranger": {
+      "zh-CN": "UYKADO",
+      "zh-TW": "UYKADO",
+      "ja": "UYKADO",
+      "en": "UYKADO"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/01/01 0:00:00",
+    "defaultUnlock": false,
+    "jacketAssetName": "jkt_002_100044",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100044/jkt_002_100044.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_KINGS_short/A_KINGS_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_KINGS/A_KINGS.m4a",
+    "charts": {
+      "easy": {
+        "level": 7,
+        "notes": 288
+      },
+      "normal": {
+        "level": 12,
+        "notes": 455
+      },
+      "hard": {
+        "level": 17,
+        "notes": 656
+      },
+      "expert": {
+        "level": 24,
+        "notes": 849
+      }
+    }
+  },
+  {
+    "id": 100047,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "ファタール",
+      "zh-TW": "ファタール",
+      "ja": "ファタール",
+      "en": "Fatal"
+    },
+    "lyricist": {
+      "zh-CN": "キタニタツヤ",
+      "zh-TW": "キタニタツヤ",
+      "ja": "キタニタツヤ",
+      "en": "Tatsuya Kitani"
+    },
+    "composer": {
+      "zh-CN": "キタニタツヤ",
+      "zh-TW": "キタニタツヤ",
+      "ja": "キタニタツヤ",
+      "en": "Tatsuya Kitani"
+    },
+    "arranger": {
+      "zh-CN": "植木建象、加藤貴之",
+      "zh-TW": "植木建象、加藤貴之",
+      "ja": "植木建象、加藤貴之",
+      "en": "KENZO UEKI, Takayuki Kato"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/09/28 15:00:00",
+    "defaultUnlock": false,
+    "jacketAssetName": "jkt_002_100047",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100047/jkt_002_100047.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Fatal_short/A_Fatal_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Fatal/A_Fatal.m4a",
+    "charts": {
+      "easy": {
+        "level": 7,
+        "notes": 217
+      },
+      "normal": {
+        "level": 13,
+        "notes": 336
+      },
+      "hard": {
+        "level": 17,
+        "notes": 536
+      },
+      "expert": {
+        "level": 25.5,
+        "notes": 613
+      }
+    }
+  },
+  {
+    "id": 100107,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "Abracadabra",
+      "zh-TW": "Abracadabra",
+      "ja": "Abracadabra",
+      "en": "Abracadabra"
+    },
+    "lyricist": {
+      "zh-CN": "Lady Gaga, Andrew Watt, Henry Russell Walter, Susan Ballion, Steven Severin, John McGeoch, Peter Edward Clarke",
+      "zh-TW": "Lady Gaga, Andrew Watt, Henry Russell Walter, Susan Ballion, Steven Severin, John McGeoch, Peter Edward Clarke",
+      "ja": "Lady Gaga, Andrew Watt, Henry Russell Walter, Susan Ballion, Steven Severin, John McGeoch, Peter Edward Clarke",
+      "en": "Lady Gaga, Andrew Watt, Henry Russell Walter, Susan Ballion, Steven Severin, John McGeoch, Peter Edward Clarke"
+    },
+    "composer": {
+      "zh-CN": "Lady Gaga,Andrew Watt,Henry Russell Walter,Susan Ballion,Steven Severin,John McGeoch,Peter Edward Clarke",
+      "zh-TW": "Lady Gaga,Andrew Watt,Henry Russell Walter,Susan Ballion,Steven Severin,John McGeoch,Peter Edward Clarke",
+      "ja": "Lady Gaga, Andrew Watt, Henry Russell Walter, Susan Ballion, Steven Severin, John McGeoch, Peter Edward Clarke",
+      "en": "Lady Gaga,Andrew Watt,Henry Russell Walter,Susan Ballion,Steven Severin,John McGeoch,Peter Edward Clarke"
+    },
+    "arranger": {
+      "zh-CN": "長谷川大介(SUPA LOVE)",
+      "zh-TW": "長谷川大介(SUPA LOVE)",
+      "ja": "長谷川大介(SUPA LOVE)",
+      "en": "Arranger_Kana"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/10/31 15:00:00",
+    "defaultUnlock": false,
+    "jacketAssetName": "jkt_002_100107",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100107/jkt_002_100107.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Abracadabra_short/A_Abracadabra_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Abracadabra/A_Abracadabra.m4a",
+    "charts": {
+      "easy": {
+        "level": 6,
+        "notes": 320
+      },
+      "normal": {
+        "level": 12,
+        "notes": 499
+      },
+      "hard": {
+        "level": 18,
+        "notes": 646
+      },
+      "expert": {
+        "level": 25.9,
+        "notes": 960
+      }
+    }
+  },
+  {
+    "id": 100115,
+    "musicType": "original",
+    "title": {
+      "zh-CN": "怪物",
+      "zh-TW": "怪物",
+      "ja": "怪物",
+      "en": "KAIBUTSU"
+    },
+    "lyricist": {
+      "zh-CN": "Ayase",
+      "zh-TW": "Ayase",
+      "ja": "Ayase",
+      "en": "Ayase"
+    },
+    "composer": {
+      "zh-CN": "Ayase",
+      "zh-TW": "Ayase",
+      "ja": "Ayase",
+      "en": "Ayase"
+    },
+    "arranger": {
+      "zh-CN": "Klas Sylvsky",
+      "zh-TW": "Klas Sylvsky",
+      "ja": "Klas Sylvsky",
+      "en": "Klas Sylvsky"
+    },
+    "vocals": [
+      {
+        "id": 6,
+        "bandId": 2,
+        "name": {
+          "zh-CN": "Doloris / 三角初华",
+          "zh-TW": "Doloris / 三角初華",
+          "ja": "ドロリス / 三角 初華",
+          "en": "Doloris / Uika Misumi"
+        },
+        "shortName": {
+          "zh-CN": "初华",
+          "zh-TW": "初華",
+          "ja": "初華",
+          "en": "Uika"
+        },
+        "voiceActor": {
+          "zh-CN": "CV. 佐佐木李子",
+          "zh-TW": "CV. 佐佐木李子",
+          "ja": "CV. 佐々木 李子",
+          "en": "CV. Rico Sasaki"
+        },
+        "constellation": {
+          "zh-CN": "巨蟹座",
+          "zh-TW": "巨蟹座",
+          "ja": "蟹座",
+          "en": "Cancer"
+        },
+        "birthday": {
+          "month": 6,
+          "day": 26
+        },
+        "color": "#bb9955",
+        "part": "Gt.&Vo.",
+        "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
+        "thumbnailUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
+        "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
+        "casualSpriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp"
+      }
+    ],
+    "startAt": "2026/11/07 15:00:00",
+    "defaultUnlock": false,
+    "jacketAssetName": "jkt_002_100115",
+    "jacketUrl": "https://assets.bdon.moe/ja/Image/Jacket/jkt_002_100115/jkt_002_100115.webp",
+    "previewAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Kaibutsu_short/A_Kaibutsu_short.m4a",
+    "fullAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_Kaibutsu/A_Kaibutsu.m4a",
+    "charts": {
+      "easy": {
+        "level": 7,
+        "notes": 294
+      },
+      "normal": {
+        "level": 11,
+        "notes": 626
+      },
+      "hard": {
+        "level": 17,
+        "notes": 737
+      },
+      "expert": {
+        "level": 25.5,
+        "notes": 936
+      }
+    }
+  }
+]

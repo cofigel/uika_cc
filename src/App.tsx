@@ -1,0 +1,79 @@
+import React, { Suspense, lazy, useEffect } from 'react';
+import { HashRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import { AppProvider } from './context/AppContext';
+import { AmbientStage } from './components/layout/AmbientStage';
+import { Header } from './components/layout/Header';
+import { Footer } from './components/layout/Footer';
+import { GlobalSearchModal } from './components/layout/GlobalSearchModal';
+import { ErrorBoundary } from './components/shared/ErrorBoundary';
+
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+const ChroniclePage = lazy(() => import('./pages/ChroniclePage').then((m) => ({ default: m.ChroniclePage })));
+const MusicPage = lazy(() => import('./pages/MusicPage').then((m) => ({ default: m.MusicPage })));
+const GalleryPage = lazy(() => import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage })));
+const GoodsPage = lazy(() => import('./pages/GoodsPage').then((m) => ({ default: m.GoodsPage })));
+const GamePage = lazy(() => import('./pages/GamePage').then((m) => ({ default: m.GamePage })));
+
+const HALL_ROUTES = ['/', '/chronicle', '/music', '/gallery', '/goods', '/game'];
+
+const HallShortcuts: React.FC = () => {
+  const navigate = useNavigate();
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const idx = Number(e.key) - 1;
+      if (idx >= 0 && idx < HALL_ROUTES.length) {
+        e.preventDefault();
+        navigate(HALL_ROUTES[idx]!);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [navigate]);
+  return null;
+};
+
+const PageFallback: React.FC = () => (
+  <div className="uika-font-en py-24 text-center text-xs tracking-[0.28em] uppercase" style={{ color: 'var(--uika-accent)' }}>
+    Loading Exhibition...
+  </div>
+);
+
+export const App: React.FC = () => {
+  return (
+    <AppProvider>
+      <HashRouter>
+        <HallShortcuts />
+        <AmbientStage />
+        <div className="relative z-10 flex min-h-screen flex-col">
+          <Header />
+          <GlobalSearchModal />
+          <main className="mx-auto w-full max-w-[1240px] flex-1 px-5 py-10 sm:px-10 sm:py-12">
+            <ErrorBoundary>
+              <Suspense fallback={<PageFallback />}>
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/chronicle" element={<ChroniclePage />} />
+                  <Route path="/music" element={<MusicPage />} />
+                  <Route path="/gallery" element={<GalleryPage />} />
+                  <Route path="/goods" element={<GoodsPage />} />
+                  <Route path="/game" element={<GamePage />} />
+                  {/* Legacy route redirects so existing bookmarks keep working seamlessly */}
+                  <Route path="/events" element={<Navigate to="/chronicle" replace />} />
+                  <Route path="/tools" element={<Navigate to="/gallery" replace />} />
+                  <Route path="/cards" element={<Navigate to="/game?section=cards" replace />} />
+                  <Route path="/story" element={<Navigate to="/game?section=stories" replace />} />
+                  <Route path="*" element={<HomePage />} />
+                </Routes>
+              </Suspense>
+            </ErrorBoundary>
+          </main>
+          <Footer />
+        </div>
+      </HashRouter>
+    </AppProvider>
+  );
+};
+
+export default App;

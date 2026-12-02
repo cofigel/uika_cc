@@ -1,0 +1,1164 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './themes.css';
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--uika-bg);
+    color: var(--uika-text);
+    font-family: var(--uika-font-serif);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--uika-bg);
+    color: var(--uika-text);
+    line-height: 1.72;
+    transition: background-color 0.38s var(--uika-ease), color 0.32s var(--uika-ease);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--uika-accent);
+    color: #07050a;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--uika-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   GPU Ambient Backdrops & Moonlight Canvas
+   ========================================================================== */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  will-change: opacity;
+  transition: opacity 0.45s var(--uika-ease);
+}
+
+.ambient-backdrop.night-layer {
+  background:
+    radial-gradient(circle at 50% 10%, rgba(92, 43, 105, 0.24) 0%, transparent 55%),
+    radial-gradient(circle at 85% 60%, rgba(123, 24, 44, 0.14) 0%, transparent 50%);
+  opacity: 1;
+}
+
+.ambient-backdrop.day-layer {
+  background:
+    radial-gradient(circle at 50% 10%, rgba(229, 184, 105, 0.26) 0%, transparent 55%),
+    radial-gradient(circle at 85% 55%, rgba(54, 90, 150, 0.12) 0%, transparent 50%);
+  opacity: 0;
+}
+
+html[data-persona='uika'] .ambient-backdrop.night-layer {
+  opacity: 0;
+}
+
+html[data-persona='uika'] .ambient-backdrop.day-layer {
+  opacity: 1;
+}
+
+#moonlight-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.65;
+}
+
+/* ==========================================================================
+   Historical Official Exhibition Primitives
+   ========================================================================== */
+.ornate-card,
+.uika-card {
+  position: relative;
+  background-color: var(--uika-card);
+  border: 1px solid var(--uika-border);
+  border-radius: var(--uika-radius-sm);
+  box-shadow: var(--uika-shadow);
+  transition:
+    border-color 0.26s var(--uika-ease),
+    transform 0.28s var(--uika-ease),
+    box-shadow 0.28s var(--uika-ease),
+    background-color 0.3s var(--uika-ease);
+}
+
+.ornate-card::before,
+.ornate-card::after {
+  content: '';
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-color: var(--uika-accent);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 2;
+  transition: width 0.28s var(--uika-ease), height 0.28s var(--uika-ease), border-color 0.26s ease;
+}
+
+.ornate-card::before {
+  top: 6px;
+  left: 6px;
+  border-width: 1px 0 0 1px;
+}
+
+.ornate-card::after {
+  bottom: 6px;
+  right: 6px;
+  border-width: 0 1px 1px 0;
+}
+
+.ornate-card:hover,
+.uika-card:hover,
+.uika-card-interactive:hover,
+.ornate-card-interactive:hover {
+  border-color: var(--uika-accent-strong);
+  transform: translate3d(0, -3px, 0);
+  box-shadow: var(--uika-shadow-lg), 0 0 18px var(--uika-gold-glow);
+}
+
+.ornate-card:hover::before,
+.ornate-card:hover::after {
+  width: 19px;
+  height: 19px;
+  border-color: var(--uika-accent-strong);
+}
+
+.uika-surface {
+  background-color: var(--uika-card);
+  border: 1px solid var(--uika-border);
+  border-radius: var(--uika-radius-sm);
+  box-shadow: var(--uika-shadow);
+  transition:
+    border-color 0.25s var(--uika-ease),
+    transform 0.26s var(--uika-ease),
+    box-shadow 0.26s var(--uika-ease),
+    background-color 0.3s var(--uika-ease);
+}
+
+article.uika-surface:hover,
+a.uika-surface:hover,
+button.uika-surface:hover {
+  border-color: var(--uika-accent);
+  transform: translate3d(0, -3px, 0);
+  box-shadow: var(--uika-shadow-lg), 0 0 16px var(--uika-gold-glow);
+}
+
+/* Header Brand Emblem Rotation & Sliding Gold Underline Nav */
+.brand-emblem {
+  transition: transform 0.45s var(--uika-ease);
+}
+
+.brand-logo:hover .brand-emblem {
+  transform: rotate(90deg);
+}
+
+.nav-link-gothic {
+  position: relative;
+}
+
+.nav-link-gothic::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--uika-accent);
+  box-shadow: 0 0 8px var(--uika-gold-glow);
+  transform: translateX(-50%);
+  transition: width 0.28s var(--uika-ease);
+}
+
+.nav-link-gothic:hover::after,
+.nav-link-gothic.active::after {
+  width: 82%;
+}
+
+/* Top Reading Scroll Progress Bar */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 60;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--uika-secondary), var(--uika-accent), var(--uika-accent-strong));
+  box-shadow: 0 0 10px var(--uika-gold-glow);
+  transition: width 0.08s linear;
+}
+
+/* Custom Antique Gold Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--uika-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--uika-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--uika-accent);
+}
+
+/* Typography Helpers */
+.uika-font-display {
+  font-family: var(--uika-font-display);
+}
+
+.uika-font-en {
+  font-family: var(--uika-font-en);
+}
+
+.uika-font-serif {
+  font-family: var(--uika-font-serif);
+}
+
+.uika-font-ui {
+  font-family: var(--uika-font-ui);
+}
+
+.uika-codename {
+  font-family: var(--uika-font-display);
+  background: var(--uika-codename-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Gothic Dividers & Centered Exhibition Section Headers */
+.gothic-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 18px auto;
+  max-width: 860px;
+  padding: 0 16px;
+  opacity: 0.82;
+}
+
+.gothic-divider::before,
+.gothic-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--uika-accent-dim), transparent);
+}
+
+.gothic-divider svg {
+  width: 120px;
+  height: 22px;
+  margin: 0 14px;
+  fill: var(--uika-accent);
+  flex-shrink: 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.section-roman {
+  font-family: var(--uika-font-en);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: var(--uika-accent-dim);
+  display: block;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.section-title-en {
+  font-family: var(--uika-font-display);
+  font-size: clamp(24px, 3.6vw, 40px);
+  letter-spacing: 0.18em;
+  color: var(--uika-accent);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.section-title-jp {
+  font-family: var(--uika-font-serif);
+  font-size: 13.5px;
+  letter-spacing: 0.26em;
+  color: var(--uika-text-muted);
+  margin-top: 8px;
+  display: inline-block;
+  position: relative;
+  padding: 0 22px;
+}
+
+.section-title-jp::before,
+.section-title-jp::after {
+  content: '◆';
+  font-size: 8px;
+  color: var(--uika-accent-dim);
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.section-title-jp::before {
+  left: 4px;
+}
+
+.section-title-jp::after {
+  right: 4px;
+}
+
+/* Masquerade Badge, Quote Box & Gothic CTA Buttons */
+.masquerade-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--uika-accent-dim);
+  padding: 5px 15px;
+  font-family: var(--uika-font-en);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--uika-accent);
+  background: var(--uika-card);
+  text-transform: uppercase;
+}
+
+.hero-quote-box {
+  position: relative;
+  padding: 18px 22px;
+  background: var(--uika-quote-bg);
+  border-left: 3px solid var(--uika-accent);
+  border-top: 1px solid var(--uika-border);
+  border-bottom: 1px solid var(--uika-border);
+}
+
+.btn-gothic {
+  padding: 11px 22px;
+  font-family: var(--uika-font-en);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.24s var(--uika-ease), background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+}
+
+.btn-gothic.primary {
+  background: var(--uika-btn-primary-bg);
+  color: #ffffff;
+  border: 1px solid var(--uika-accent);
+}
+
+.btn-gothic.primary:hover {
+  background: var(--uika-accent);
+  color: #07050a;
+  transform: translate3d(0, -2px, 0);
+}
+
+.btn-gothic.secondary {
+  background: var(--uika-card);
+  color: var(--uika-text);
+  border: 1px solid var(--uika-border);
+}
+
+.btn-gothic.secondary:hover {
+  border-color: var(--uika-accent-strong);
+  color: var(--uika-accent-strong);
+  transform: translate3d(0, -2px, 0);
+}
+
+/* Portrait Exhibition Stage with 3D Tilt & Specular Spotlight */
+.portrait-stage {
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 3 / 4.05;
+  position: relative;
+  border: 1px solid var(--uika-accent-dim);
+  background: var(--uika-portrait-bg);
+  padding: 12px;
+  box-shadow: var(--uika-shadow-lg);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.2s ease-out, box-shadow 0.32s ease, border-color 0.3s ease;
+}
+
+.portrait-stage:hover {
+  border-color: var(--uika-accent-strong);
+  box-shadow: var(--uika-shadow-lg), 0 0 26px var(--uika-gold-glow);
+}
+
+.portrait-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.portrait-stage:hover .portrait-spotlight {
+  opacity: 1;
+}
+
+.portrait-inner-frame {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--uika-border);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  overflow: hidden;
+}
+
+/* Profile DL */
+.profile-dl {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  row-gap: 10px;
+  column-gap: 14px;
+  font-size: 13px;
+}
+
+.profile-dl dt {
+  color: var(--uika-accent);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.profile-dl dd {
+  color: var(--uika-text);
+  border-bottom: 1px dashed var(--uika-border);
+  padding-bottom: 6px;
+}
+
+/* Animated Audio Equalizer Bars */
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+  vertical-align: middle;
+}
+
+.eq-bar {
+  width: 2px;
+  background: currentColor;
+  height: 3px;
+  animation: eqBounce 0.72s infinite ease-in-out alternate;
+}
+
+.eq-bar:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.eq-bar:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.eq-bar:nth-child(4) {
+  animation-delay: 0.1s;
+}
+
+@keyframes eqBounce {
+  0% {
+    height: 3px;
+  }
+  100% {
+    height: 11px;
+  }
+}
+
+/* Gentle Live2D Floating Breath on Hero Sprite */
+@keyframes l2dFloatBreath {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) scale(1, 1);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) scale(1.01, 1.014);
+  }
+}
+
+.l2d-float-breath {
+  animation: l2dFloatBreath 4.4s ease-in-out infinite;
+}
+
+/* Hero 5-Column Symbolic Keyword Ribbon */
+.symbolic-ribbon-inner {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: var(--uika-card);
+  border: 1px solid var(--uika-border);
+  box-shadow: var(--uika-shadow);
+}
+
+.ribbon-cell {
+  padding: 14px 16px;
+  border-right: 1px solid var(--uika-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  transition: background-color 0.25s ease;
+}
+
+.ribbon-cell:last-child {
+  border-right: none;
+}
+
+.ribbon-cell:hover {
+  background-color: var(--uika-accent-soft);
+}
+
+.ribbon-label {
+  font-family: var(--uika-font-en);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  color: var(--uika-accent);
+  text-transform: uppercase;
+}
+
+.ribbon-val {
+  font-size: 12.5px;
+  color: var(--uika-text);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+@media (max-width: 1024px) {
+  .symbolic-ribbon-inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ribbon-cell {
+    border-bottom: 1px solid var(--uika-border);
+  }
+}
+
+@media (max-width: 640px) {
+  .symbolic-ribbon-inner {
+    grid-template-columns: 1fr;
+  }
+  .ribbon-cell {
+    border-right: none;
+  }
+}
+
+/* Choreographed Stage Breathing & Staggered Persona Cascade (60fps GPU-Only) */
+.persona-stage-item {
+  will-change: opacity, transform;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.persona-stage-delay-1 {
+  transition-delay: 40ms;
+}
+
+.persona-stage-delay-2 {
+  transition-delay: 80ms;
+}
+
+.persona-stage-delay-3 {
+  transition-delay: 115ms;
+}
+
+body.stage-leaving .persona-stage-item {
+  opacity: 0;
+  transform: translate3d(0, -8px, 0);
+  transition:
+    opacity 0.19s cubic-bezier(0.37, 0, 0.63, 1),
+    transform 0.2s cubic-bezier(0.37, 0, 0.63, 1);
+  transition-delay: 0ms;
+}
+
+body.stage-entering-prep .persona-stage-item {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: none;
+  transition-delay: 0ms;
+}
+
+/* 4-Layer Optical Frosted Lens, Aura Bloom, Click-Origin Light Ring & Celestial Astrolabe Veil */
+.persona-transition-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Layer 1: Ultra-Light Translucent Optical Frost (Airy Mist, Zero Muddy Wash) */
+.veil-frost-backdrop {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  backdrop-filter: blur(6px) saturate(1.1);
+  -webkit-backdrop-filter: blur(6px) saturate(1.1);
+  will-change: opacity;
+}
+
+.persona-transition-veil[data-veil-target='uika'] .veil-frost-backdrop {
+  background-color: rgba(247, 244, 236, 0.18);
+}
+
+.persona-transition-veil[data-veil-target='doloris'] .veil-frost-backdrop {
+  background-color: rgba(12, 9, 22, 0.2);
+}
+
+.persona-transition-veil[data-veil-phase='idle'] .veil-frost-backdrop {
+  opacity: 0;
+  transition: none;
+}
+
+.persona-transition-veil[data-veil-phase='in'] .veil-frost-backdrop {
+  opacity: 1;
+  transition: opacity 0.24s cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+.persona-transition-veil[data-veil-phase='out'] .veil-frost-backdrop {
+  opacity: 0;
+  transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Layer 2: Soft Atmospheric Radial Bloom */
+.veil-aura-layer {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale3d(0.72, 0.72, 1);
+  will-change: opacity, transform;
+  background: radial-gradient(
+    circle 460px at var(--switch-x, 50%) var(--switch-y, 50%),
+    rgba(243, 220, 153, 0.26) 0%,
+    rgba(212, 175, 106, 0.1) 42%,
+    transparent 74%
+  );
+}
+
+.persona-transition-veil[data-veil-target='uika'] .veil-aura-layer {
+  background: radial-gradient(
+    circle 460px at var(--switch-x, 50%) var(--switch-y, 50%),
+    rgba(245, 212, 130, 0.3) 0%,
+    rgba(54, 90, 150, 0.08) 44%,
+    transparent 74%
+  );
+}
+
+.persona-transition-veil[data-veil-phase='idle'] .veil-aura-layer {
+  opacity: 0;
+  transform: scale3d(0.72, 0.72, 1);
+  transition: none;
+}
+
+.persona-transition-veil[data-veil-phase='in'] .veil-aura-layer {
+  opacity: 1;
+  transform: scale3d(1.02, 1.02, 1);
+  transition:
+    opacity 0.24s cubic-bezier(0.37, 0, 0.63, 1),
+    transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.persona-transition-veil[data-veil-phase='out'] .veil-aura-layer {
+  opacity: 0;
+  transform: scale3d(1.24, 1.24, 1);
+  transition:
+    opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Layer 3: Click-Origin Expanding Luminous Ripple Halo (Crisp Double Golden Light Ring) */
+.veil-ripple-wave {
+  position: absolute;
+  left: var(--switch-x, 50%);
+  top: var(--switch-y, 50%);
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 2px solid rgba(243, 220, 153, 0.85);
+  box-shadow:
+    0 0 36px rgba(212, 175, 106, 0.55),
+    0 0 72px rgba(212, 175, 106, 0.25),
+    inset 0 0 32px rgba(243, 220, 153, 0.22);
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0) scale3d(0.08, 0.08, 1);
+  will-change: transform, opacity;
+}
+
+.veil-ripple-wave::after {
+  content: '';
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 220, 153, 0.45);
+}
+
+.persona-transition-veil[data-veil-target='uika'] .veil-ripple-wave {
+  border-color: rgba(214, 158, 56, 0.85);
+  box-shadow:
+    0 0 40px rgba(229, 184, 105, 0.55),
+    0 0 80px rgba(229, 184, 105, 0.26),
+    inset 0 0 32px rgba(255, 244, 210, 0.35);
+}
+
+.persona-transition-veil[data-veil-phase='idle'] .veil-ripple-wave {
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0) scale3d(0.08, 0.08, 1);
+  transition: none;
+}
+
+.persona-transition-veil[data-veil-phase='in'] .veil-ripple-wave {
+  opacity: 0.96;
+  transform: translate3d(-50%, -50%, 0) scale3d(1.05, 1.05, 1);
+  transition:
+    opacity 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.34s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.persona-transition-veil[data-veil-phase='out'] .veil-ripple-wave {
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0) scale3d(2.35, 2.35, 1);
+  transition:
+    opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.veil-center-stack {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.persona-transition-veil[data-veil-target='doloris'] .veil-center-stack {
+  color: #f3dc99;
+}
+
+.persona-transition-veil[data-veil-target='uika'] .veil-center-stack {
+  color: #87570d;
+}
+
+.veil-astrolabe-wrap {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.veil-ring-outer,
+.veil-ring-inner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  fill: none;
+}
+
+.persona-transition-veil[data-veil-phase='idle'] .veil-ring-outer {
+  opacity: 0;
+  transform: scale3d(0.76, 0.76, 1) rotate(-36deg);
+  transition: none;
+}
+
+.persona-transition-veil[data-veil-phase='in'] .veil-ring-outer {
+  opacity: 0.9;
+  transform: scale3d(1, 1, 1) rotate(0deg);
+  transition: opacity 0.34s ease, transform 0.42s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.persona-transition-veil[data-veil-phase='out'] .veil-ring-outer {
+  opacity: 0;
+  transform: scale3d(1.16, 1.16, 1) rotate(36deg);
+  transition: opacity 0.5s ease, transform 0.56s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.persona-transition-veil[data-veil-phase='idle'] .veil-ring-inner {
+  opacity: 0;
+  transform: scale3d(0.84, 0.84, 1) rotate(42deg);
+  transition: none;
+}
+
+.persona-transition-veil[data-veil-phase='in'] .veil-ring-inner {
+  opacity: 0.85;
+  transform: scale3d(1, 1, 1) rotate(0deg);
+  transition: opacity 0.36s ease, transform 0.44s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.persona-transition-veil[data-veil-phase='out'] .veil-ring-inner {
+  opacity: 0;
+  transform: scale3d(1.18, 1.18, 1) rotate(-42deg);
+  transition: opacity 0.52s ease, transform 0.58s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.veil-persona-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+
+.persona-transition-veil[data-veil-phase='idle'] .veil-persona-caption {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: none;
+}
+
+.persona-transition-veil[data-veil-phase='in'] .veil-persona-caption {
+  opacity: 0.94;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.36s ease 0.04s, transform 0.42s ease 0.04s;
+}
+
+.persona-transition-veil[data-veil-phase='out'] .veil-persona-caption {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+  transition: opacity 0.46s ease, transform 0.52s ease;
+}
+
+.veil-caption-en {
+  font-family: var(--uika-font-display);
+  font-size: 14px;
+  letter-spacing: 0.34em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+}
+
+.veil-caption-sub {
+  font-family: var(--uika-font-en);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  opacity: 0.85;
+}
+
+/* Horizontal Rotated Guitar Blueprint Photo */
+.guitar-photo-stage {
+  position: relative;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--uika-border);
+  background: var(--uika-stage-bg);
+}
+
+.guitar-photo-stage img {
+  transition: transform 0.36s var(--uika-ease);
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45));
+}
+
+.guitar-photo-stage img.is-vertical-guitar {
+  width: 150px;
+  height: 360px;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  transform: rotate(-90deg) scale(1.02);
+}
+
+.ornate-card:hover .guitar-photo-stage img.is-vertical-guitar {
+  transform: rotate(-90deg) scale(1.08);
+}
+
+.ornate-card:hover .guitar-photo-stage img:not(.is-vertical-guitar) {
+  transform: scale(1.05);
+}
+
+/* Dual Persona Sliding Pill Switch (Header — Driven Strictly by data-switch-ui for 0ms Spring Response) */
+.persona-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  background: var(--uika-bg-subtle);
+  border: 1px solid var(--uika-border);
+  border-radius: 999px;
+  padding: 3px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.24), 0 0 12px var(--uika-gold-glow);
+  transition: transform 0.2s var(--uika-ease), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.persona-switch:hover {
+  border-color: var(--uika-accent-strong);
+  box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.24), 0 0 22px var(--uika-gold-glow);
+}
+
+.persona-switch:active {
+  transform: scale(0.95);
+}
+
+.persona-switch-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7b182c 0%, #d4af6a 100%);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  will-change: transform, background;
+  transition: transform 0.42s cubic-bezier(0.34, 1.38, 0.64, 1), background 0.35s ease;
+  z-index: 1;
+}
+
+html[data-switch-ui='doloris'] .persona-switch-thumb {
+  transform: translate3d(100%, 0, 0);
+  background: linear-gradient(135deg, #7b182c 0%, #d4af6a 100%);
+}
+
+html[data-switch-ui='uika'] .persona-switch-thumb {
+  transform: translate3d(0%, 0, 0);
+  background: linear-gradient(135deg, #365a96 0%, #c89336 100%);
+}
+
+.persona-switch-node {
+  position: relative;
+  z-index: 2;
+  padding: 4px 12px;
+  font-family: var(--uika-font-en);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  color: var(--uika-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: color 0.26s ease, transform 0.32s var(--uika-ease);
+  white-space: nowrap;
+}
+
+.persona-switch-node svg {
+  transition: transform 0.48s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.persona-switch-node.active {
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.persona-switch-node.active.node-uika svg {
+  transform: rotate(90deg) scale(1.1);
+}
+
+.persona-switch-node.active.node-doloris svg {
+  transform: rotate(-18deg) scale(1.1);
+}
+
+/* Floating Astrolabe Switcher */
+.astrolabe-fab {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  z-index: 45;
+  background: var(--uika-card);
+  border: 1.5px solid var(--uika-accent);
+  color: var(--uika-accent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s var(--uika-ease), border-color 0.25s ease;
+}
+
+.astrolabe-fab:hover {
+  transform: scale(1.08);
+  border-color: var(--uika-accent-strong);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 18px var(--uika-gold-glow);
+}
+
+.astrolabe-fab svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.48s var(--uika-ease);
+}
+
+html[data-switch-ui='uika'] .astrolabe-fab svg {
+  transform: rotate(180deg);
+}
+
+.fab-tooltip {
+  position: fixed;
+  bottom: 36px;
+  right: 88px;
+  z-index: 45;
+  background: var(--uika-card);
+  border: 1px solid var(--uika-accent);
+  color: var(--uika-accent-strong);
+  font-family: var(--uika-font-serif);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  box-shadow: var(--uika-shadow);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(8px, 0, 0);
+  transition: opacity 0.25s var(--uika-ease), transform 0.25s var(--uika-ease);
+  white-space: nowrap;
+}
+
+.astrolabe-fab:hover + .fab-tooltip {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.back-to-top-fab {
+  position: fixed;
+  bottom: 88px;
+  right: 29px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  z-index: 44;
+  background: var(--uika-card);
+  border: 1px solid var(--uika-border);
+  color: var(--uika-accent);
+  box-shadow: var(--uika-shadow);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 0.28s var(--uika-ease),
+    transform 0.28s var(--uika-ease),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.back-to-top-fab.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+.back-to-top-fab:hover {
+  border-color: var(--uika-accent-strong);
+  background: var(--uika-accent);
+  color: #07050a;
+  transform: translate3d(0, -2px, 0);
+}
+
+/* Animations */
+@keyframes uikaDropdownIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scaleY(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+}
+
+.uika-dropdown-menu {
+  transform-origin: top center;
+  animation: uikaDropdownIn 0.18s var(--uika-ease);
+}
+
+.uika-select-trigger {
+  background-color: var(--uika-bg-subtle);
+  border-color: var(--uika-border);
+  color: var(--uika-text);
+}
+
+.uika-select-trigger:hover,
+.uika-select-trigger.is-open {
+  border-color: var(--uika-accent-strong);
+  box-shadow: 0 0 14px var(--uika-gold-glow);
+}
+
+.uika-dropdown-option {
+  background-color: transparent;
+  color: var(--uika-text-soft);
+  font-weight: 400;
+}
+
+.uika-dropdown-option.is-selected,
+.uika-dropdown-option:hover {
+  background-color: var(--uika-accent-soft);
+  color: var(--uika-accent-strong);
+}
+
+.uika-dropdown-option.is-selected {
+  font-weight: 600;
+}
+
+@keyframes uikaFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.uika-fade-in {
+  animation: uikaFadeIn 0.28s var(--uika-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uika-fade-in,
+  .ambient-backdrop,
+  .persona-switch-thumb,
+  .astrolabe-fab svg {
+    animation: none;
+    transition: none;
+  }
+}

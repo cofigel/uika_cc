@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Design Tokens — Single Source of Truth (Uika Daylight Starlight Base)
+   Restores the historical official-exhibition palette & baroque typography.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --uika-bg: #f7f4ec;
+  --uika-surface: #fffdf9;
+  --uika-bg-subtle: #ede6d6;
+  --uika-card: #fffdf9;
+  --uika-card-hover: #ffffff;
+  --uika-glass: rgba(247, 244, 236, 0.94);
+  --uika-stage-bg: radial-gradient(circle at 50% 45%, #fff9ea 0%, #e5edf8 88%);
+  --uika-portrait-bg: radial-gradient(ellipse at 50% 25%, #fff8e6 0%, #e6eef9 68%, #f4efe4 100%);
+
+  /* Text Hierarchy */
+  --uika-text: #222838;
+  --uika-text-soft: #465066;
+  --uika-text-muted: #687288;
+
+  /* Borders & Accents */
+  --uika-accent: #b57f2a;
+  --uika-accent-strong: #87570d;
+  --uika-accent-dim: #c49a55;
+  --uika-accent-soft: rgba(181, 127, 42, 0.14);
+  --uika-secondary: #365a96;
+  --uika-secondary-glow: #4c78c2;
+  --uika-secondary-soft: rgba(54, 90, 150, 0.12);
+  --uika-border: rgba(181, 127, 42, 0.34);
+  --uika-border-subtle: rgba(181, 127, 42, 0.2);
+  --uika-gold-glow: rgba(181, 127, 42, 0.22);
+
+  /* Semantic Status */
+  --uika-status-ok-bg: rgba(46, 204, 113, 0.14);
+  --uika-status-ok-text: #1b7f44;
+  --uika-status-warn-bg: rgba(212, 175, 55, 0.18);
+  --uika-status-warn-text: #8c600b;
+  --uika-status-info-bg: rgba(54, 90, 150, 0.14);
+  --uika-status-info-text: #284b84;
+  --uika-danger: #b02315;
+
+  /* Elevation & Gradients */
+  --uika-shadow: 0 10px 28px rgba(34, 40, 56, 0.08);
+  --uika-shadow-lg: 0 20px 48px rgba(34, 40, 56, 0.14);
+  --uika-codename-grad: linear-gradient(180deg, #365a96 0%, #b57f2a 58%, #7c5112 100%);
+  --uika-quote-bg: linear-gradient(90deg, rgba(54, 90, 150, 0.1) 0%, rgba(255, 252, 245, 0.85) 100%);
+  --uika-btn-primary-bg: linear-gradient(135deg, #365a96 0%, #233b66 100%);
+  --uika-backdrop-glow: radial-gradient(circle at 50% 10%, rgba(229, 184, 105, 0.24) 0%, transparent 55%),
+    radial-gradient(circle at 85% 55%, rgba(54, 90, 150, 0.11) 0%, transparent 50%);
+
+  /* Typography */
+  --uika-font-display: 'Cinzel Decorative', 'Cinzel', 'Georgia', serif;
+  --uika-font-en: 'Cinzel', 'Cormorant Garamond', 'Georgia', serif;
+  --uika-font-serif: 'Noto Serif JP', 'Noto Serif SC', 'Georgia', serif;
+  --uika-font-body: 'Noto Serif SC', 'Noto Serif JP', -apple-system, BlinkMacSystemFont, serif;
+  --uika-font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans', sans-serif;
+
+  /* Shape & Motion */
+  --uika-radius-sm: 2px;
+  --uika-radius-md: 4px;
+  --uika-radius-lg: 6px;
+  --uika-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
