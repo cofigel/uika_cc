@@ -326,7 +326,7 @@ export const WishlistShareModal: React.FC<WishlistShareModalProps> = ({
             type="button"
             onClick={handleDownloadPng}
             disabled={!result || rendering || items.length === 0}
-            className="cursor-pointer border px-4 py-2 text-xs font-semibold tracking-wider uppercase transition-opacity disabled:cursor-not-allowed disabled:opacity-45"
+            className="w-full cursor-pointer border px-4 py-2 text-xs font-semibold tracking-wider uppercase transition-opacity disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
             style={{
               backgroundColor: 'var(--uika-accent)',
               borderColor: 'var(--uika-accent)',

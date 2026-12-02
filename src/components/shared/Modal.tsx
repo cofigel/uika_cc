@@ -34,35 +34,35 @@ export const Modal: React.FC<ModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={title || 'Dialog'}
       onClick={onClose}
     >
       <div
-        className={`uika-card uika-fade-in relative max-h-[88vh] w-full overflow-y-auto ${maxWidthClass}`}
+        className={`uika-card uika-fade-in relative max-h-[90dvh] w-full overflow-y-auto ${maxWidthClass}`}
         style={{ backgroundColor: 'var(--uika-card)', borderColor: 'var(--uika-accent)' }}
         onClick={(e) => e.stopPropagation()}
       >
         <div
-          className="sticky top-0 z-10 flex items-center justify-between border-b px-6 py-4"
+          className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b px-4 py-3 sm:px-6 sm:py-4"
           style={{ backgroundColor: 'var(--uika-surface)', borderColor: 'var(--uika-border-subtle)' }}
         >
-          <h3 className="text-sm font-semibold tracking-wide" style={{ color: 'var(--uika-accent-strong)' }}>
+          <h3 className="min-w-0 truncate text-xs font-semibold tracking-wide sm:text-sm" style={{ color: 'var(--uika-accent-strong)' }}>
             {title}
           </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center border transition-colors hover:opacity-80"
+            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border transition-colors hover:opacity-80"
             style={{ borderColor: 'var(--uika-border)', color: 'var(--uika-text)' }}
           >
             <IconClose size={15} />
           </button>
         </div>
-        <div className="p-6 sm:p-7">{children}</div>
+        <div className="p-4 sm:p-6 lg:p-7">{children}</div>
       </div>
     </div>
   );

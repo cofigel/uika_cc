@@ -41,9 +41,9 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   const bodyText = desc || subtitle || '';
 
   return (
-    <header className="uika-fade-in mb-10">
+    <header className="uika-fade-in mb-7 sm:mb-10">
       {/* Top Breadcrumb & Right Slot */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5 text-xs sm:mb-6 sm:gap-3">
         <Link
           to="/"
           className="uika-font-en inline-flex items-center gap-1.5 tracking-[0.14em] uppercase transition-colors hover:underline"
@@ -81,7 +81,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
       <GothicDivider className="my-4" />
 
       {tabs && tabs.length > 0 && onTabChange && (
-        <div className="mt-6 flex flex-wrap justify-center gap-2.5" role="tablist">
+        <div className="mt-5 flex flex-wrap justify-center gap-2 sm:mt-6 sm:gap-2.5" role="tablist">
           {tabs.map((tab) => {
             const isActive = tab.id === activeTab;
             return (
@@ -91,7 +91,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => onTabChange(tab.id)}
-                className="cursor-pointer border px-4 py-2.5 text-xs font-semibold tracking-[0.1em] transition-colors sm:text-xs"
+                className="cursor-pointer border px-3 py-2 text-[11px] font-semibold tracking-[0.08em] transition-colors sm:px-4 sm:py-2.5 sm:text-xs sm:tracking-[0.1em]"
                 style={{
                   backgroundColor: isActive ? 'var(--uika-accent)' : 'var(--uika-card)',
                   color: isActive ? '#07050a' : 'var(--uika-text-soft)',

@@ -13,13 +13,13 @@ const OFFICIAL_LINKS = [
 export const Footer: React.FC = () => {
   return (
     <footer
-      className="mt-20 border-t py-12 text-center text-xs"
+      className="mt-14 border-t py-10 text-center text-xs sm:mt-20 sm:py-12"
       style={{ backgroundColor: 'var(--uika-bg-subtle)', borderColor: 'var(--uika-border)' }}
     >
-      <div className="mx-auto max-w-5xl px-6">
-        <div className="mb-2 flex items-center justify-center gap-2.5" style={{ color: 'var(--uika-accent)' }}>
-          <IconCrest size={24} />
-          <span className="uika-font-display text-sm tracking-[0.26em]">DOLORIS ⇄ MISUMI UIKA</span>
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <div className="mb-2 flex flex-wrap items-center justify-center gap-2" style={{ color: 'var(--uika-accent)' }}>
+          <IconCrest size={22} />
+          <span className="uika-font-display text-xs tracking-[0.16em] sm:text-sm sm:tracking-[0.26em]">DOLORIS ⇄ MISUMI UIKA</span>
         </div>
         <p
           className="mb-4 text-xs tracking-[0.14em]"

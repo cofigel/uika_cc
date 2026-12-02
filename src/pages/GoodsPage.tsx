@@ -127,7 +127,7 @@ export const GoodsPage: React.FC = () => {
       />
 
       {/* Filter Panel */}
-      <section className="ornate-card mb-8 space-y-4 p-5 sm:p-6">
+      <section className="ornate-card mb-6 space-y-3.5 p-4 sm:mb-8 sm:space-y-4 sm:p-6">
         {/* Item Types */}
         <div className="flex flex-wrap items-center gap-2.5">
           {[
@@ -216,7 +216,7 @@ export const GoodsPage: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t.goods.searchPlaceholder}
-            className="min-w-[220px] flex-1 border px-3 py-1.5 text-xs outline-none"
+            className="w-full min-w-0 border px-3 py-1.5 text-xs outline-none sm:min-w-[220px] sm:flex-1"
             style={{
               backgroundColor: 'var(--uika-bg-subtle)',
               borderColor: 'var(--uika-border-subtle)',
@@ -307,7 +307,7 @@ export const GoodsPage: React.FC = () => {
           <p className="mt-1 text-xs">{t.common.emptyHint}</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 2xl:grid-cols-4">
           {filtered.map((item) => {
             const wished = wishlist.includes(item.id);
             return (

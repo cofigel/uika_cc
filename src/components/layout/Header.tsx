@@ -42,12 +42,12 @@ export const Header: React.FC = () => {
         boxShadow: scrolled ? 'var(--uika-shadow-lg)' : 'none',
       }}
     >
-      <div className="mx-auto flex h-[68px] max-w-[1260px] items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-2 px-3 sm:h-[68px] sm:gap-3 sm:px-6">
         {/* Brand */}
-        <Link to="/" className="brand-logo flex shrink-0 items-center gap-2.5 no-underline" onClick={() => setMobileOpen(false)}>
-          <IconCrest size={28} className="brand-emblem shrink-0" />
-          <div className="leading-tight">
-            <div className="uika-font-display text-sm font-bold tracking-[0.2em]" style={{ color: 'var(--uika-accent)' }}>
+        <Link to="/" className="brand-logo flex min-w-0 shrink items-center gap-2 no-underline sm:shrink-0 sm:gap-2.5" onClick={() => setMobileOpen(false)}>
+          <IconCrest size={24} className="brand-emblem shrink-0 sm:h-7 sm:w-7" />
+          <div className="min-w-0 leading-tight">
+            <div className="uika-font-display truncate text-xs font-bold tracking-[0.12em] sm:text-sm sm:tracking-[0.2em]" style={{ color: 'var(--uika-accent)' }}>
               {persona === 'doloris' ? 'DOLORIS' : 'MISUMI UIKA'}
             </div>
             <div
@@ -79,11 +79,11 @@ export const Header: React.FC = () => {
         </nav>
 
         {/* Controls: Search, Language, Sliding Dual-Persona Switch, Mobile Menu */}
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs transition-colors hover:border-[var(--uika-accent)]"
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-2 text-xs transition-colors hover:border-[var(--uika-accent)] sm:h-auto sm:px-2.5 sm:py-1.5"
             style={{
               backgroundColor: 'var(--uika-bg-subtle)',
               borderColor: 'var(--uika-border)',
@@ -101,16 +101,18 @@ export const Header: React.FC = () => {
             </kbd>
           </button>
 
-          {/* Custom Gothic Language Select */}
-          <GothicSelect
-            value={lang}
-            options={LANG_OPTIONS}
-            onChange={(next) => setLang(next)}
-            ariaLabel="Language"
-            leadingIcon={<IconGlobe size={13} />}
-            variant="pill"
-            align="right"
-          />
+          {/* Custom Gothic Language Select (Desktop / Tablet; inside mobile drawer on phones) */}
+          <div className="hidden sm:block">
+            <GothicSelect
+              value={lang}
+              options={LANG_OPTIONS}
+              onChange={(next) => setLang(next)}
+              ariaLabel="Language"
+              leadingIcon={<IconGlobe size={13} />}
+              variant="pill"
+              align="right"
+            />
+          </div>
 
           {/* Historical Dual-Persona Sliding Pill Switch */}
           <button
@@ -147,7 +149,7 @@ export const Header: React.FC = () => {
       {/* Mobile Nav Panel */}
       {mobileOpen && (
         <nav
-          className="border-t px-4 py-3 lg:hidden"
+          className="space-y-3 border-t px-4 py-3.5 lg:hidden"
           style={{ backgroundColor: 'var(--uika-card)', borderColor: 'var(--uika-border)' }}
           aria-label="Mobile Navigation"
         >
@@ -168,6 +170,34 @@ export const Header: React.FC = () => {
                 {item.label}
               </NavLink>
             ))}
+          </div>
+
+          {/* Compact Language Switcher for Mobile Phones */}
+          <div
+            className="flex flex-wrap items-center justify-between gap-2 border-t pt-3 sm:hidden"
+            style={{ borderColor: 'var(--uika-border-subtle)' }}
+          >
+            <span className="inline-flex items-center gap-1.5 text-[11px]" style={{ color: 'var(--uika-text-muted)' }}>
+              <IconGlobe size={13} />
+              <span>Language</span>
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {LANG_OPTIONS.map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => setLang(opt.value)}
+                  className="cursor-pointer border px-2 py-1 text-[11px] font-medium"
+                  style={{
+                    backgroundColor: lang === opt.value ? 'var(--uika-accent)' : 'var(--uika-bg-subtle)',
+                    borderColor: lang === opt.value ? 'var(--uika-accent)' : 'var(--uika-border-subtle)',
+                    color: lang === opt.value ? '#0b0811' : 'var(--uika-text-soft)',
+                  }}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
           </div>
         </nav>
       )}

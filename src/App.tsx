@@ -49,7 +49,7 @@ export const App: React.FC = () => {
         <div className="relative z-10 flex min-h-screen flex-col">
           <Header />
           <GlobalSearchModal />
-          <main className="mx-auto w-full max-w-[1240px] flex-1 px-5 py-10 sm:px-10 sm:py-12">
+          <main className="mx-auto w-full max-w-[1320px] flex-1 px-4 py-6 sm:px-8 sm:py-10 lg:px-10 lg:py-12 2xl:max-w-[1440px]">
             <ErrorBoundary>
               <Suspense fallback={<PageFallback />}>
                 <Routes>

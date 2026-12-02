@@ -179,7 +179,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div>
-            <h1 className="uika-codename text-5xl font-bold leading-[1.06] tracking-[0.12em] sm:text-6xl lg:text-[72px]">
+            <h1 className="uika-codename break-words text-3xl font-bold leading-[1.08] tracking-[0.08em] sm:text-5xl sm:tracking-[0.12em] md:text-6xl lg:text-[72px]">
               {isDoloris ? 'DOLORIS' : 'UIKA MISUMI'}
             </h1>
 
