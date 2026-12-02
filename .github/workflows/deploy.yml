@@ -1,0 +1,69 @@
+name: Build and Deploy to 1Panel
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify data integrity
+        run: npm run verify:data -- --offline
+
+      - name: Build production bundle
+        env:
+          VITE_MEDIA_MODE: ${{ vars.VITE_MEDIA_MODE || 'origin' }}
+          VITE_MEDIA_BASE_URL: ${{ vars.VITE_MEDIA_BASE_URL || '/media' }}
+        run: npm run build
+
+      - name: Configure SSH
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "${DEPLOY_PORT:-22}" -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Deploy static site and backup metadata
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          BACKUP_APP_PATH: ${{ vars.BACKUP_APP_PATH || '/opt/uika-backup/app' }}
+        run: |
+          PORT="${DEPLOY_PORT:-22}"
+          SSH_CMD="ssh -i ~/.ssh/id_deploy -p ${PORT} -o StrictHostKeyChecking=yes"
+
+          # Ensure target directories exist on server
+          $SSH_CMD "${DEPLOY_USER}@${DEPLOY_HOST}" "mkdir -p '${DEPLOY_PATH}' '${BACKUP_APP_PATH}/scripts' '${BACKUP_APP_PATH}/src/data'"
+
+          # Sync production dist/ to 1Panel static site root
+          rsync -az --delete -e "$SSH_CMD" dist/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/"
+
+          # Sync lightweight backup script & catalog metadata for server-side local media backup
+          rsync -az -e "$SSH_CMD" scripts/backup-assets.mjs "${DEPLOY_USER}@${DEPLOY_HOST}:${BACKUP_APP_PATH}/scripts/"
+          rsync -az --delete -e "$SSH_CMD" src/data/ "${DEPLOY_USER}@${DEPLOY_HOST}:${BACKUP_APP_PATH}/src/data/"
