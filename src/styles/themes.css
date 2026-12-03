@@ -30,6 +30,12 @@ html[data-persona='doloris'] {
   --uika-border: rgba(212, 175, 106, 0.34);
   --uika-border-subtle: rgba(212, 175, 106, 0.2);
   --uika-gold-glow: rgba(212, 175, 106, 0.24);
+  --uika-rim-light: rgba(243, 220, 153, 0.2);
+  --uika-title-glow: rgba(212, 175, 106, 0.32);
+  --uika-cursor-glow: rgba(223, 179, 104, 0.13);
+  --uika-cursor-glow-outer: rgba(123, 24, 44, 0.09);
+  --uika-beam-primary: rgba(212, 175, 106, 0.14);
+  --uika-beam-secondary: rgba(145, 36, 66, 0.16);
 
   /* Semantic Status */
   --uika-status-ok-bg: rgba(46, 204, 113, 0.16);

@@ -4,6 +4,7 @@ import { useApp } from '../../context/AppContext';
 export const AmbientStage: React.FC = () => {
   const { persona, uiPersona, veilState, togglePersona, lang } = useApp();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const cursorAuraRef = useRef<HTMLDivElement | null>(null);
   const personaRef = useRef(persona);
   personaRef.current = persona;
 
@@ -23,7 +24,58 @@ export const AmbientStage: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Moonlight stardust particle canvas (with upward breeze during persona switch)
+  // Smooth GPU-composited cursor lantern glow (desktop pointer-fine devices only)
+  useEffect(() => {
+    const aura = cursorAuraRef.current;
+    if (!aura) return;
+    if (
+      window.matchMedia &&
+      (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        window.matchMedia('(pointer: coarse)').matches)
+    ) {
+      return;
+    }
+
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.3;
+    let curX = targetX;
+    let curY = targetY;
+    let active = false;
+    let rafId = 0;
+
+    const onMove = (e: MouseEvent) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!active) {
+        active = true;
+        aura.style.opacity = '1';
+      }
+    };
+
+    const onLeave = () => {
+      active = false;
+      aura.style.opacity = '0';
+    };
+
+    const tick = () => {
+      curX += (targetX - curX) * 0.11;
+      curY += (targetY - curY) * 0.11;
+      aura.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) translate3d(-50%, -50%, 0)`;
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('mousemove', onMove, { passive: true });
+    document.addEventListener('mouseleave', onLeave);
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseleave', onLeave);
+    };
+  }, []);
+
+  // Moonlight stardust & soft bokeh light-orb canvas (with upward breeze during persona switch)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -44,16 +96,17 @@ export const AmbientStage: React.FC = () => {
     };
     window.addEventListener('resize', handleResize);
 
-    const particleCount = Math.min(48, Math.max(24, Math.floor(width / 32)));
-    const particles = Array.from({ length: particleCount }, () => ({
+    const particleCount = Math.min(54, Math.max(26, Math.floor(width / 28)));
+    const particles = Array.from({ length: particleCount }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: Math.random() * 1.6 + 0.5,
-      vx: (Math.random() - 0.5) * 0.16,
-      vy: -(Math.random() * 0.24 + 0.08),
-      alpha: Math.random() * 0.48 + 0.14,
+      r: i < 7 ? Math.random() * 26 + 18 : Math.random() * 1.7 + 0.55,
+      vx: (Math.random() - 0.5) * (i < 7 ? 0.12 : 0.18),
+      vy: -(Math.random() * (i < 7 ? 0.14 : 0.25) + 0.06),
+      alpha: i < 7 ? Math.random() * 0.08 + 0.04 : Math.random() * 0.52 + 0.16,
       phase: Math.random() * Math.PI * 2,
-      diamond: Math.random() > 0.7,
+      diamond: i >= 7 && Math.random() > 0.66,
+      bokeh: i < 7,
     }));
 
     const draw = () => {
@@ -70,30 +123,64 @@ export const AmbientStage: React.FC = () => {
       for (const p of particles) {
         p.x += p.vx;
         p.y += p.vy * (1 + boost * 7.5);
-        p.phase += 0.014 + boost * 0.03;
+        p.phase += (p.bokeh ? 0.008 : 0.015) + boost * 0.03;
 
-        if (p.y < -12) {
-          p.y = height + 12;
+        if (p.y < -p.r - 12) {
+          p.y = height + p.r + 12;
           p.x = Math.random() * width;
         }
-        if (p.x < -12) p.x = width + 12;
-        if (p.x > width + 12) p.x = -12;
+        if (p.x < -p.r - 12) p.x = width + p.r + 12;
+        if (p.x > width + p.r + 12) p.x = -p.r - 12;
 
-        const twinkle = 0.55 + 0.45 * Math.sin(p.phase);
-        const a = Math.min(0.95, p.alpha * twinkle * (1 + boost * 0.6));
+        const twinkle = 0.52 + 0.48 * Math.sin(p.phase);
+        const a = Math.min(0.96, p.alpha * twinkle * (1 + boost * 0.65));
+
+        if (p.bokeh) {
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+          if (isDoloris) {
+            g.addColorStop(0, `rgba(243, 220, 153, ${a.toFixed(3)})`);
+            g.addColorStop(0.5, `rgba(212, 175, 106, ${(a * 0.35).toFixed(3)})`);
+            g.addColorStop(1, 'rgba(212, 175, 106, 0)');
+          } else {
+            g.addColorStop(0, `rgba(245, 206, 120, ${(a * 1.15).toFixed(3)})`);
+            g.addColorStop(0.55, `rgba(181, 127, 42, ${(a * 0.3).toFixed(3)})`);
+            g.addColorStop(1, 'rgba(181, 127, 42, 0)');
+          }
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          continue;
+        }
+
         ctx.fillStyle = isDoloris
-          ? `rgba(212, 175, 106, ${a.toFixed(3)})`
-          : `rgba(181, 127, 42, ${(a * 0.85).toFixed(3)})`;
+          ? `rgba(232, 198, 128, ${a.toFixed(3)})`
+          : `rgba(185, 132, 46, ${(a * 0.88).toFixed(3)})`;
 
         if (p.diamond) {
-          const s = p.r * 2.1;
+          const s = p.r * 2.25;
           ctx.beginPath();
           ctx.moveTo(p.x, p.y - s);
-          ctx.lineTo(p.x + s * 0.65, p.y);
+          ctx.lineTo(p.x + s * 0.58, p.y);
           ctx.lineTo(p.x, p.y + s);
-          ctx.lineTo(p.x - s * 0.65, p.y);
+          ctx.lineTo(p.x - s * 0.58, p.y);
           ctx.closePath();
           ctx.fill();
+
+          // Delicate cross-glint at peak twinkle
+          if (twinkle > 0.88) {
+            ctx.strokeStyle = isDoloris
+              ? `rgba(255, 244, 214, ${(a * 0.55).toFixed(3)})`
+              : `rgba(214, 158, 56, ${(a * 0.45).toFixed(3)})`;
+            ctx.lineWidth = 0.7;
+            const flare = s * 1.65;
+            ctx.beginPath();
+            ctx.moveTo(p.x - flare, p.y);
+            ctx.lineTo(p.x + flare, p.y);
+            ctx.moveTo(p.x, p.y - flare);
+            ctx.lineTo(p.x, p.y + flare);
+            ctx.stroke();
+          }
         } else {
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -133,6 +220,11 @@ export const AmbientStage: React.FC = () => {
 
       <div className="ambient-backdrop night-layer" aria-hidden="true" />
       <div className="ambient-backdrop day-layer" aria-hidden="true" />
+      <div className="ambient-beams" aria-hidden="true">
+        <div className="ambient-beam beam-left" />
+        <div className="ambient-beam beam-right" />
+      </div>
+      <div ref={cursorAuraRef} className="cursor-light-aura" aria-hidden="true" />
       <canvas ref={canvasRef} id="moonlight-canvas" aria-hidden="true" />
 
       {/* 4-Layer Optical Frosted Lens, Aura Bloom, Click-Origin Light Ring & Celestial Astrolabe Veil */}

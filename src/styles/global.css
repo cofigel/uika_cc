@@ -76,7 +76,84 @@ html[data-persona='uika'] .ambient-backdrop.day-layer {
   height: 100%;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.65;
+  opacity: 0.72;
+}
+
+/* Volumetric Stage Spotlights (Doloris) / Cathedral Sunbeams (Uika) */
+.ambient-beams {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ambient-beam {
+  position: absolute;
+  top: -22%;
+  width: 48vw;
+  min-width: 360px;
+  height: 120vh;
+  filter: blur(42px);
+  will-change: transform, opacity;
+  opacity: 0.7;
+}
+
+.ambient-beam.beam-left {
+  left: -10%;
+  background: linear-gradient(155deg, var(--uika-beam-primary) 0%, transparent 68%);
+  transform-origin: top left;
+  animation: beamSwayLeft 15s ease-in-out infinite alternate;
+}
+
+.ambient-beam.beam-right {
+  right: -12%;
+  background: linear-gradient(205deg, var(--uika-beam-secondary) 0%, transparent 66%);
+  transform-origin: top right;
+  animation: beamSwayRight 19s ease-in-out infinite alternate;
+}
+
+@keyframes beamSwayLeft {
+  0% {
+    transform: rotate(-10deg) translate3d(0, 0, 0) scale(1);
+    opacity: 0.52;
+  }
+  100% {
+    transform: rotate(-3deg) translate3d(3%, 2%, 0) scale(1.06);
+    opacity: 0.82;
+  }
+}
+
+@keyframes beamSwayRight {
+  0% {
+    transform: rotate(9deg) translate3d(0, 0, 0) scale(1);
+    opacity: 0.48;
+  }
+  100% {
+    transform: rotate(2deg) translate3d(-3%, 2%, 0) scale(1.07);
+    opacity: 0.76;
+  }
+}
+
+/* Smooth GPU-Composited Cursor Lantern Aura */
+.cursor-light-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.45s ease;
+  background: radial-gradient(
+    circle,
+    var(--uika-cursor-glow) 0%,
+    var(--uika-cursor-glow-outer) 42%,
+    transparent 72%
+  );
 }
 
 /* ==========================================================================
@@ -88,7 +165,7 @@ html[data-persona='uika'] .ambient-backdrop.day-layer {
   background-color: var(--uika-card);
   border: 1px solid var(--uika-border);
   border-radius: var(--uika-radius-sm);
-  box-shadow: var(--uika-shadow);
+  box-shadow: var(--uika-shadow), inset 0 1px 0 var(--uika-rim-light);
   transition:
     border-color 0.26s var(--uika-ease),
     transform 0.28s var(--uika-ease),
@@ -127,7 +204,10 @@ html[data-persona='uika'] .ambient-backdrop.day-layer {
 .ornate-card-interactive:hover {
   border-color: var(--uika-accent-strong);
   transform: translate3d(0, -3px, 0);
-  box-shadow: var(--uika-shadow-lg), 0 0 18px var(--uika-gold-glow);
+  box-shadow:
+    var(--uika-shadow-lg),
+    0 0 22px var(--uika-gold-glow),
+    inset 0 1px 0 var(--uika-rim-light);
 }
 
 .ornate-card:hover::before,
@@ -250,6 +330,7 @@ button.uika-surface:hover {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 22px var(--uika-title-glow));
 }
 
 /* Gothic Dividers & Centered Exhibition Section Headers */
@@ -276,6 +357,7 @@ button.uika-surface:hover {
   height: 22px;
   margin: 0 14px;
   fill: var(--uika-accent);
+  filter: drop-shadow(0 0 8px var(--uika-gold-glow));
   flex-shrink: 0;
 }
 
@@ -373,14 +455,32 @@ button.uika-surface:hover {
 }
 
 .btn-gothic.primary {
+  position: relative;
+  overflow: hidden;
   background: var(--uika-btn-primary-bg);
   color: #ffffff;
   border: 1px solid var(--uika-accent);
+  box-shadow: 0 0 16px var(--uika-gold-glow);
+}
+
+.btn-gothic.primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 248, 224, 0.36) 50%, transparent 80%);
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.65s var(--uika-ease);
+  pointer-events: none;
+}
+
+.btn-gothic.primary:hover::before {
+  transform: translate3d(120%, 0, 0);
 }
 
 .btn-gothic.primary:hover {
   background: var(--uika-accent);
   color: #07050a;
+  box-shadow: 0 0 24px var(--uika-gold-glow);
   transform: translate3d(0, -2px, 0);
 }
 
@@ -1264,7 +1364,11 @@ html[data-switch-ui='uika'] .astrolabe-fab svg {
   }
 }
 
-@media (hover: none) {
+@media (hover: none), (pointer: coarse) {
+  .cursor-light-aura {
+    display: none;
+  }
+
   .fab-tooltip {
     display: none;
   }
@@ -1283,9 +1387,14 @@ html[data-switch-ui='uika'] .astrolabe-fab svg {
 @media (prefers-reduced-motion: reduce) {
   .uika-fade-in,
   .ambient-backdrop,
+  .ambient-beam,
   .persona-switch-thumb,
   .astrolabe-fab svg {
     animation: none;
     transition: none;
+  }
+
+  .cursor-light-aura {
+    display: none;
   }
 }

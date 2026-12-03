@@ -30,6 +30,12 @@
   --uika-border: rgba(181, 127, 42, 0.34);
   --uika-border-subtle: rgba(181, 127, 42, 0.2);
   --uika-gold-glow: rgba(181, 127, 42, 0.22);
+  --uika-rim-light: rgba(255, 252, 240, 0.85);
+  --uika-title-glow: rgba(214, 162, 66, 0.22);
+  --uika-cursor-glow: rgba(214, 162, 66, 0.14);
+  --uika-cursor-glow-outer: rgba(54, 90, 150, 0.06);
+  --uika-beam-primary: rgba(242, 198, 112, 0.2);
+  --uika-beam-secondary: rgba(76, 120, 194, 0.11);
 
   /* Semantic Status */
   --uika-status-ok-bg: rgba(46, 204, 113, 0.14);
