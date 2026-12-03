@@ -1,4 +1,5 @@
 import React from 'react';
+import { useApp } from '../../context/AppContext';
 import { GothicDivider } from '../shared/GothicDivider';
 import { IconCrest, IconExternal } from '../shared/Icons';
 
@@ -11,6 +12,7 @@ const OFFICIAL_LINKS = [
 ];
 
 export const Footer: React.FC = () => {
+  const { persona } = useApp();
   return (
     <footer
       className="mt-14 border-t py-10 text-center text-xs sm:mt-20 sm:py-12"
@@ -18,7 +20,7 @@ export const Footer: React.FC = () => {
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="mb-2 flex flex-wrap items-center justify-center gap-2" style={{ color: 'var(--uika-accent)' }}>
-          <IconCrest size={22} />
+          <IconCrest size={26} persona={persona} />
           <span className="uika-font-display text-xs tracking-[0.16em] sm:text-sm sm:tracking-[0.26em]">DOLORIS ⇄ MISUMI UIKA</span>
         </div>
         <p

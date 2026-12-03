@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="bgN" cx="50%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#25173b"/>
+      <stop offset="68%" stop-color="#120b1d"/>
+      <stop offset="100%" stop-color="#090610"/>
+    </radialGradient>
+    <linearGradient id="goldRingN" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff4d6"/>
+      <stop offset="50%" stop-color="#d4af6a"/>
+      <stop offset="100%" stop-color="#8f6729"/>
+    </linearGradient>
+    <linearGradient id="moonN" x1="19" y1="17" x2="44" y2="47" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff7e0"/>
+      <stop offset="50%" stop-color="#e2b96f"/>
+      <stop offset="100%" stop-color="#9e712c"/>
+    </linearGradient>
+    <linearGradient id="starN" x1="36" y1="19" x2="36" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f7e1ad"/>
+      <stop offset="100%" stop-color="#c99844"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Clean concentric baroque circular medallion -->
+  <circle cx="32" cy="32" r="29.5" fill="url(#bgN)" stroke="url(#goldRingN)" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="25.6" stroke="#d4af6a" stroke-opacity="0.48" stroke-width="0.8"/>
+  <circle cx="32" cy="32" r="22.8" stroke="#d4af6a" stroke-opacity="0.22" stroke-width="0.6" stroke-dasharray="1.8 2.6"/>
+
+  <!-- 8-way mathematically symmetric geometric ring ornaments (4 cardinal diamonds + 4 diagonal beads) -->
+  <polygon points="32,1.6 33.7,4.2 32,6.8 30.3,4.2" fill="#f7e3b2"/>
+  <polygon points="32,62.4 33.7,59.8 32,57.2 30.3,59.8" fill="#d4af6a"/>
+  <polygon points="1.6,32 4.2,30.3 6.8,32 4.2,33.7" fill="#d4af6a"/>
+  <polygon points="62.4,32 59.8,30.3 57.2,32 59.8,33.7" fill="#d4af6a"/>
+
+  <!-- 4 diagonal symmetric starlight beads seated cleanly on r=25.6 -->
+  <circle cx="13.9" cy="13.9" r="1.45" fill="#f3dc99"/>
+  <circle cx="50.1" cy="13.9" r="1.45" fill="#f3dc99"/>
+  <circle cx="13.9" cy="50.1" r="1.45" fill="#f3dc99"/>
+  <circle cx="50.1" cy="50.1" r="1.45" fill="#f3dc99"/>
+
+  <!-- Optically centered crescent & layered 8-ray star (zero stray curves) -->
+  <g transform="translate(0.5, 0.5)">
+    <path d="M33.2 18.2C25.6 19.0 19.8 25.5 20.5 33.2C21.2 40.6 27.5 46.1 34.9 45.7C38.5 45.5 41.7 43.9 43.8 41.4C41.4 42.8 38.6 43.4 35.6 43.1C28.5 42.3 23.4 36.1 24.2 29.1C24.8 24.1 28.2 20.1 33.2 18.2Z" fill="url(#moonN)"/>
+    <path d="M35.8 19.8L37.0 27.7L44.0 29.0L37.0 30.3L35.8 38.2L34.6 30.3L27.6 29.0L34.6 27.7L35.8 19.8Z" fill="url(#starN)"/>
+    <path d="M35.8 23.8L36.5 28.3L41.0 29.0L36.5 29.7L35.8 34.2L35.1 29.7L30.6 29.0L35.1 28.3L35.8 23.8Z" transform="rotate(45 35.8 29.0)" fill="#f3dc99" fill-opacity="0.62"/>
+    <circle cx="35.8" cy="29.0" r="1.2" fill="#ffffff"/>
+    <path d="M40.8 35.4L41.4 37.3L43.3 37.9L41.4 38.5L40.8 40.4L40.2 38.5L38.3 37.9L40.2 37.3L40.8 35.4Z" fill="#f7e3b2"/>
+    <circle cx="30.8" cy="36.0" r="0.85" fill="#d4af6a" fill-opacity="0.82"/>
+  </g>
+</svg>

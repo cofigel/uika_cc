@@ -166,11 +166,70 @@ export const IconCheck: React.FC<IconProps> = ({ size, className }) => (
   </svg>
 );
 
-export const IconCrest: React.FC<IconProps> = ({ size = 28, className }) => (
-  <svg width={size} height={size} viewBox="0 0 64 64" fill="none" stroke="currentColor" className={className} aria-hidden="true">
-    <polygon points="32,5 58,48 6,48" strokeWidth="2.2" />
-    <polygon points="32,58 58,16 6,16" strokeWidth="1.2" strokeDasharray="3 2" opacity="0.7" />
-    <circle cx="32" cy="32" r="9" strokeWidth="1.8" />
-    <circle cx="32" cy="32" r="3" fill="currentColor" />
-  </svg>
-);
+export const IconCrest: React.FC<IconProps & { persona?: 'doloris' | 'uika' }> = ({
+  size = 28,
+  className,
+  persona = 'doloris',
+}) => {
+  if (persona === 'uika') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+        <circle cx="32" cy="32" r="29.5" stroke="currentColor" strokeWidth="1.5" fill="var(--uika-surface)" />
+        <circle cx="32" cy="32" r="25.6" stroke="currentColor" strokeOpacity="0.45" strokeWidth="0.85" />
+        <circle cx="32" cy="32" r="22.8" stroke="currentColor" strokeOpacity="0.24" strokeWidth="0.6" strokeDasharray="1.8 2.6" />
+        <polygon points="32,1.6 33.7,4.2 32,6.8 30.3,4.2" fill="currentColor" />
+        <polygon points="32,62.4 33.7,59.8 32,57.2 30.3,59.8" fill="currentColor" fillOpacity="0.85" />
+        <polygon points="1.6,32 4.2,30.3 6.8,32 4.2,33.7" fill="currentColor" fillOpacity="0.85" />
+        <polygon points="62.4,32 59.8,30.3 57.2,32 59.8,33.7" fill="currentColor" fillOpacity="0.85" />
+        <circle cx="13.9" cy="13.9" r="1.45" fill="currentColor" />
+        <circle cx="50.1" cy="13.9" r="1.45" fill="currentColor" />
+        <circle cx="13.9" cy="50.1" r="1.45" fill="currentColor" />
+        <circle cx="50.1" cy="50.1" r="1.45" fill="currentColor" />
+        <path d="M32 27.5 L21.4 39.5 L42.6 39.5 Z" stroke="currentColor" strokeOpacity="0.46" strokeWidth="0.8" />
+        <path d="M17.2 38.4C22.4 44.6 41.6 44.6 46.8 38.4C41.2 42.2 22.8 42.2 17.2 38.4Z" fill="currentColor" fillOpacity="0.82" />
+        <polygon points="32,44.4 33.4,46.2 32,48.0 30.6,46.2" fill="currentColor" />
+        <path d="M32 15.5L33.4 26.1L43.8 27.5L33.4 28.9L32 39.5L30.6 28.9L20.2 27.5L30.6 26.1L32 15.5Z" fill="currentColor" />
+        <path
+          d="M32 20.6L33.0 26.5L38.9 27.5L33.0 28.5L32 34.4L31.0 28.5L25.1 27.5L31.0 26.5L32 20.6Z"
+          transform="rotate(45 32 27.5)"
+          fill="currentColor"
+          fillOpacity="0.58"
+        />
+        <circle cx="32" cy="27.5" r="2.2" fill="var(--uika-surface)" stroke="currentColor" strokeWidth="0.9" />
+        <path d="M21.4 36.0L22.2 38.7L24.9 39.5L22.2 40.3L21.4 43.0L20.6 40.3L17.9 39.5L20.6 38.7L21.4 36.0Z" fill="currentColor" />
+        <path d="M42.6 36.0L43.4 38.7L46.1 39.5L43.4 40.3L42.6 43.0L41.8 40.3L39.1 39.5L41.8 38.7L42.6 36.0Z" fill="currentColor" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+      <circle cx="32" cy="32" r="29.5" stroke="currentColor" strokeWidth="1.5" fill="var(--uika-bg)" />
+      <circle cx="32" cy="32" r="25.6" stroke="currentColor" strokeOpacity="0.48" strokeWidth="0.85" />
+      <circle cx="32" cy="32" r="22.8" stroke="currentColor" strokeOpacity="0.22" strokeWidth="0.6" strokeDasharray="1.8 2.6" />
+      <polygon points="32,1.6 33.7,4.2 32,6.8 30.3,4.2" fill="currentColor" />
+      <polygon points="32,62.4 33.7,59.8 32,57.2 30.3,59.8" fill="currentColor" fillOpacity="0.85" />
+      <polygon points="1.6,32 4.2,30.3 6.8,32 4.2,33.7" fill="currentColor" fillOpacity="0.85" />
+      <polygon points="62.4,32 59.8,30.3 57.2,32 59.8,33.7" fill="currentColor" fillOpacity="0.85" />
+      <circle cx="13.9" cy="13.9" r="1.45" fill="currentColor" />
+      <circle cx="50.1" cy="13.9" r="1.45" fill="currentColor" />
+      <circle cx="13.9" cy="50.1" r="1.45" fill="currentColor" />
+      <circle cx="50.1" cy="50.1" r="1.45" fill="currentColor" />
+      <g transform="translate(0.5, 0.5)">
+        <path
+          d="M33.2 18.2C25.6 19.0 19.8 25.5 20.5 33.2C21.2 40.6 27.5 46.1 34.9 45.7C38.5 45.5 41.7 43.9 43.8 41.4C41.4 42.8 38.6 43.4 35.6 43.1C28.5 42.3 23.4 36.1 24.2 29.1C24.8 24.1 28.2 20.1 33.2 18.2Z"
+          fill="currentColor"
+          fillOpacity="0.92"
+        />
+        <path d="M35.8 19.8L37.0 27.7L44.0 29.0L37.0 30.3L35.8 38.2L34.6 30.3L27.6 29.0L34.6 27.7L35.8 19.8Z" fill="var(--uika-accent-strong)" />
+        <path
+          d="M35.8 23.8L36.5 28.3L41.0 29.0L36.5 29.7L35.8 34.2L35.1 29.7L30.6 29.0L35.1 28.3L35.8 23.8Z"
+          transform="rotate(45 35.8 29.0)"
+          fill="currentColor"
+          fillOpacity="0.62"
+        />
+        <path d="M40.8 35.4L41.4 37.3L43.3 37.9L41.4 38.5L40.8 40.4L40.2 38.5L38.3 37.9L40.2 37.3L40.8 35.4Z" fill="var(--uika-accent-strong)" />
+      </g>
+    </svg>
+  );
+};

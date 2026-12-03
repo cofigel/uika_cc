@@ -45,7 +45,7 @@ export const Header: React.FC = () => {
       <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-2 px-3 sm:h-[68px] sm:gap-3 sm:px-6">
         {/* Brand */}
         <Link to="/" className="brand-logo flex min-w-0 shrink items-center gap-2 no-underline sm:shrink-0 sm:gap-2.5" onClick={() => setMobileOpen(false)}>
-          <IconCrest size={24} className="brand-emblem shrink-0 sm:h-7 sm:w-7" />
+          <IconCrest size={28} persona={persona} className="brand-emblem shrink-0 sm:h-8 sm:w-8" />
           <div className="min-w-0 leading-tight">
             <div className="uika-font-display truncate text-xs font-bold tracking-[0.12em] sm:text-sm sm:tracking-[0.2em]" style={{ color: 'var(--uika-accent)' }}>
               {persona === 'doloris' ? 'DOLORIS' : 'MISUMI UIKA'}

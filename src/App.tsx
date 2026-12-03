@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect } from 'react';
-import { HashRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
-import { AppProvider } from './context/AppContext';
+import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { AppProvider, useApp } from './context/AppContext';
 import { AmbientStage } from './components/layout/AmbientStage';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
@@ -15,6 +15,39 @@ const GoodsPage = lazy(() => import('./pages/GoodsPage').then((m) => ({ default:
 const GamePage = lazy(() => import('./pages/GamePage').then((m) => ({ default: m.GamePage })));
 
 const HALL_ROUTES = ['/', '/chronicle', '/music', '/gallery', '/goods', '/game'];
+
+const DocumentHeadSync: React.FC = () => {
+  const { pathname } = useLocation();
+  const { t, persona } = useApp();
+
+  useEffect(() => {
+    const pageTitleMap: Record<string, string> = {
+      '/': t.nav.home,
+      '/chronicle': t.nav.chronicle,
+      '/music': t.nav.music,
+      '/gallery': t.nav.gallery,
+      '/goods': t.nav.goods,
+      '/game': t.nav.game,
+    };
+    const label = pageTitleMap[pathname] || t.nav.home;
+    document.title = `${label} · UIKA.CC`;
+  }, [pathname, t]);
+
+  useEffect(() => {
+    const iconHref = persona === 'uika' ? './favicon-uika.svg' : './favicon-doloris.svg';
+    let link = document.getElementById('uika-favicon') as HTMLLinkElement | null;
+    if (!link) {
+      link = document.createElement('link');
+      link.id = 'uika-favicon';
+      link.rel = 'icon';
+      link.type = 'image/svg+xml';
+      document.head.appendChild(link);
+    }
+    link.href = iconHref;
+  }, [persona]);
+
+  return null;
+};
 
 const HallShortcuts: React.FC = () => {
   const navigate = useNavigate();
@@ -44,6 +77,7 @@ export const App: React.FC = () => {
   return (
     <AppProvider>
       <HashRouter>
+        <DocumentHeadSync />
         <HallShortcuts />
         <AmbientStage />
         <div className="relative z-10 flex min-h-screen flex-col">
