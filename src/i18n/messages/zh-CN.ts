@@ -15,6 +15,7 @@ export const zhCN: UiMessages = {
     personaDoloris: 'Doloris',
     personaUika: '初华',
     wishlist: '收藏单',
+    languageLabel: '语言',
   },
   ambient: {
     switchToUika: '切换人格 · 白昼初华',
@@ -32,6 +33,8 @@ export const zhCN: UiMessages = {
     emptyHint: '请尝试调整筛选条件或清空搜索关键词。',
     itemsUnit: '项',
     serverLabel: '区服视角',
+    errorFallbackDesc: '当前展馆加载遇到临时异常，其他展馆不受影响。您可以刷新本区或返回人物志主页。',
+    retryLoad: '重试加载',
   },
   home: {
     hallsTitle: '三角初华 / Doloris 角色专题展馆',
@@ -57,7 +60,7 @@ export const zhCN: UiMessages = {
         code: 'HALL 03',
         badge: '私服/舞台立绘 · 原画 · 诗篇手记 · 75原声',
         title: '画廊 · 视觉与原声',
-        desc: '纯净欣赏角色双形态全身立绘、无数值卡面原画、极具文学气息的留影诗篇手记（附配乐）、四格漫画及 75 条原声语音。',
+        desc: '纯净欣赏角色双形态全身立绘、无数值卡面原画、极具文学气息的留影诗篇手记（附配乐）、一格漫画及 75 条原声语音。',
       },
       {
         path: '/goods',
@@ -85,6 +88,7 @@ export const zhCN: UiMessages = {
       name: '姓名 / 代号',
       cast: '饰演 / 声优',
       units: '所属组合',
+      unitsValue: 'Ave Mujica (Gt.&Vo. / 作词) · sumimi (Gt.&Vo.)',
       birthday: '生日 · 星座',
       height: '身高',
       school: '学校 · 班级',
@@ -170,7 +174,7 @@ export const zhCN: UiMessages = {
     tabOutfitsArt: '立绘与卡面原画 ({count})',
     tabDiaries: '留影诗篇手记 ({count}篇)',
     tabVoices: '原声语音室 ({count})',
-    tabExtras: '四格漫画 · 贴纸 · 场景',
+    tabExtras: '一格漫画 · 贴纸 · 场景',
     outfitCasual: '三角初华 · 日常私服',
     outfitStage: 'Doloris · 舞台演出服',
     switchOutfits: '切换初华 / Doloris 全身立绘造型',
@@ -212,7 +216,7 @@ export const zhCN: UiMessages = {
     onlyWishlist: '仅看收藏单',
     addWishlist: '加入收藏单',
     inWishlist: '已在收藏单',
-    wishlistTotal: '收藏单合计（目安）',
+    wishlistTotal: '收藏单合计（参考）',
     itemTypes: [
       ['acstand', '立牌'],
       ['keyholder', '挂件'],

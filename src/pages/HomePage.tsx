@@ -137,7 +137,7 @@ export const HomePage: React.FC = () => {
     },
     {
       label: t.home.profile.units,
-      value: 'Ave Mujica (Gt.&Vo. / 作詞) · sumimi (Gt.&Vo.)',
+      value: t.home.profile.unitsValue,
     },
     {
       label: t.home.profile.birthday,

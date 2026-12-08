@@ -13,6 +13,7 @@ export interface UiMessages {
     personaDoloris: string;
     personaUika: string;
     wishlist: string;
+    languageLabel: string;
   };
   ambient: {
     switchToUika: string;
@@ -30,6 +31,8 @@ export interface UiMessages {
     emptyHint: string;
     itemsUnit: string;
     serverLabel: string;
+    errorFallbackDesc: string;
+    retryLoad: string;
   };
   home: {
     hallsTitle: string;
@@ -53,6 +56,7 @@ export interface UiMessages {
       name: string;
       cast: string;
       units: string;
+      unitsValue: string;
       birthday: string;
       height: string;
       school: string;

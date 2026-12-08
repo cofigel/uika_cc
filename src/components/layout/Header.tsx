@@ -172,7 +172,7 @@ export const Header: React.FC = () => {
           >
             <span className="inline-flex items-center gap-1.5 text-[11px]" style={{ color: 'var(--uika-text-muted)' }}>
               <IconGlobe size={13} />
-              <span>Language</span>
+              <span>{t.header.languageLabel}</span>
             </span>
             <div className="flex flex-wrap gap-1.5">
               {LANG_OPTIONS.map((opt) => (

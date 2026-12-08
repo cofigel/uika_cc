@@ -2,10 +2,10 @@ import type { UiMessages } from './schema';
 
 export const ja: UiMessages = {
   nav: {
-    home: '人物誌',
-    chronicle: '紀事',
+    home: 'プロフィール',
+    chronicle: 'クロニクル',
     music: '音楽',
-    gallery: '画廊',
+    gallery: 'ギャラリー',
     goods: 'グッズ',
     game: 'ゲーム',
   },
@@ -15,13 +15,14 @@ export const ja: UiMessages = {
     personaDoloris: 'Doloris',
     personaUika: '初華',
     wishlist: 'お気に入り',
+    languageLabel: '言語',
   },
   ambient: {
     switchToUika: '素顔の初華（昼）へ切替',
     switchToDoloris: '仮面の歌姫（夜）へ切替',
   },
   common: {
-    backHome: '人物誌へ戻る',
+    backHome: 'プロフィールへ戻る',
     all: 'すべて',
     search: '検索',
     reset: '条件リセット',
@@ -32,6 +33,8 @@ export const ja: UiMessages = {
     emptyHint: 'フィルター条件や検索ワードを変更してみてください。',
     itemsUnit: '件',
     serverLabel: 'サーバー',
+    errorFallbackDesc: 'このフロアの読み込み中に一時的なエラーが発生しました。再読み込みするかプロフィールへ戻ってください。',
+    retryLoad: '再読み込み',
   },
   home: {
     hallsTitle: '三角初華 / ドロリス アーカイブ分館',
@@ -42,7 +45,7 @@ export const ja: UiMessages = {
         path: '/chronicle',
         code: 'HALL 01',
         badge: '2023–2027年表 · アニメ全話 · 7th LIVE',
-        title: '紀事・アニメ軌跡・リアルライブ',
+        title: 'クロニクル・アニメ軌跡・リアルライブ',
         desc: '『It\'s MyGO!!!!!』『Ave Mujica』TVアニメ全13話・映画『prima aurora』の軌跡と、0th〜7th LIVEまでの公演史。',
       },
       {
@@ -55,8 +58,8 @@ export const ja: UiMessages = {
       {
         path: '/gallery',
         code: 'HALL 03',
-        badge: '私服/衣装立ち絵 · 原画 · 詩篇手記 · 75ボイス',
-        title: '画廊・ビジュアル・手記・ボイス室',
+        badge: '私服/衣装立ち絵 · 原画 · スナップ手記 · 75ボイス',
+        title: 'ギャラリー・ビジュアル・手記・ボイス室',
         desc: '数値表示を排した純粋なイラストギャラリー、立ち絵ステージ、公式スナップ手記全文（BGM付）、75種のボイス試聴。',
       },
       {
@@ -77,14 +80,15 @@ export const ja: UiMessages = {
     stats: {
       tracks: 'Ave Mujica 収録楽曲',
       voices: '初華 公式ボイス収録',
-      cards: '初華メンバー・留影',
+      cards: '初華カード・スナップ',
       goods: '公式グッズ収蔵',
     },
     profile: {
-      sectionTitle: '公式プロフィール・双面記録・代表台詞',
+      sectionTitle: '公式プロフィール・二面性記録・代表ボイス',
       name: '氏名 / 舞台名',
       cast: 'キャスト (CV)',
       units: '所属ユニット',
+      unitsValue: 'Ave Mujica (Gt.&Vo. / 作詞) · sumimi (Gt.&Vo.)',
       birthday: '誕生日・星座',
       height: '身長',
       school: '学校・クラス',
@@ -96,7 +100,7 @@ export const ja: UiMessages = {
       unmaskCta: '素顔の初華へ切替',
       donMaskCta: '仮面の歌姫へ切替',
       playMotifBgm: 'テーマ曲再生',
-      chronicleCta: 'アニメ・LIVE紀事',
+      chronicleCta: 'アニメ・LIVE年表',
       portraitModes: {
         persona: '連動',
         stage: '舞台服',
@@ -117,19 +121,19 @@ export const ja: UiMessages = {
     },
     voices: {
       allVoicesLink: '全{count}ボイス室へ',
-      playVoice: '原声再生',
+      playVoice: 'ボイス再生',
     },
     bonds: {
       sectionTitle: 'Ave Mujica 五重奏と主要人物相関',
       inspectBond: '絆の詳細・関連へ',
       stageOutfit: 'ステージ衣装',
       casualOutfit: '私服',
-      readBondStories: '絆・有声ストーリーを読む',
+      readBondStories: 'フルボイス絆ストーリーを読む',
       pairVoiceLines: '掛け合いボイスへ',
     },
   },
   chronicle: {
-    title: '紀事・アニメ軌跡・リアルライブ年表',
+    title: 'クロニクル・アニメ軌跡・リアルライブ年表',
     subtitle:
       '2023年0th LIVE＆『It\'s MyGO!!!!!』初登場から、TVアニメ『Ave Mujica』全13話、2026年映画『prima aurora』＆7th LIVE「Virtus」までの歩み',
     tabTimeline: '2023–2027 総合年表 ({count})',
@@ -164,11 +168,11 @@ export const ja: UiMessages = {
     musicShort: '曲',
   },
   gallery: {
-    title: '画廊・ビジュアル原画・詩篇手記・ボイス室',
+    title: 'ギャラリー・イラスト原画・スナップ手記・ボイス室',
     subtitle:
       'ゲーム数値を排した純粋なイラストギャラリー（{artworks}点）＆衣装立ち絵、公式スナップ手記全文（{diaries}篇・BGM付）、全{voices}種のボイス試聴室、1コマ漫画・スタンプ・風景画',
     tabOutfitsArt: '立ち絵・イラスト原画 ({count})',
-    tabDiaries: '留影手記 ({count}篇)',
+    tabDiaries: 'スナップ手記 ({count}篇)',
     tabVoices: 'ボイス試聴室 ({count})',
     tabExtras: '1コマ漫画・スタンプ・風景',
     outfitCasual: '三角初華 · 私服',
@@ -241,8 +245,8 @@ export const ja: UiMessages = {
     isolationBody:
       'お気に入り・署名・テーマ設定はすべてご利用中のブラウザ（localStorage）にのみ保存され、他の閲覧者には一切影響しません。',
     themePresetLabel: 'カード装丁テーマ',
-    themeDoloris: '黒夜仮面 · Doloris',
-    themeUika: '白昼星光 · Uika',
+    themeDoloris: '黒夜の仮面 · Doloris',
+    themeUika: '白昼の星光 · Uika',
     signatureLabel: 'コレクター署名（任意）',
     signaturePlaceholder: '例：初華推し / ニックネーム',
     priceOn: '参考価格表示：ON',
@@ -263,17 +267,17 @@ export const ja: UiMessages = {
     canvasItemsCount: '全 {count} 点',
   },
   game: {
-    title: 'ゲーム専区 · BanG Dream! Our Notes 実データアーカイブ',
+    title: 'ゲーム資料室 · BanG Dream! Our Notes 実データアーカイブ',
     subtitle:
       'カード育成数値・特訓素材・5言語フルボイスADV台本リーダー・譜面ノーツ定数＆曲当て・イベント/ガチャ履歴・5人バンド総合力計算を独立収録',
     tabCards: 'カード・楽器・称号 ({count})',
-    tabStories: '有声ADV台本 ({count})',
+    tabStories: 'フルボイスADV ({count})',
     tabCharts: '譜面・曲当て ({count})',
     tabEvents: 'イベント・ガチャ ({count})',
     tabDeck: '5人編成試算',
     cards: {
       subMember: 'メンバーカード ({count})',
-      subSupport: '留影スナップ ({count})',
+      subSupport: 'サポートスナップ ({count})',
       subGear: '楽器・育成素材 ({count})',
       subDegrees: '称号・ステッカー ({count})',
       scopeBand: '表示中: Ave Mujica 全員',
@@ -357,7 +361,7 @@ export const ja: UiMessages = {
     deck: {
       step1Title: '1. メンバーカードを選択 ({count}/5 枠)',
       useMaxStats: '最大育成値 (Max Lv)',
-      step2Title: '2. 留影サポートカードを選択 ({count}/3 枠)',
+      step2Title: '2. サポートスナップを選択 ({count}/3 枠)',
       step3Title: '3. Ave Mujica バンド楽器レベル (5種合計)',
       totalPowerTitle: '編成合計バンド総合力',
       live2dRegistryTitle: '初華 Live2D 衣装モデル定義 (MasterCharacterCostume · {count}件)',

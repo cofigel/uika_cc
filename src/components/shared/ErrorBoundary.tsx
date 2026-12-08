@@ -1,9 +1,16 @@
 import React from 'react';
+import type { Lang } from '../../data/types';
+import { UI_MESSAGES } from '../../i18n/messages';
 import { IconCrest } from './Icons';
 
 interface ErrorBoundaryState {
   hasError: boolean;
   message: string;
+}
+
+function getActiveMessages() {
+  const docLang = (typeof document !== 'undefined' ? document.documentElement.lang : '') as Lang;
+  return UI_MESSAGES[docLang in UI_MESSAGES ? docLang : 'ja'];
 }
 
 export class ErrorBoundary extends React.Component<{ children: React.ReactNode }, ErrorBoundaryState> {
@@ -22,6 +29,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
 
   render() {
     if (this.state.hasError) {
+      const msg = getActiveMessages();
       return (
         <div className="ornate-card mx-auto my-12 max-w-lg p-8 text-center">
           <div className="mb-3 flex justify-center" style={{ color: 'var(--uika-accent)' }}>
@@ -31,7 +39,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
             EXHIBITION INTERRUPTED
           </h2>
           <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--uika-text-soft)' }}>
-            当前展馆加载遇到临时异常，其他展馆不受影响。您可以刷新本区或返回人物志主页。
+            {msg.common.errorFallbackDesc}
           </p>
           {this.state.message && (
             <p className="mt-2 font-mono text-[11px]" style={{ color: 'var(--uika-text-muted)' }}>
@@ -44,10 +52,10 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
               onClick={() => this.setState({ hasError: false, message: '' })}
               className="btn-gothic primary text-xs"
             >
-              重试加载
+              {msg.common.retryLoad}
             </button>
             <a href="#/" onClick={() => this.setState({ hasError: false, message: '' })} className="btn-gothic secondary text-xs">
-              返回人物志
+              {msg.common.backHome}
             </a>
           </div>
         </div>

@@ -2,7 +2,7 @@ import type { UiMessages } from './schema';
 
 export const ko: UiMessages = {
   nav: {
-    home: '인물지',
+    home: '프로필',
     chronicle: '연대기',
     music: '음악',
     gallery: '갤러리',
@@ -15,13 +15,14 @@ export const ko: UiMessages = {
     personaDoloris: '돌로리스',
     personaUika: '우이카',
     wishlist: '위시리스트',
+    languageLabel: '언어',
   },
   ambient: {
     switchToUika: '인격 전환 · 낮의 우이카',
     switchToDoloris: '인격 전환 · 가면의 돌로리스',
   },
   common: {
-    backHome: '인물지로 돌아가기',
+    backHome: '프로필로 돌아가기',
     all: '전체',
     search: '검색',
     reset: '필터 초기화',
@@ -32,6 +33,8 @@ export const ko: UiMessages = {
     emptyHint: '필터 조건을 조정하거나 검색어를 비워 보세요.',
     itemsUnit: '건',
     serverLabel: '서버',
+    errorFallbackDesc: '현재 전시관을 불러오는 중 일시적인 오류가 발생했습니다. 다시 시도하거나 프로필로 돌아가 주세요.',
+    retryLoad: '다시 불러오기',
   },
   home: {
     hallsTitle: '미스미 우이카 / 돌로리스 아카이브 전시관',
@@ -55,7 +58,7 @@ export const ko: UiMessages = {
       {
         path: '/gallery',
         code: 'HALL 03',
-        badge: '사복/무대 스탠딩 · 원화 · 시편 수기 · 75 보이스',
+        badge: '사복/무대 스탠딩 · 원화 · 스냅 수기 · 75 보이스',
         title: '갤러리 · 비주얼과 보이스룸',
         desc: '수치 없이 감상하는 일러스트 원화와 의상 스탠딩, BGM이 담긴 공식 스냅 수기 전문, 1컷 만화·스탬프 및 75종 보이스.',
       },
@@ -81,10 +84,11 @@ export const ko: UiMessages = {
       goods: '공식 굿즈 도감',
     },
     profile: {
-      sectionTitle: '공식 프로필 · 이면 기록 · 대표 보이스',
+      sectionTitle: '공식 프로필 · 이면의 기록 · 대표 보이스',
       name: '성명 / 무대명',
       cast: '캐스트 (CV)',
       units: '소속 유닛',
+      unitsValue: 'Ave Mujica (Gt.&Vo. / 작사) · sumimi (Gt.&Vo.)',
       birthday: '생일 · 별자리',
       height: '신장',
       school: '학교 · 학급',
@@ -93,16 +97,16 @@ export const ko: UiMessages = {
       themeColor: '이미지 컬러',
     },
     hero: {
-      unmaskCta: '가면을 벗다 · 낮의 우이카',
-      donMaskCta: '가면을 쓰다 · 비탄의 돌로리스',
+      unmaskCta: '가면 벗기 · 낮의 우이카',
+      donMaskCta: '가면 쓰기 · 비탄의 돌로리스',
       playMotifBgm: '테마 BGM 감상',
       chronicleCta: '애니 · 라이브 연대기',
       portraitModes: {
         persona: '연동',
         stage: '무대복',
         casual: '사복',
-        card: '카드화',
-        illust: '상징화',
+        card: '카드',
+        illust: '엠블럼',
       },
     },
     strip: {
@@ -164,11 +168,11 @@ export const ko: UiMessages = {
     musicShort: '작곡',
   },
   gallery: {
-    title: '갤러리 · 비주얼 원화, 시편 수기 및 보이스룸',
+    title: '갤러리 · 일러스트 원화, 스냅 수기 및 보이스룸',
     subtitle:
       '수치를 배제한 순수 일러스트({artworks}점)와 의상 스탠딩 무대, BGM 수록 공식 스냅 수기({diaries}편), {voices}종 보이스룸, 1컷 만화·스탬프·배경 미술',
     tabOutfitsArt: '스탠딩 · 일러스트 원화 ({count})',
-    tabDiaries: '스냅 시편 수기 ({count}편)',
+    tabDiaries: '스냅 수기 ({count}편)',
     tabVoices: '보이스룸 ({count})',
     tabExtras: '1컷 만화 · 스탬프 · 배경',
     outfitCasual: '미스미 우이카 · 일상 사복',
@@ -202,7 +206,7 @@ export const ko: UiMessages = {
     },
   },
   goods: {
-    title: '컬렉션 · 공식 굿즈 전 도감',
+    title: '컬렉션 · 공식 굿즈 도감',
     desc: '2023년 데뷔부터 극장판 《prima aurora》, 7th LIVE 《Virtus》, CD/BD 전집 및 GSC 넨도로이드까지 104종 공식 굿즈 아카이브. 브라우저별 로컬 저장 및 공유 이미지 출력 지원.',
     searchPlaceholder: '굿즈명, 사양 또는 시리즈 검색 (예: 넨도로이드, 아크릴, Virtus)...',
     sortNewest: '최신 발매순',
@@ -265,11 +269,11 @@ export const ko: UiMessages = {
   game: {
     title: '게임 자료실 · BanG Dream! Our Notes 아카이브',
     subtitle:
-      '카드 육성 수치와 각성 소재, 90화 5개 국어 풀보이스 ADV 대본 리더, EZ–EX 채보 상수 및 노래 퀴즈, 이벤트/가챠 기록, 5인 밴드 편성 계산기를 한곳에 수록',
+      '카드 육성 수치와 각성 소재, 90화 5개 국어 풀보이스 ADV 대본 리더, EZ–EX 채보 상수 및 노래 퀴즈, 이벤트/뽑기 기록, 5인 밴드 편성 계산기를 한곳에 수록',
     tabCards: '카드 · 악기 · 칭호 ({count})',
     tabStories: '풀보이스 ADV ({count})',
     tabCharts: '채보 · 노래 퀴즈 ({count})',
-    tabEvents: '이벤트 · 가챠 ({count})',
+    tabEvents: '이벤트 · 뽑기 ({count})',
     tabDeck: '5인 편성 계산',
     cards: {
       subMember: '멤버 카드 ({count})',
@@ -278,7 +282,7 @@ export const ko: UiMessages = {
       subDegrees: '칭호 · 스티커 ({count})',
       scopeBand: '표시 중: Ave Mujica 전원',
       scopeUika: '표시 중: 우이카 / 돌로리스만',
-      gachaVoice: '가챠 보이스',
+      gachaVoice: '뽑기 보이스',
       layersMaterials: '레이어 · 각성 소재',
       diaryBadge: '공식 수기 · BGM 포함',
       readDiarySkills: '수기 · 스킬 보기',
@@ -289,7 +293,7 @@ export const ko: UiMessages = {
       degreesUikaOnly: '우이카 / 돌로리스 전용만',
       searchDegrees: '칭호명 또는 획득 조건 검색...',
       layerFull: '전체 일러스트',
-      layerCutout: '투명 스탠딩',
+      layerCutout: '캐릭터 스탠딩',
       layerBg: '배경만 보기',
       layerSkill: '스킬 컷인',
       openRawWebp: '원본 WebP 열기',
@@ -326,11 +330,11 @@ export const ko: UiMessages = {
     },
     events: {
       subEvents: '인게임 이벤트 ({count})',
-      subGachas: '가챠 ({shown}/{total})',
+      subGachas: '뽑기 ({shown}/{total})',
       subCampaigns: '패스 · 로그인 · 교환소 · 연동 라이브',
       bonusCharacters: '보너스 대상 멤버',
       gachaFilterMujica: '표시 중: Ave Mujica · 우이카 관련 ({shown}건) · 전체 {total}건 보기',
-      gachaFilterAll: '표시 중: 전체 가챠 · Ave Mujica 관련만 보기',
+      gachaFilterAll: '표시 중: 전체 뽑기 · Ave Mujica 관련만 보기',
       realLiveTitle: '인게임 연동 리얼 라이브 일정 (MasterRealLiveSchedule)',
       seasonPassTitle: '시즌 미션 패스 (MasterSeasonPass · {count}건)',
       loginBonusTitle: '로그인 보너스 캠페인 (MasterLoginBonus · {count}건)',
