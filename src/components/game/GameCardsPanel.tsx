@@ -564,7 +564,7 @@ export const GameCardsPanel: React.FC = () => {
                 value={degreeQuery}
                 onChange={(e) => setDegreeQuery(e.target.value)}
                 placeholder={lang === 'ja' ? '称号名・獲得条件で検索...' : lang === 'en' ? 'Search degrees...' : '搜索称号或获得条件...'}
-                className="w-48 bg-transparent text-xs outline-none"
+                className="w-48 bg-transparent text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--uika-accent)] sm:text-xs"
                 style={{ color: 'var(--uika-text)' }}
               />
             </div>

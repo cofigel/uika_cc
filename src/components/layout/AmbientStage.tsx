@@ -2,22 +2,20 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 
 export const AmbientStage: React.FC = () => {
-  const { persona, uiPersona, veilState, togglePersona, lang } = useApp();
+  const { persona, veilState } = useApp();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const cursorAuraRef = useRef<HTMLDivElement | null>(null);
   const personaRef = useRef(persona);
   personaRef.current = persona;
 
   const [scrollPct, setScrollPct] = useState(0);
-  const [showTopBtn, setShowTopBtn] = useState(false);
 
-  // Scroll progress bar & back-to-top FAB visibility
+  // Scroll progress bar
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       setScrollPct(docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0);
-      setShowTopBtn(y > 260);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -198,19 +196,6 @@ export const AmbientStage: React.FC = () => {
     };
   }, []);
 
-  const tooltipText =
-    uiPersona === 'doloris'
-      ? lang === 'ja'
-        ? '素顔の初華（昼）へ切替'
-        : lang === 'en'
-        ? 'Switch to Daylight Uika'
-        : '切换人格 · 白昼初华'
-      : lang === 'ja'
-      ? '仮面の歌姫（夜）へ切替'
-      : lang === 'en'
-      ? 'Switch to Masked Doloris'
-      : '切换人格 · 假面 Doloris';
-
   return (
     <>
       {/* Top Reading Scroll Progress Bar */}
@@ -280,12 +265,43 @@ export const AmbientStage: React.FC = () => {
           </div>
         </div>
       </div>
+    </>
+  );
+};
 
-      {/* Back to Top Floating Button */}
+export const FloatingControls: React.FC = () => {
+  const { uiPersona, togglePersona, lang } = useApp();
+  const [showTopBtn, setShowTopBtn] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTopBtn(window.scrollY > 260);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const tooltipText =
+    uiPersona === 'doloris'
+      ? lang === 'ja'
+        ? '素顔の初華（昼）へ切替'
+        : lang === 'en'
+        ? 'Switch to Daylight Uika'
+        : '切换人格 · 白昼初华'
+      : lang === 'ja'
+      ? '仮面の歌姫（夜）へ切替'
+      : lang === 'en'
+      ? 'Switch to Masked Doloris'
+      : '切换人格 · 假面 Doloris';
+
+  return (
+    <>
+      {/* Back to Top Floating Button (removed from Tab order when visually hidden) */}
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         className={`back-to-top-fab ${showTopBtn ? 'visible' : ''}`}
+        tabIndex={showTopBtn ? 0 : -1}
+        aria-hidden={!showTopBtn}
         aria-label="Back to top"
         title="Back to top"
       >

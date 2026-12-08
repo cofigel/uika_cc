@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { AppProvider, useApp } from './context/AppContext';
-import { AmbientStage } from './components/layout/AmbientStage';
+import { AmbientStage, FloatingControls } from './components/layout/AmbientStage';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { GlobalSearchModal } from './components/layout/GlobalSearchModal';
@@ -104,6 +104,7 @@ export const App: React.FC = () => {
             </ErrorBoundary>
           </main>
           <Footer />
+          <FloatingControls />
         </div>
       </HashRouter>
     </AppProvider>

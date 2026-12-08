@@ -29,6 +29,7 @@ export function GothicSelect<T extends string = string>({
 }: GothicSelectProps<T>) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   const selected = options.find((o) => o.value === value) || options[0];
 
@@ -40,7 +41,10 @@ export function GothicSelect<T extends string = string>({
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
     };
     document.addEventListener('mousedown', onPointerDown);
     document.addEventListener('keydown', onKeyDown);
@@ -53,12 +57,13 @@ export function GothicSelect<T extends string = string>({
   return (
     <div ref={rootRef} className={`relative inline-block ${className}`}>
       <button
+        ref={triggerRef}
         type="button"
         aria-label={ariaLabel}
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className={`uika-select-trigger inline-flex cursor-pointer items-center justify-between gap-2 border text-xs font-medium transition-all ${
+        className={`uika-select-trigger inline-flex cursor-pointer items-center justify-between gap-2 border text-xs font-medium transition-colors ${
           variant === 'pill' ? 'rounded-full px-3 py-1.5' : 'px-3 py-1.5'
         } ${open ? 'is-open' : ''}`}
       >
@@ -106,6 +111,7 @@ export function GothicSelect<T extends string = string>({
                   onClick={() => {
                     onChange(opt.value);
                     setOpen(false);
+                    triggerRef.current?.focus();
                   }}
                   className={`uika-dropdown-option flex w-full cursor-pointer items-center justify-between gap-4 whitespace-nowrap px-3.5 py-2 text-left text-xs transition-colors ${
                     isSelected ? 'is-selected' : ''

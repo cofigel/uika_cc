@@ -5,6 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-block-start: 80px;
     background-color: var(--uika-bg);
     color: var(--uika-text);
     font-family: var(--uika-font-serif);
@@ -1385,13 +1386,36 @@ html[data-switch-ui='uika'] .astrolabe-fab svg {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .uika-fade-in,
   .ambient-backdrop,
   .ambient-beam,
+  .l2d-float-breath,
+  .eq-bar,
+  .brand-emblem,
   .persona-switch-thumb,
-  .astrolabe-fab svg {
+  .astrolabe-fab svg,
+  .btn-gothic.primary::before {
     animation: none;
     transition: none;
+  }
+
+  .brand-logo:hover .brand-emblem,
+  .ornate-card:hover,
+  .uika-card:hover,
+  .uika-card-interactive:hover,
+  .ornate-card-interactive:hover,
+  article.uika-surface:hover,
+  a.uika-surface:hover,
+  button.uika-surface:hover,
+  .btn-gothic.primary:hover,
+  .btn-gothic.secondary:hover,
+  .astrolabe-fab:hover,
+  .back-to-top-fab:hover {
+    transform: none;
   }
 
   .cursor-light-aura {

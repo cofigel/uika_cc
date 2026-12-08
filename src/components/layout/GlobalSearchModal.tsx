@@ -225,7 +225,7 @@ export const GlobalSearchModal: React.FC = () => {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t.header.searchPlaceholder}
-          className="w-full bg-transparent text-sm outline-none"
+          className="w-full bg-transparent text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--uika-accent)] sm:text-sm"
           style={{ color: 'var(--uika-text)' }}
         />
       </div>

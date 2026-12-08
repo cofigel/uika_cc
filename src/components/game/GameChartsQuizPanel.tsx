@@ -122,7 +122,7 @@ export const GameChartsQuizPanel: React.FC = () => {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={lang === 'ja' ? '曲名で絞り込み...' : lang === 'en' ? 'Filter song...' : '搜索曲名...'}
-                className="w-36 bg-transparent text-xs outline-none"
+                className="w-36 bg-transparent text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--uika-accent)] sm:text-xs"
                 style={{ color: 'var(--uika-text)' }}
               />
             </div>

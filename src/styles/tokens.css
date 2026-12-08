@@ -17,12 +17,12 @@
   /* Text Hierarchy */
   --uika-text: #222838;
   --uika-text-soft: #465066;
-  --uika-text-muted: #687288;
+  --uika-text-muted: #5b6478;
 
   /* Borders & Accents */
   --uika-accent: #b57f2a;
   --uika-accent-strong: #87570d;
-  --uika-accent-dim: #c49a55;
+  --uika-accent-dim: #8c641f;
   --uika-accent-soft: rgba(181, 127, 42, 0.14);
   --uika-secondary: #365a96;
   --uika-secondary-glow: #4c78c2;

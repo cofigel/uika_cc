@@ -432,7 +432,7 @@ export const GalleryPage: React.FC = () => {
                   value={voiceQuery}
                   onChange={(e) => setVoiceQuery(e.target.value)}
                   placeholder={lang === 'ja' ? '台詞・会話相手で検索...' : lang === 'en' ? 'Search voice line...' : '搜索台词或对话同伴...'}
-                  className="w-48 bg-transparent text-xs outline-none"
+                  className="w-48 bg-transparent text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--uika-accent)] sm:text-xs"
                   style={{ color: 'var(--uika-text)' }}
                 />
               </div>

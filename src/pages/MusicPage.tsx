@@ -279,7 +279,7 @@ export const MusicPage: React.FC = () => {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={lang === 'ja' ? '曲名・作詞作曲で検索...' : lang === 'en' ? 'Search track or writer...' : '搜索曲名或词曲作者...'}
-                  className="w-44 bg-transparent text-xs outline-none"
+                  className="w-44 bg-transparent text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--uika-accent)] sm:text-xs"
                   style={{ color: 'var(--uika-text)' }}
                 />
               </div>

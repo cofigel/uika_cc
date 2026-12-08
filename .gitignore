@@ -3,6 +3,7 @@ dist/
 archive/
 data_source/
 media-backup/
+.pixelwise/
 *.tsbuildinfo
 .env
 .env.*

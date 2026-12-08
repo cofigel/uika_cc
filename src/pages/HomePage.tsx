@@ -589,7 +589,7 @@ export const HomePage: React.FC = () => {
                   style={{ borderColor: 'var(--uika-border-subtle)', backgroundColor: 'var(--uika-bg-subtle)' }}
                 >
                   <span style={{ color: 'var(--uika-text-soft)' }}>{st.label}</span>
-                  <strong className="font-mono text-sm" style={{ color: 'var(--uika-accent-strong)' }}>
+                  <strong className="font-mono text-sm tabular-nums" style={{ color: 'var(--uika-accent-strong)' }}>
                     {st.val}
                   </strong>
                 </Link>

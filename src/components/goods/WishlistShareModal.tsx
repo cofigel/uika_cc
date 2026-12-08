@@ -178,7 +178,7 @@ export const WishlistShareModal: React.FC<WishlistShareModalProps> = ({
               value={collectorName}
               onChange={(e) => setCollectorName(e.target.value)}
               placeholder={lang === 'en' ? 'e.g. Uika Fan' : '例如：初华推 / 你的昵称'}
-              className="w-full border px-3 py-2 text-xs outline-none"
+              className="w-full border px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--uika-accent)] sm:text-xs"
               style={{
                 backgroundColor: 'var(--uika-bg-subtle)',
                 borderColor: 'var(--uika-border-subtle)',

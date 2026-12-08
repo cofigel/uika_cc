@@ -119,7 +119,7 @@ export const GoodsPage: React.FC = () => {
             }}
           >
             <IconHeart size={13} filled={onlyWishlist || wishlist.length > 0} />
-            <span>
+            <span className="tabular-nums">
               {t.header.wishlist} ({wishlist.length}) · ¥{wishlistTotal.toLocaleString()}
             </span>
           </button>
@@ -216,7 +216,8 @@ export const GoodsPage: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t.goods.searchPlaceholder}
-            className="w-full min-w-0 border px-3 py-1.5 text-xs outline-none sm:min-w-[220px] sm:flex-1"
+            aria-label={t.goods.searchPlaceholder}
+            className="w-full min-w-0 border px-3 py-1.5 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--uika-accent)] sm:min-w-[220px] sm:flex-1 sm:text-xs"
             style={{
               backgroundColor: 'var(--uika-bg-subtle)',
               borderColor: 'var(--uika-border-subtle)',
@@ -347,12 +348,14 @@ export const GoodsPage: React.FC = () => {
                     <div className="text-[11px] font-medium" style={{ color: 'var(--uika-accent)' }}>
                       {item.itemTypeLabel} · {item.releaseDate}
                     </div>
-                    <h3
-                      className="mt-1 cursor-pointer text-sm font-bold leading-snug hover:underline"
-                      style={{ color: 'var(--uika-text)' }}
-                      onClick={() => setSelectedItem(item)}
-                    >
-                      {item.title}
+                    <h3 className="mt-1 text-sm font-bold leading-snug" style={{ color: 'var(--uika-text)' }}>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedItem(item)}
+                        className="cursor-pointer text-left hover:underline"
+                      >
+                        {item.title}
+                      </button>
                     </h3>
                   </div>
 
@@ -360,7 +363,7 @@ export const GoodsPage: React.FC = () => {
                     className="mt-4 flex items-center justify-between border-t pt-3"
                     style={{ borderColor: 'var(--uika-border-subtle)' }}
                   >
-                    <strong className="text-sm" style={{ color: 'var(--uika-accent-strong)' }}>
+                    <strong className="text-sm tabular-nums" style={{ color: 'var(--uika-accent-strong)' }}>
                       {item.priceText}
                     </strong>
                     <button
