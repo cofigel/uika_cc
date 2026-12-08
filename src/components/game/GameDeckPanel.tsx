@@ -1,9 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { formatMessage } from '../../i18n/messages';
 import { moenotesCards, moenotesProfile, pickI18n } from '../../data/moenotes';
 
 export const GameDeckPanel: React.FC = () => {
-  const { lang } = useApp();
+  const { lang, t } = useApp();
+  const d = t.game.deck;
 
   const [deckMemberIds, setDeckMemberIds] = useState<number[]>(() => {
     const defaults: number[] = [];
@@ -54,15 +56,11 @@ export const GameDeckPanel: React.FC = () => {
           <div>
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-bold" style={{ color: 'var(--uika-text)' }}>
-                {lang === 'ja'
-                  ? `1. メンバーカードを選択 (${deckMemberIds.length}/5 枠)`
-                  : lang === 'en'
-                  ? `1. Select Band Member Cards (${deckMemberIds.length}/5 Slots)`
-                  : `1. 选择乐队编队成员卡 (${deckMemberIds.length}/5 槽位)`}
+                {formatMessage(d.step1Title, { count: deckMemberIds.length })}
               </h3>
               <label className="flex cursor-pointer items-center gap-1.5 text-xs" style={{ color: 'var(--uika-text-muted)' }}>
                 <input type="checkbox" checked={useMaxStats} onChange={(e) => setUseMaxStats(e.target.checked)} />
-                {lang === 'ja' ? '最大育成値 (Max Lv)' : lang === 'en' ? 'Use Max Lv Stats' : '使用满级满破数值'}
+                {d.useMaxStats}
               </label>
             </div>
             <div className="grid max-h-72 grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
@@ -100,11 +98,7 @@ export const GameDeckPanel: React.FC = () => {
 
           <div>
             <h3 className="mb-2 text-sm font-bold" style={{ color: 'var(--uika-text)' }}>
-              {lang === 'ja'
-                ? `2. 留影サポートカードを選択 (${selectedSupportIds.length}/3 枠)`
-                : lang === 'en'
-                ? `2. Select Support Snaps (${selectedSupportIds.length}/3 Slots)`
-                : `2. 选择支援留影卡 (${selectedSupportIds.length}/3 槽位)`}
+              {formatMessage(d.step2Title, { count: selectedSupportIds.length })}
             </h3>
             <div className="grid max-h-64 grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
               {moenotesCards.bandSupportCards.map((s) => {
@@ -138,11 +132,7 @@ export const GameDeckPanel: React.FC = () => {
           <div>
             <div className="mb-1.5 flex items-center justify-between text-xs">
               <span className="font-bold" style={{ color: 'var(--uika-text)' }}>
-                {lang === 'ja'
-                  ? '3. Ave Mujica バンド楽器レベル (5種合計)'
-                  : lang === 'en'
-                  ? '3. Ave Mujica Band Gear Level (All 5 Instruments)'
-                  : '3. Ave Mujica 5 件乐队乐器等级加成'}
+                {d.step3Title}
               </span>
               <span className="font-mono font-bold" style={{ color: 'var(--uika-accent-strong)' }}>
                 Lv.{bandGearLevel} (+{deckTotals.gearBonusPct}%)
@@ -161,7 +151,7 @@ export const GameDeckPanel: React.FC = () => {
 
         <div className="uika-surface space-y-4 p-5 lg:col-span-5">
           <h3 className="text-sm font-bold uppercase tracking-wider" style={{ color: 'var(--uika-text-muted)' }}>
-            {lang === 'ja' ? '編成合計バンド総合力' : lang === 'en' ? 'Total Band Power' : '当前乐队编队综合实力'}
+            {d.totalPowerTitle}
           </h3>
           <div
             className="rounded-xl border p-5 text-center"
@@ -223,11 +213,7 @@ export const GameDeckPanel: React.FC = () => {
       {/* MasterCharacterCostume Live2D Model Registry */}
       <section className="uika-surface p-5">
         <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--uika-text-muted)' }}>
-          {lang === 'ja'
-            ? `初華 Live2D 衣装モデル定義 (MasterCharacterCostume · ${moenotesProfile.costumes.length}件)`
-            : lang === 'en'
-            ? `Uika Live2D Model Registry (MasterCharacterCostume · ${moenotesProfile.costumes.length})`
-            : `初华游戏内 Live2D 服装模型定义表 (MasterCharacterCostume · ${moenotesProfile.costumes.length} 项)`}
+          {formatMessage(d.live2dRegistryTitle, { count: moenotesProfile.costumes.length })}
         </h3>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {moenotesProfile.costumes.map((cos) => (

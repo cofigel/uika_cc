@@ -1,13 +1,15 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
+import { formatMessage } from '../../i18n/messages';
 import { moenotesExtras, pickI18n, type GameEvent } from '../../data/moenotes';
 import { Modal } from '../shared/Modal';
 
 type EventSubTab = 'events' | 'gachas' | 'campaigns';
 
 export const GameEventsPanel: React.FC = () => {
-  const { lang } = useApp();
+  const { lang, t } = useApp();
+  const evMsg = t.game.events;
   const [tab, setTab] = useState<EventSubTab>('events');
   const [gachaMujicaOnly, setGachaMujicaOnly] = useState<boolean>(true);
   const [selectedEvent, setSelectedEvent] = useState<GameEvent | null>(null);
@@ -22,30 +24,9 @@ export const GameEventsPanel: React.FC = () => {
       <div className="uika-surface flex flex-wrap gap-2 p-3.5">
         {(
           [
-            [
-              'events',
-              lang === 'ja'
-                ? `イベント一覧 (${moenotesExtras.events.length})`
-                : lang === 'en'
-                ? `In-Game Events (${moenotesExtras.events.length})`
-                : `游戏内活动 (${moenotesExtras.events.length})`,
-            ],
-            [
-              'gachas',
-              lang === 'ja'
-                ? `ガチャ (${shownGachas.length}/${moenotesExtras.gachas.length})`
-                : lang === 'en'
-                ? `Gachas (${shownGachas.length}/${moenotesExtras.gachas.length})`
-                : `招募卡池 (${shownGachas.length}/${moenotesExtras.gachas.length})`,
-            ],
-            [
-              'campaigns',
-              lang === 'ja'
-                ? 'パス・ログボ・交換所・連動ライブ'
-                : lang === 'en'
-                ? 'Passes, Login, Exchange & Linked Live'
-                : '通行证 · 登录奖励 · 交换所 · 联动公演',
-            ],
+            ['events', formatMessage(evMsg.subEvents, { count: moenotesExtras.events.length })],
+            ['gachas', formatMessage(evMsg.subGachas, { shown: shownGachas.length, total: moenotesExtras.gachas.length })],
+            ['campaigns', evMsg.subCampaigns],
           ] as [EventSubTab, string][]
         ).map(([key, label]) => (
           <button
@@ -121,7 +102,7 @@ export const GameEventsPanel: React.FC = () => {
                   {ev.bonusCharacters.length > 0 && (
                     <div>
                       <div className="mb-1.5 text-[11px] font-semibold" style={{ color: 'var(--uika-text-muted)' }}>
-                        {lang === 'ja' ? 'ボーナス対象メンバー' : lang === 'en' ? 'Bonus Characters' : '活动加成角色'}
+                        {evMsg.bonusCharacters}
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {ev.bonusCharacters.map((ch) => (
@@ -187,16 +168,8 @@ export const GameEventsPanel: React.FC = () => {
               }}
             >
               {gachaMujicaOnly
-                ? lang === 'ja'
-                  ? `表示中: Ave Mujica・初華関連 (${shownGachas.length}件) · 全${moenotesExtras.gachas.length}件を表示`
-                  : lang === 'en'
-                  ? `Showing: Ave Mujica / Uika (${shownGachas.length}) · Show All ${moenotesExtras.gachas.length}`
-                  : `当前：Ave Mujica / 初华相关卡池 (${shownGachas.length}) · 点击切换全部 ${moenotesExtras.gachas.length} 期`
-                : lang === 'ja'
-                ? '表示中: 全ガチャ · Ave Mujica関連のみに戻す'
-                : lang === 'en'
-                ? 'Showing: All Gachas · Filter Ave Mujica Only'
-                : '当前：全部 Our Notes 卡池 · 点击仅看 Ave Mujica 相关'}
+                ? formatMessage(evMsg.gachaFilterMujica, { shown: shownGachas.length, total: moenotesExtras.gachas.length })
+                : evMsg.gachaFilterAll}
             </button>
           </div>
 
@@ -278,11 +251,7 @@ export const GameEventsPanel: React.FC = () => {
           {moenotesExtras.realLives.length > 0 && (
             <section className="uika-surface p-5">
               <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider" style={{ color: 'var(--uika-text-muted)' }}>
-                {lang === 'ja'
-                  ? 'ゲーム内連動リアルライブ予定 (MasterRealLiveSchedule)'
-                  : lang === 'en'
-                  ? 'In-Game Linked Real Live Schedule (MasterRealLiveSchedule)'
-                  : 'Our Notes 游戏内联动现实公演日程 (MasterRealLiveSchedule)'}
+                {evMsg.realLiveTitle}
               </h2>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {moenotesExtras.realLives.map((rl) => (
@@ -308,11 +277,7 @@ export const GameEventsPanel: React.FC = () => {
 
           <section className="space-y-3">
             <h2 className="text-sm font-semibold uppercase tracking-wider" style={{ color: 'var(--uika-text-muted)' }}>
-              {lang === 'ja'
-                ? `ミッションパス (MasterSeasonPass · ${moenotesExtras.seasonPasses.length}件)`
-                : lang === 'en'
-                ? `Season Passes (MasterSeasonPass · ${moenotesExtras.seasonPasses.length})`
-                : `游戏内任务通行证 (MasterSeasonPass · ${moenotesExtras.seasonPasses.length} 期)`}
+              {formatMessage(evMsg.seasonPassTitle, { count: moenotesExtras.seasonPasses.length })}
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {moenotesExtras.seasonPasses.map((sp) => (
@@ -337,11 +302,7 @@ export const GameEventsPanel: React.FC = () => {
 
           <section className="space-y-3">
             <h2 className="text-sm font-semibold uppercase tracking-wider" style={{ color: 'var(--uika-text-muted)' }}>
-              {lang === 'ja'
-                ? `ログインボーナスシート (MasterLoginBonus · ${moenotesExtras.loginBonuses.length}件)`
-                : lang === 'en'
-                ? `Login Bonus Campaigns (MasterLoginBonus · ${moenotesExtras.loginBonuses.length})`
-                : `游戏内纪念登录奖励 (MasterLoginBonus · ${moenotesExtras.loginBonuses.length} 期)`}
+              {formatMessage(evMsg.loginBonusTitle, { count: moenotesExtras.loginBonuses.length })}
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {moenotesExtras.loginBonuses.map((lb) => (
@@ -376,11 +337,7 @@ export const GameEventsPanel: React.FC = () => {
 
           <section className="space-y-3">
             <h2 className="text-sm font-semibold uppercase tracking-wider" style={{ color: 'var(--uika-text-muted)' }}>
-              {lang === 'ja'
-                ? `ゲーム内交換所 (MasterExchange · ${moenotesExtras.exchanges.length}件)`
-                : lang === 'en'
-                ? `Exchange Shops (MasterExchange · ${moenotesExtras.exchanges.length})`
-                : `游戏内交换所一览 (MasterExchange · ${moenotesExtras.exchanges.length} 处)`}
+              {formatMessage(evMsg.exchangeTitle, { count: moenotesExtras.exchanges.length })}
             </h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {moenotesExtras.exchanges.map((ex) => (
@@ -391,7 +348,7 @@ export const GameEventsPanel: React.FC = () => {
                         {pickI18n(ex.name, lang)}
                       </div>
                       <div className="text-[11px]" style={{ color: 'var(--uika-text-muted)' }}>
-                        {ex.productCount} {lang === 'ja' ? 'アイテム交換可能' : lang === 'en' ? 'exchangeable items' : '项可兑换报酬'}
+                        {ex.productCount} {evMsg.exchangeableItems}
                       </div>
                     </div>
                     {ex.paymentItem?.imageUrl && (

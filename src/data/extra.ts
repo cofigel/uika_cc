@@ -83,18 +83,21 @@ export const DUAL_PERSONA_DOSSIER: { uika: PersonaDossier; doloris: PersonaDossi
       'zh-TW': 'STARGAZER IN DAYLIGHT · 白晝星光下的少女',
       ja: 'STARGAZER IN DAYLIGHT · 陽だまりと星見の少女',
       en: 'STARGAZER IN DAYLIGHT · Idol & Classmate',
+      ko: 'STARGAZER IN DAYLIGHT · 햇살과 별빛 아래의 소녀',
     },
     kicker: {
       'zh-CN': '三角 初华 · sumimi Gt.&Vo. / 花咲川女子学园 1-B',
       'zh-TW': '三角 初華 · sumimi Gt.&Vo. / 花咲川女子學園 1-B',
       ja: '三角 初華 · sumimi Gt.&Vo. / 花咲川女子学園 1-B',
       en: 'Uika Misumi · sumimi Gt.&Vo. / Hanasakigawa 1-B',
+      ko: '미스미 우이카 · sumimi Gt.&Vo. / 하나사키가와 여학원 1-B',
     },
     quote: {
       'zh-CN': '「感觉用歌就能传达出去呢」',
       'zh-TW': '「用詩感覺就能傳達出去了。」',
       ja: '「詩って伝わる気がするよね」',
       en: '"Poems feel like they can really reach people, don\'t they?"',
+      ko: '「노래라면 전해질 것 같은 기분이 들어」',
     },
     summary: {
       'zh-CN':
@@ -105,42 +108,48 @@ export const DUAL_PERSONA_DOSSIER: { uika: PersonaDossier; doloris: PersonaDossi
         '花咲川女子学園の高校1年生（1-B）。海鈴、立希とは同じクラス。アイドルユニット「sumimi」としても活動中。星を見ることやプラネタリウム鑑賞、映画鑑賞、読書が好き。祥子とは幼い頃からの知り合いで、バンドへの勧誘に二つ返事で応えた。',
       en:
         'A 1st-year student in Class 1-B at Hanasakigawa Girls\' Academy alongside Umiri and Taki, active in the idol unit "sumimi". She loves planetariums, films, and reading, and immediately accepted childhood friend Sakiko\'s invitation to form a band.',
+      ko:
+        '하나사키가와 여학원 고등학교 1학년 B반 학생으로, 야하타 우미리, 시이나 타키와 같은 반이다. 2인조 아이돌 유닛 「sumimi」의 기타 겸 보컬로 활동 중이며, 플라네타리움 감상과 영화 감상, 독서를 좋아한다. 토가와 사키코와는 어릴 적부터 알고 지낸 사이로, 밴드 결성 제안을 받자 망설임 없이 승낙했다.',
     },
     rows: [
       {
-        label: { 'zh-CN': '公开身份', 'zh-TW': '公開身分', ja: '表の顔', en: 'Public Role' },
+        label: { 'zh-CN': '公开身份', 'zh-TW': '公開身分', ja: '表の顔', en: 'Public Role', ko: '대외적 활동' },
         value: {
           'zh-CN': '偶像组合「sumimi」成员（搭档：纯田真奈 / CV. 反田叶月）',
           'zh-TW': '偶像組合「sumimi」成員（搭檔：純田真奈 / CV. 反田葉月）',
           ja: 'アイドルユニット「sumimi」メンバー（相方：純田まな / CV. 反田葉月）',
           en: 'Idol Unit "sumimi" (with Mana Sumida / CV. Hazuki Tanda)',
+          ko: '아이돌 유닛 「sumimi」 멤버 (파트너: 스미타 마나 / CV. 탄다 하즈키)',
         },
       },
       {
-        label: { 'zh-CN': '学园日常', 'zh-TW': '學園日常', ja: '学園生活', en: 'School Life' },
+        label: { 'zh-CN': '学园日常', 'zh-TW': '學園日常', ja: '学園生活', en: 'School Life', ko: '학교생활' },
         value: {
           'zh-CN': '花咲川女子学园 高一 B 班（与八幡海铃、椎名立希同班）',
           'zh-TW': '花咲川女子學園 高一 B 班（與八幡海鈴、椎名立希同班）',
           ja: '花咲川女子学園 高校1年B組（海鈴・立希と同級）',
           en: "Hanasakigawa Girls' Academy Class 1-B (with Umiri & Taki)",
+          ko: '하나사키가와 여학원 고등학교 1학년 B반 (야하타 우미리·시이나 타키와 같은 반)',
         },
       },
       {
-        label: { 'zh-CN': '兴趣与喜好', 'zh-TW': '興趣與喜好', ja: '趣味・好きな食べ物', en: 'Hobbies & Favorites' },
+        label: { 'zh-CN': '兴趣与喜好', 'zh-TW': '興趣與喜好', ja: '趣味・好きな食べ物', en: 'Hobbies & Favorites', ko: '취미 및 좋아하는 것' },
         value: {
           'zh-CN': '星象馆观星、电影鉴赏、读书 ／ 喜爱腌橄榄、鱼、素面',
           'zh-TW': '星象館觀星、電影欣賞、閱讀 ／ 喜愛醃漬橄欖、魚、素麵',
           ja: 'プラネタリウム鑑賞・映画鑑賞・読書 ／ オリーブのマリネ・魚・そうめん',
           en: 'Planetariums, films, reading · Loves pickled olives, fish & somen',
+          ko: '플라네타리움 감상, 영화 감상, 독서 / 좋아하는 음식: 올리브 절임, 생선, 소면',
         },
       },
       {
-        label: { 'zh-CN': '乐队契机', 'zh-TW': '樂團契機', ja: '加入の経緯', en: 'Joining the Band' },
+        label: { 'zh-CN': '乐队契机', 'zh-TW': '樂團契機', ja: '加入の経緯', en: 'Joining the Band', ko: '밴드 합류 계기' },
         value: {
           'zh-CN': '与丰川祥子自幼相识，受到祥子邀约后毫不犹豫地加入 Ave Mujica',
           'zh-TW': '與豐川祥子自幼相識，受到祥子邀約後毫不猶豫加入 Ave Mujica',
           ja: '祥子とは幼い頃からの知り合いで、バンドへの勧誘に二つ返事で応えた',
           en: 'Known Sakiko since childhood and readily agreed when invited to join Ave Mujica',
+          ko: '어릴 적부터 알고 지낸 토가와 사키코의 권유에 망설임 없이 Ave Mujica 합류를 결정',
         },
       },
     ],
@@ -151,18 +160,21 @@ export const DUAL_PERSONA_DOSSIER: { uika: PersonaDossier; doloris: PersonaDossi
       'zh-TW': 'MASQUERADE OF SORROW · 執掌悲嘆的假面歌姬',
       ja: 'MASQUERADE OF SORROW · 悲しみを統べる仮面の歌姫',
       en: 'MASQUERADE OF SORROW · Gothic Frontwoman & Lyricist',
+      ko: 'MASQUERADE OF SORROW · 슬픔을 관장하는 가면의 가희',
     },
     kicker: {
       'zh-CN': 'Doloris / ドロリス · Ave Mujica Gt.&Vo. & 作词担当',
       'zh-TW': 'Doloris / ドロリス · Ave Mujica Gt.&Vo. & 作詞擔當',
       ja: 'ドロリス / Doloris · Ave Mujica Gt.&Vo.・作詞担当',
       en: 'Doloris · Ave Mujica Lead Vocal, 7-String Guitar & Lyricist',
+      ko: '돌로리스 / Doloris · Ave Mujica Gt.&Vo. & 작사 담당',
     },
     quote: {
       'zh-CN': '「我，无惧悲伤。」',
       'zh-TW': '「我，無懼悲傷。」',
       ja: '「我、悲しみを恐れるなかれ。」',
       en: '"I shall not fear sorrow."',
+      ko: '「나는 슬픔을 두려워하지 않노라.」',
     },
     summary: {
       'zh-CN':
@@ -173,42 +185,48 @@ export const DUAL_PERSONA_DOSSIER: { uika: PersonaDossier; doloris: PersonaDossi
         'マスカレードの幕が上がるとき、穏やかなアイドルは黒い仮面を纏い「悲しみ」の名を持つドロリスへと変貌する。7弦ギターの重低音と圧倒的なハイトーンボーカルでステージの中央に君臨し、Ave Mujicaの全楽曲の詞を紡ぐ作詞家として、秘めた執着と祈りをゴシックな劇音楽へと昇華させる。',
       en:
         'When the masquerade curtain rises, the gentle idol dons her black lace mask to become "Doloris" (Sorrow). Wielding a custom 7-string SCHECTER guitar at center stage and penning Ave Mujica\'s lyrics, she channels hidden longing and devotion into soaring gothic metal.',
+      ko:
+        '어둠 속 가면무도회의 막이 오르면, 온화한 아이돌은 검은 레이스 가면을 쓰고 「슬픔(Doloris)」의 이름을 지닌 돌로리스로 변모한다. 7현 기타의 묵직한 중저음과 압도적인 하이톤 보컬로 무대 중앙을 장악하며, Ave Mujica 전곡의 가사를 직접 써 내려가는 작사가로서 숨겨둔 집착과 기도를 고딕 극음악으로 승화시킨다.',
     },
     rows: [
       {
-        label: { 'zh-CN': '舞台代号', 'zh-TW': '舞台代號', ja: 'ステージネーム', en: 'Stage Name' },
+        label: { 'zh-CN': '舞台代号', 'zh-TW': '舞台代號', ja: 'ステージネーム', en: 'Stage Name', ko: '스테이지 네임' },
         value: {
           'zh-CN': 'Doloris（拉丁语“悲叹 / 苦痛”，源自月球「悲湖 Lacus Doloris」）',
           'zh-TW': 'Doloris（拉丁語「悲嘆 / 苦痛」，源自月球「悲湖 Lacus Doloris」）',
           ja: 'ドロリス / Doloris（ラテン語で「悲しみ」・月の『悲しみの湖』に由来）',
           en: 'Doloris (Latin for "Sorrow", named after Lunar mare Lacus Doloris)',
+          ko: '돌로리스 / Doloris (라틴어로 「슬픔」, 달의 『슬픔의 호수(Lacus Doloris)』에서 유래)',
         },
       },
       {
-        label: { 'zh-CN': '乐队职责', 'zh-TW': '樂團職責', ja: 'バンドでの役割', en: 'Band Role' },
+        label: { 'zh-CN': '乐队职责', 'zh-TW': '樂團職責', ja: 'バンドでの役割', en: 'Band Role', ko: '밴드 포지션' },
         value: {
           'zh-CN': '中央主唱 (Center Vocal)、七弦电吉他手 & 乐队全曲作词担当',
           'zh-TW': '中央主唱 (Center Vocal)、七弦電吉他手 & 樂團全曲作詞擔當',
           ja: 'センターボーカル・7弦ギター・Ave Mujica 作詞担当',
           en: 'Center Vocalist, 7-String Guitarist & Band Lyricist',
+          ko: '센터 보컬, 7현 기타 & Ave Mujica 작사 담당',
         },
       },
       {
-        label: { 'zh-CN': '使用乐器', 'zh-TW': '使用樂器', ja: '使用ギター', en: 'Signature Guitar' },
+        label: { 'zh-CN': '使用乐器', 'zh-TW': '使用樂器', ja: '使用ギター', en: 'Signature Guitar', ko: '사용 악기' },
         value: {
           'zh-CN': 'SCHECTER AC-AR-07-AveMujica/Doloris/SIG（定制金色护板七弦琴）',
           'zh-TW': 'SCHECTER AC-AR-07-AveMujica/Doloris/SIG（客製金色護板七弦琴）',
           ja: 'SCHECTER AC-AR-07-AveMujica/Doloris/SIG（7弦フラッグシップ）',
           en: 'SCHECTER AC-AR-07-AveMujica/Doloris/SIG (7-String)',
+          ko: 'SCHECTER AC-AR-07-AveMujica/Doloris/SIG (7현 플래그십 시그니처)',
         },
       },
       {
-        label: { 'zh-CN': '词作美学', 'zh-TW': '詞作美學', ja: '作詞の世界観', en: 'Lyric Aesthetics' },
+        label: { 'zh-CN': '词作美学', 'zh-TW': '詞作美學', ja: '作詞の世界観', en: 'Lyric Aesthetics', ko: '가사 세계관' },
         value: {
           'zh-CN': '双月、提线人偶、伪装与真颜、囚笼中的救赎与献身',
           'zh-TW': '雙月、提線人偶、偽裝與真顏、囚籠中的救贖與獻身',
           ja: 'ふたつの月、操り人形、偽りと素顔、檻の中の祈りと献身',
           en: 'Twin moons, marionettes, masks vs. true faces, devotion within a cage',
+          ko: '두 개의 달, 꼭두각시 인형, 거짓과 민낯, 새장 속의 기도와 헌신',
         },
       },
     ],
@@ -224,9 +242,10 @@ export const UIKA_BONDS: BondRelation[] = [
       'zh-TW': '豐川 祥子 / Oblivionis',
       ja: '豊川 祥子 / オブリビオニス',
       en: 'Sakiko Togawa / Oblivionis',
+      ko: '토가와 사키코 / 오블리비오니스',
     },
-    affiliation: { 'zh-CN': 'Ave Mujica Key. · 命运的引力中心', 'zh-TW': 'Ave Mujica Key. · 命運的引力中心', ja: 'Ave Mujica Key. · 運命の原点', en: 'Ave Mujica Key. · Childhood Star' },
-    tag: { 'zh-CN': '幼驯染 / 共犯与救赎', 'zh-TW': '青梅竹馬 / 共犯與救贖', ja: '幼馴染・憧憬と献身', en: 'Childhood Bond & Devotion' },
+    affiliation: { 'zh-CN': 'Ave Mujica Key. · 命运的引力中心', 'zh-TW': 'Ave Mujica Key. · 命運的引力中心', ja: 'Ave Mujica Key. · 運命の原点', en: 'Ave Mujica Key. · Childhood Star', ko: 'Ave Mujica Key. · 운명의 원점' },
+    tag: { 'zh-CN': '幼驯染 / 共犯与救赎', 'zh-TW': '青梅竹馬 / 共犯與救贖', ja: '幼馴染・憧憬と献身', en: 'Childhood Bond & Devotion', ko: '소꿉친구 · 동경과 헌신' },
     color: '#7799cc',
     avatarUrl: 'https://assets.bdon.moe/ja/Character/Image/10/character_face_icon/character_face_icon.webp',
     desc: {
@@ -238,6 +257,8 @@ export const UIKA_BONDS: BondRelation[] = [
         '幼い頃からの特別な存在。バンドへの勧誘に二つ返事で応え、どれほど嵐に見舞われても「さきちゃんの隣にいたい」と願い続け、その想いを歌詞と歌声に託す。',
       en:
         'Her irreplaceable childhood connection since gazing at the summer stars together. She joined Ave Mujica without hesitation, pouring her devotion to Sakiko into every lyric she writes.',
+      ko:
+        '어릴 적 섬의 여름밤에 함께 별을 올려다보던 특별한 존재. 사키코의 Ave Mujica 합류 제안에 망설임 없이 응했으며, 어떤 폭풍이 몰아쳐도 사키코의 곁에 머물고 싶다는 간절한 마음을 가사와 노랫소리에 담아낸다.',
     },
   },
   {
@@ -247,9 +268,10 @@ export const UIKA_BONDS: BondRelation[] = [
       'zh-TW': '純田 真奈 (Sumida Mana)',
       ja: '純田 まな (CV. 反田葉月)',
       en: 'Mana Sumida (sumimi)',
+      ko: '스미타 마나 (sumimi)',
     },
-    affiliation: { 'zh-CN': '偶像组合 sumimi 搭档', 'zh-TW': '偶像組合 sumimi 搭檔', ja: 'アイドルユニット「sumimi」相方', en: 'Idol Duo "sumimi" Partner' },
-    tag: { 'zh-CN': '白昼舞台的暖阳', 'zh-TW': '白晝舞台的暖陽', ja: '陽だまりの相棒', en: 'Daylight Idol Partner' },
+    affiliation: { 'zh-CN': '偶像组合 sumimi 搭档', 'zh-TW': '偶像組合 sumimi 搭檔', ja: 'アイドルユニット「sumimi」相方', en: 'Idol Duo "sumimi" Partner', ko: '아이돌 유닛 「sumimi」 파트너' },
+    tag: { 'zh-CN': '白昼舞台的暖阳', 'zh-TW': '白晝舞台的暖陽', ja: '陽だまりの相棒', en: 'Daylight Idol Partner', ko: '햇살 같은 파트너' },
     color: '#f59e0b',
     avatarUrl: 'https://anime.bang-dream.com/avemujica/wordpress/wp-content/themes/avemujica_0102/assets/images/common/character/nav_mana.jpg',
     desc: {
@@ -261,6 +283,8 @@ export const UIKA_BONDS: BondRelation[] = [
         'アイドルユニット「sumimi」のパートナー。天真爛漫でドーナツ好きのまなの真っ直ぐな明るさは、多忙と秘密を抱える初華にとって日常を繋ぎ止める温かい光となっている。',
       en:
         'Uika\'s cheerful partner in the popular idol unit "sumimi". Mana\'s bright, unconditional warmth anchors Uika\'s everyday idol life.',
+      ko:
+        '우이카와 함께 인기 2인조 아이돌 유닛 「sumimi」로 활동하는 파트너. 도넛을 좋아하는 천진난만한 마나의 솔직하고 밝은 에너지는, 바쁜 일정과 비밀을 안고 살아가는 우이카의 일상을 지탱해 주는 따뜻한 빛이 된다.',
     },
   },
   {
@@ -271,9 +295,10 @@ export const UIKA_BONDS: BondRelation[] = [
       'zh-TW': '高松 燈 (Takamatsu Tomori)',
       ja: '高松 燈 (MyGO!!!!! Vo.)',
       en: 'Tomori Takamatsu (MyGO!!!!!)',
+      ko: '타카마츠 토모리 (MyGO!!!!!)',
     },
-    affiliation: { 'zh-CN': 'MyGO!!!!! Vo. · 羽丘女子学园', 'zh-TW': 'MyGO!!!!! Vo. · 羽丘女子學園', ja: 'MyGO!!!!! Vo. · 羽丘女子学園', en: "MyGO!!!!! Vo. · Haneoka Girls' High" },
-    tag: { 'zh-CN': '星象馆的词作共鸣', 'zh-TW': '星象館的詞作共鳴', ja: '星と詩の共鳴', en: 'Stargazing & Poetry' },
+    affiliation: { 'zh-CN': 'MyGO!!!!! Vo. · 羽丘女子学园', 'zh-TW': 'MyGO!!!!! Vo. · 羽丘女子學園', ja: 'MyGO!!!!! Vo. · 羽丘女子学園', en: "MyGO!!!!! Vo. · Haneoka Girls' High", ko: 'MyGO!!!!! Vo. · 하네오카 여학원' },
+    tag: { 'zh-CN': '星象馆的词作共鸣', 'zh-TW': '星象館的詞作共鳴', ja: '星と詩の共鳴', en: 'Stargazing & Poetry', ko: '별과 시의 공명' },
     color: '#77BBDD',
     avatarUrl: 'https://assets.bdon.moe/ja/Character/Image/1/character_face_icon/character_face_icon.webp',
     desc: {
@@ -285,6 +310,8 @@ export const UIKA_BONDS: BondRelation[] = [
         'プラネタリウムで言葉を交わした羽丘女子学園のボーカリスト。「詩って伝わる気がするよね」という初華の言葉は燈の背中を押し、同時に初華自身の作詞観とも重なっている。',
       en:
         "MyGO!!!!!'s vocalist from Haneoka Girls' High, whom Uika met at the planetarium. Uika's gentle words that songs can reach people's hearts encouraged Tomori and mirror her own lyricwriting creed.",
+      ko:
+        '플라네타리움에서 우연히 만나 대화를 나눈 하네오카 여학원 소속 MyGO!!!!!의 보컬. 「노래라면 전해질 것 같은 기분이 들어」라는 우이카의 다정한 한마디는 방황하던 토모리의 등을 밀어주었으며, 우이카 자신의 작사관과도 맞닿아 있다.',
     },
   },
   {
@@ -295,9 +322,10 @@ export const UIKA_BONDS: BondRelation[] = [
       'zh-TW': '若葉 睦 / Mortis',
       ja: '若葉 睦 / モーティス',
       en: 'Mutsumi Wakaba / Mortis',
+      ko: '와카바 무츠미 / 모르티스',
     },
-    affiliation: { 'zh-CN': 'Ave Mujica Gt. · 双吉他搭档', 'zh-TW': 'Ave Mujica Gt. · 雙吉他搭檔', ja: 'Ave Mujica Gt. · ツインギター', en: 'Ave Mujica Gt. · Twin Guitar' },
-    tag: { 'zh-CN': '镜面般的守护者', 'zh-TW': '鏡面般的守護者', ja: '祥子を巡る鏡像', en: 'Twin 7-String & Mirror Foil' },
+    affiliation: { 'zh-CN': 'Ave Mujica Gt. · 双吉他搭档', 'zh-TW': 'Ave Mujica Gt. · 雙吉他搭檔', ja: 'Ave Mujica Gt. · ツインギター', en: 'Ave Mujica Gt. · Twin Guitar', ko: 'Ave Mujica Gt. · 트윈 기타' },
+    tag: { 'zh-CN': '镜面般的守护者', 'zh-TW': '鏡面般的守護者', ja: '祥子を巡る鏡像', en: 'Twin 7-String & Mirror Foil', ko: '사키코를 향한 거울상' },
     color: '#779977',
     avatarUrl: 'https://assets.bdon.moe/ja/Character/Image/7/character_face_icon/character_face_icon.webp',
     desc: {
@@ -309,6 +337,8 @@ export const UIKA_BONDS: BondRelation[] = [
         'ステージで対をなす7弦ギターの相棒であり、同じく祥子を深く想う存在。ぶつかり合いや揺らぎを経ながら、スタジオや楽屋で穏やかに支え合う関係を築いていく。',
       en:
         'Her fellow 7-string guitarist in Ave Mujica who also shares a childhood history with Sakiko, forming a delicate, reflective bond on and off the stage.',
+      ko:
+        '무대 위에서 짝을 이루는 7현 기타 파트너이자, 마찬가지로 어릴 적부터 사키코를 깊이 아껴온 존재. 충돌과 흔들림을 거치며 합주실과 무대 뒤에서 서로를 섬세하게 지탱하는 유대를 쌓아간다.',
     },
   },
   {
@@ -319,9 +349,10 @@ export const UIKA_BONDS: BondRelation[] = [
       'zh-TW': '八幡 海鈴 / Timoris',
       ja: '八幡 海鈴 / ティモリス',
       en: 'Umiri Yahata / Timoris',
+      ko: '야하타 우미리 / 티모리스',
     },
-    affiliation: { 'zh-CN': 'Ave Mujica Ba. · 1-B 同班同学', 'zh-TW': 'Ave Mujica Ba. · 1-B 同班同學', ja: 'Ave Mujica Ba. · 1-B クラスメイト', en: 'Ave Mujica Ba. · Class 1-B Friend' },
-    tag: { 'zh-CN': '可靠的同班盟友', 'zh-TW': '可靠的同班盟友', ja: '頼れる同級生', en: 'Trusted Classmate' },
+    affiliation: { 'zh-CN': 'Ave Mujica Ba. · 1-B 同班同学', 'zh-TW': 'Ave Mujica Ba. · 1-B 同班同學', ja: 'Ave Mujica Ba. · 1-B クラスメイト', en: 'Ave Mujica Ba. · Class 1-B Friend', ko: 'Ave Mujica Ba. · 1-B 같은 반 친구' },
+    tag: { 'zh-CN': '可靠的同班盟友', 'zh-TW': '可靠的同班盟友', ja: '頼れる同級生', en: 'Trusted Classmate', ko: '믿음직한 동급생' },
     color: '#335566',
     avatarUrl: 'https://assets.bdon.moe/ja/Character/Image/8/character_face_icon/character_face_icon.webp',
     desc: {
@@ -333,6 +364,8 @@ export const UIKA_BONDS: BondRelation[] = [
         '花咲川1-Bのクラスメイトであり、スケジュール管理から日常の気遣いまで初華を支える頼もしいベーシスト。多忙を極める初華の体調や様子を常に気にかけている。',
       en:
         'Both her Class 1-B classmate and Ave Mujica\'s steadfast bassist, looking out for Uika across packed idol and band schedules.',
+      ko:
+        '하나사키가와 1-B반 같은 반 친구이자 밴드의 믿음직한 베이시스트. 스케줄 조율부터 일상 속 세심한 배려까지 아이돌과 밴드 활동을 병행하느라 바쁜 우이카의 컨디션을 늘 챙겨준다.',
     },
   },
   {
@@ -343,9 +376,10 @@ export const UIKA_BONDS: BondRelation[] = [
       'zh-TW': '祐天寺 若麥 / Amoris',
       ja: '祐天寺 にゃむ / アモーリス',
       en: 'Nyamu Yutenji / Amoris',
+      ko: '유텐지 냐무 / 아모리스',
     },
-    affiliation: { 'zh-CN': 'Ave Mujica Dr. · 演艺圈前辈/同伴', 'zh-TW': 'Ave Mujica Dr. · 演藝圈同伴', ja: 'Ave Mujica Dr. · 芸能界の同志', en: 'Ave Mujica Dr. · Showbiz Peer' },
-    tag: { 'zh-CN': '敏锐直率的舞台推手', 'zh-TW': '敏銳直率的舞台推手', ja: '鋭い観察眼のドラマー', en: 'Sharp-Eyed Showbiz Peer' },
+    affiliation: { 'zh-CN': 'Ave Mujica Dr. · 演艺圈前辈/同伴', 'zh-TW': 'Ave Mujica Dr. · 演藝圈同伴', ja: 'Ave Mujica Dr. · 芸能界の同志', en: 'Ave Mujica Dr. · Showbiz Peer', ko: 'Ave Mujica Dr. · 연예계 동료' },
+    tag: { 'zh-CN': '敏锐直率的舞台推手', 'zh-TW': '敏銳直率的舞台推手', ja: '鋭い観察眼のドラマー', en: 'Sharp-Eyed Showbiz Peer', ko: '예리한 관찰력의 드러머' },
     color: '#aa4477',
     avatarUrl: 'https://assets.bdon.moe/ja/Character/Image/9/character_face_icon/character_face_icon.webp',
     desc: {
@@ -357,6 +391,8 @@ export const UIKA_BONDS: BondRelation[] = [
         '同じ芸能の世界に身を置くプロ意識の高いドラマー。鋭い言葉で本質を突きつつも、初華のボーカルと華やかなタレント性を高く評価している。',
       en:
         'A fellow entertainment-industry professional whose sharp ambition and candid realism spark intense stage chemistry with Uika.',
+      ko:
+        '같은 연예계에 몸담고 있는 프로 의식 강한 드러머. 날카로운 말로 본질을 찌르곤 하지만, 우이카의 보컬 실력과 화려한 스타성만큼은 누구보다 높이 평가한다.',
     },
   },
 ];
@@ -367,12 +403,13 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
     date: '2023.06 – 09',
     era: '2023-2024',
     domain: 'live',
-    venueOrMedia: { 'zh-CN': 'TV动画《It\'s MyGO!!!!!》& 中野サンプラザ', 'zh-TW': 'TV動畫《It\'s MyGO!!!!!》& 中野サンプラザ', ja: 'TVアニメ『It\'s MyGO!!!!!』＆ 中野サンプラザ', en: 'Anime "It\'s MyGO!!!!!" & Nakano Sunplaza' },
+    venueOrMedia: { 'zh-CN': 'TV动画《It\'s MyGO!!!!!》& 中野サンプラザ', 'zh-TW': 'TV動畫《It\'s MyGO!!!!!》& 中野サンプラザ', ja: 'TVアニメ『It\'s MyGO!!!!!』＆ 中野サンプラザ', en: 'Anime "It\'s MyGO!!!!!" & Nakano Sunplaza', ko: 'TV 애니메이션 『It\'s MyGO!!!!!』 & 나카노 선플라자' },
     title: {
       'zh-CN': '0th LIVE「Primo die in scaena」、动画初登场与出道迷你专辑《Alea jacta est》',
       'zh-TW': '0th LIVE「Primo die in scaena」、動畫初登場與出道迷你專輯《Alea jacta est》',
       ja: '0th LIVE「Primo die in scaena」・アニメ初登場＆『Alea jacta est』発売',
       en: '0th LIVE "Primo die in scaena", Anime Debut & Mini Album "Alea jacta est"',
+      ko: '0th LIVE 「Primo die in scaena」, 애니메이션 첫 등장 & 1st 미니 앨범 『Alea jacta est』 발매',
     },
     desc: {
       'zh-CN':
@@ -383,6 +420,8 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
         '2023年6月に0th LIVEで衝撃の初舞台を踏み、『It\'s MyGO!!!!!』作中でsumimiの三角初華として登場したのち最終話でドロリスとしての正体を開示。9月に1stミニアルバム『Alea jacta est』を発売。',
       en:
         'Debuted in secret at 0th LIVE in June 2023, appeared as sumimi idol Uika Misumi throughout "It\'s MyGO!!!!!", unveiled her masked identity Doloris in Episode 13, and released "Alea jacta est" in September.',
+      ko:
+        '2023년 6월 0th LIVE로 충격적인 첫 무대를 선보였으며, 『It\'s MyGO!!!!!』 작중에서 sumimi의 미스미 우이카로 등장한 뒤 최종화에서 가면 밴드 Ave Mujica의 보컬 돌로리스라는 정체를 공개했다. 9월 13일에는 1st 미니 앨범 『Alea jacta est』를 발매했다.',
     },
     goodsEra: '2023-2024',
   },
@@ -391,12 +430,13 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
     date: '2024.01 – 07',
     era: '2023-2024',
     domain: 'live',
-    venueOrMedia: { 'zh-CN': '横须贺艺术剧场 · 神奈川 · 爱知', 'zh-TW': '橫須賀藝術劇場 · 神奈川 · 愛知', ja: '横須賀芸術劇場・神奈川・愛知', en: 'Yokosuka, Kanagawa & Aichi' },
+    venueOrMedia: { 'zh-CN': '横须贺艺术剧场 · 神奈川 · 爱知', 'zh-TW': '橫須賀藝術劇場 · 神奈川 · 愛知', ja: '横須賀芸術劇場・神奈川・愛知', en: 'Yokosuka, Kanagawa & Aichi', ko: '요코스카 예술극장 · 가나가와 · 아이치' },
     title: {
       'zh-CN': '1st LIVE「Perdere Omnia」、1st Single 与 2nd LIVE「Quaerere Lumina」',
       'zh-TW': '1st LIVE「Perdere Omnia」、1st Single 與 2nd LIVE「Quaerere Lumina」',
       ja: '1st LIVE「Perdere Omnia」・1st Single ＆ 2nd LIVE「Quaerere Lumina」',
       en: '1st LIVE "Perdere Omnia", 1st Single & 2nd LIVE "Quaerere Lumina"',
+      ko: '1st LIVE 「Perdere Omnia」, 1st Single & 2nd LIVE 「Quaerere Lumina」',
     },
     desc: {
       'zh-CN':
@@ -407,6 +447,8 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
         '横須賀芸術劇場での1st LIVEに続き、1stシングル発売、神奈川・愛知を巡る2nd LIVE「Quaerere Lumina」を開催。演劇的幕間劇と7弦ギターの轟音が融合する独自のステージを確立。',
       en:
         'Held 1st LIVE at Yokosuka Arts Theatre, released 1st Single in April, and toured Kanagawa & Aichi for 2nd LIVE "Quaerere Lumina".',
+      ko:
+        '1월 요코스카 예술극장에서 1st LIVE를 개최하고, 4월 첫 번째 싱글 『素晴らしき世界 でも どこにもない場所』를 발매했으며, 6~7월 가나가와·아이치 2개 도시에서 2nd LIVE 「Quaerere Lumina」를 성황리에 마쳤다. 연극적 막간극과 7현 기타의 굉음이 어우러지는 독자적인 무대 미학을 확립했다.',
     },
     goodsEra: '2023-2024',
   },
@@ -415,12 +457,13 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
     date: '2024.10 – 12',
     era: '2023-2024',
     domain: 'release',
-    venueOrMedia: { 'zh-CN': '河口湖星光剧场 · 武藏野之森', 'zh-TW': '河口湖星光劇場 · 武藏野之森', ja: '河口湖ステラシアター・武蔵野の森', en: 'Kawaguchiko & Musashino Forest' },
+    venueOrMedia: { 'zh-CN': '河口湖星光剧场 · 武藏野之森', 'zh-TW': '河口湖星光劇場 · 武藏野之森', ja: '河口湖ステラシアター・武蔵野の森', en: 'Kawaguchiko & Musashino Forest', ko: '가와구치코 스텔라 시어터 · 무사시노노모리' },
     title: {
       'zh-CN': '概念五部曲《ELEMENTS》、3rd LIVE「Veritas」与 4th LIVE「Adventus」',
       'zh-TW': '概念五部曲《ELEMENTS》、3rd LIVE「Veritas」與 4th LIVE「Adventus」',
       ja: 'ミニAlbum『ELEMENTS』・3rd LIVE「Veritas」＆ 4th LIVE「Adventus」',
       en: 'Mini Album "ELEMENTS", 3rd LIVE "Veritas" & 4th LIVE "Adventus"',
+      ko: '미니 앨범 『ELEMENTS』, 3rd LIVE 「Veritas」 & 4th LIVE 「Adventus」',
     },
     desc: {
       'zh-CN':
@@ -431,6 +474,8 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
         '五元素を冠したミニアルバム『ELEMENTS』を携え、河口湖ステラシアターでの3rd LIVEと武蔵野の森での大規模単独4th LIVE「Adventus」を完走。',
       en:
         'Released the five-element concept mini album "ELEMENTS", followed by 3rd LIVE "Veritas" at Kawaguchiko and 4th LIVE "Adventus" at Musashino Forest.',
+      ko:
+        '10월 불·바람·물·땅과 제5원소 「Ether」를 콘셉트로 한 미니 앨범 『ELEMENTS』를 발매하고 가와구치코 스텔라 시어터에서 3rd LIVE 「Veritas」를 개최했다. 12월에는 무사시노노모리 종합 스포츠 플라자에서 TV 애니메이션 방영 전 최대 규모의 단독 공연 4th LIVE 「Adventus」를 완주했다.',
     },
     goodsEra: '2023-2024',
   },
@@ -439,12 +484,13 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
     date: '2025.01 – 04',
     era: '2025',
     domain: 'anime',
-    venueOrMedia: { 'zh-CN': 'TV动画全13话 · K-Arena横滨', 'zh-TW': 'TV動畫全13話 · K-Arena橫濱', ja: 'TVアニメ全13話放送・Kアリーナ横浜', en: 'TV Anime (13 Eps) & K-Arena Yokohama' },
+    venueOrMedia: { 'zh-CN': 'TV动画全13话 · K-Arena横滨', 'zh-TW': 'TV動畫全13話 · K-Arena橫濱', ja: 'TVアニメ全13話放送・Kアリーナ横浜', en: 'TV Anime (13 Eps) & K-Arena Yokohama', ko: 'TV 애니메이션 전 13화 · K-아레나 요코하마' },
     title: {
       'zh-CN': 'TV动画《BanG Dream! Ave Mujica》播映、《Completeness》与合同 LIVE「わかれ道の、その先へ」',
       'zh-TW': 'TV動畫《BanG Dream! Ave Mujica》播映、《Completeness》與合同 LIVE「わかれ道の、その先へ」',
       ja: 'TVアニメ『BanG Dream! Ave Mujica』放送・1st Album『Completeness』＆合同LIVE',
       en: 'TV Anime "BanG Dream! Ave Mujica", 1st Album "Completeness" & Joint Live',
+      ko: 'TV 애니메이션 『BanG Dream! Ave Mujica』 방영, 1st 앨범 『Completeness』 & 합동 LIVE 「わかれ道の、その先へ」',
     },
     desc: {
       'zh-CN':
@@ -455,6 +501,8 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
         '2025年1月よりTVアニメ全13話が放送され、初華の秘められた過去と魂の独白が大きな反響を呼ぶ。4月には1stアルバム『Completeness』発売とKアリーナ横浜2DAYS合同ライブを達成。',
       en:
         'TV Anime "BanG Dream! Ave Mujica" aired across 13 episodes (Jan–Mar 2025), unveiling Uika\'s deepest backstory, followed by 1st Album "Completeness" and the historic 2-day K-Arena Joint Live.',
+      ko:
+        '2025년 1월부터 3월까지 TV 애니메이션 전 13화가 방영되며 우이카의 숨겨진 과거와 집착, 영혼의 독백이 큰 반향을 일으켰다. 싱글 『KiLLKiSS』와 첫 정규 앨범 『Completeness』 발매에 이어, 4월 26~27일 K-아레나 요코하마에서 MyGO!!!!!와 함께 역사적인 양일 합동 공연을 성사시켰다.',
     },
     goodsEra: '2025',
   },
@@ -463,12 +511,13 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
     date: '2025.05 – 2026.01',
     era: '2025',
     domain: 'live',
-    venueOrMedia: { 'zh-CN': 'LaLa arena · 东京国际论坛 · 大坂国际会议场', 'zh-TW': 'LaLa arena · 東京國際論壇 · 大阪國際會議場', ja: 'LaLa arena・東京国際フォーラム・グランキューブ大阪', en: 'LaLa arena, Tokyo & Osaka' },
+    venueOrMedia: { 'zh-CN': 'LaLa arena · 东京国际论坛 · 大坂国际会议场', 'zh-TW': 'LaLa arena · 東京國際論壇 · 大阪國際會議場', ja: 'LaLa arena・東京国際フォーラム・グランキューブ大阪', en: 'LaLa arena, Tokyo & Osaka', ko: 'LaLa arena · 도쿄 국제포럼 · 그랑큐브 오사카' },
     title: {
       'zh-CN': 'sumimi 特典 CD、5th LIVE「Nova Historia」与 6th LIVE「Ulterius Procedere」（东京 / 大阪）',
       'zh-TW': 'sumimi 特典 CD、5th LIVE「Nova Historia」與 6th LIVE「Ulterius Procedere」（東京 / 大阪）',
       ja: 'BD上下巻（sumimi特典CD）・5th LIVE「Nova Historia」＆ 6th LIVE（東京・大阪）',
       en: 'sumimi Bonus CD, 5th LIVE "Nova Historia" & 6th LIVE (Tokyo & Osaka)',
+      ko: 'sumimi 특전 CD, 5th LIVE 「Nova Historia」 & 6th LIVE 「Ulterius Procedere」 (도쿄 / 오사카)',
     },
     desc: {
       'zh-CN':
@@ -479,6 +528,8 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
         '2025年5月にsumimi特典CD付のアニメBD上下巻が発売。7月26・27日の5th LIVE「Nova Historia」、12月10日の3rdシングル発売を経て、12月14日東京・2026年1月15日大阪で6th LIVE「Ulterius Procedere」を開催。',
       en:
         'Released the TV Anime Blu-rays with sumimi\'s bonus CD (May 2025), headlined 5th LIVE "Nova Historia" (July 26–27), released 3rd Single (Dec 10), and performed 6th LIVE "Ulterius Procedere" in Tokyo (Dec 14) & Osaka (Jan 15, 2026).',
+      ko:
+        '2025년 5월 sumimi 특전 CD(『Here, the world! / Sweet Escape』)가 동봉된 TV 애니메이션 BD 상·하권이 발매되었다. 7월 26~27일 LaLa arena TOKYO-BAY에서의 5th LIVE 「Nova Historia」와 12월 10일 3rd 싱글 발매를 거쳐, 12월 14일(도쿄)과 2026년 1월 15일(오사카)에 6th LIVE 「Ulterius Procedere」를 개최했다.',
     },
     goodsEra: '2025',
   },
@@ -487,12 +538,13 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
     date: '2026.02 – 08',
     era: '2026',
     domain: 'live',
-    venueOrMedia: { 'zh-CN': 'K-Arena横滨 · 台北 · 日本全国4城巡演', 'zh-TW': 'K-Arena橫濱 · 台北 · 日本全國4城巡演', ja: 'Kアリーナ横浜・台北・全国4都市ツアー', en: 'Yokohama, Taipei & 4-City Japan Tour' },
+    venueOrMedia: { 'zh-CN': 'K-Arena横滨 · 台北 · 日本全国4城巡演', 'zh-TW': 'K-Arena橫濱 · 台北 · 日本全國4城巡演', ja: 'Kアリーナ横浜・台北・全国4都市ツアー', en: 'Yokohama, Taipei & 4-City Japan Tour', ko: 'K-아레나 요코하마 · 타이베이 · 일본 전국 4도시 투어' },
     title: {
       'zh-CN': '双团公演「“moment / memory”」、精选辑《Ave Música》与全国巡演 TOUR 2026「Exitus」',
       'zh-TW': '雙團公演「“moment / memory”」、精選輯《Ave Música》與全國巡演 TOUR 2026「Exitus」',
       ja: 'ツーマン「“moment / memory”」・Best Album『Ave Música』＆ 全国ツアー「Exitus」',
       en: 'Two-Man Live "moment / memory", Best Album "Ave Música" & Tour "Exitus"',
+      ko: '투맨 라이브 「“moment / memory”」, 베스트 앨범 『Ave Música』 & 전국 투어 TOUR 2026 「Exitus」',
     },
     desc: {
       'zh-CN':
@@ -503,6 +555,8 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
         '10周年LIVE、横浜・台北でのツーマン「“moment / memory”」、全国ツアー「Exitus」を開催。6月にはベストアルバム『Ave Música』と2026バースデーグッズvol.2が登場。',
       en:
         'Performed at 10th Anniversary Live, Yokohama & Taipei Two-Man Live "moment / memory", and nationwide Tour "Exitus", alongside Best Album "Ave Música" and Birthday Set Vol.2.',
+      ko:
+        '2026년 봄 프로젝트 10주년 라이브, 요코하마·타이베이 투맨 라이브 「“moment / memory”」 및 일본 전국 4도시 투어 「Exitus」를 전개했다. 5월 『Completeness』 아날로그 LP 발매에 이어 6월에는 베스트 앨범 『Ave Música』와 2026 우이카 생일 기념 굿즈 vol.2가 출시되었다.',
     },
     goodsEra: '2026',
   },
@@ -511,12 +565,13 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
     date: '2026.09 – 12',
     era: '2026',
     domain: 'anime',
-    venueOrMedia: { 'zh-CN': '日本全国院线 · 京王Arena TOKYO', 'zh-TW': '日本全國院線 · 京王Arena TOKYO', ja: '全国劇場公開・京王アリーナ TOKYO', en: 'Theaters Nationwide & Keio Arena Tokyo' },
+    venueOrMedia: { 'zh-CN': '日本全国院线 · 京王Arena TOKYO', 'zh-TW': '日本全國院線 · 京王Arena TOKYO', ja: '全国劇場公開・京王アリーナ TOKYO', en: 'Theaters Nationwide & Keio Arena Tokyo', ko: '일본 전국 극장 개봉 · 게이오 아레나 TOKYO' },
     title: {
       'zh-CN': '新作剧场版《prima aurora》上映、7th LIVE「Virtus」、迷你专辑《神の名を》与《Our Notes》实装',
       'zh-TW': '新作劇場版《prima aurora》上映、7th LIVE「Virtus」、迷你專輯《神の名を》與《Our Notes》實裝',
       ja: '映画『prima aurora』公開・7th LIVE「Virtus」・ミニAlbum『神の名を』＆『Our Notes』展開',
       en: 'Movie "prima aurora", 7th LIVE "Virtus", Mini Album "Kami no Na wo" & GSC Nendoroid',
+      ko: '극장판 『prima aurora』 개봉, 7th LIVE 「Virtus」, 미니 앨범 『神の名を』 & 『Our Notes』 출시',
     },
     desc: {
       'zh-CN':
@@ -527,6 +582,8 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
         '9月24日の新作ゲーム『Our Notes』配信開始に続き、10月16日に新作映画『prima aurora』公開、10月21日にミニアルバム『神の名を』発売、10月24・25日に京王アリーナ TOKYOにて7th LIVE「Virtus」開催、12月23日に劇場版Blu-ray発売。',
       en:
         'Launched in "Our Notes" (Sept 24), followed by theatrical film "prima aurora" (Oct 16), Mini Album "Kami no Na wo" (Oct 21), 7th LIVE "Virtus" at Keio Arena Tokyo (Oct 24–25), and Movie Blu-ray (Dec 23).',
+      ko:
+        '9월 24일 신작 게임 『BanG Dream! Our Notes』 서비스 개시에 이어, 10월 16일 완전 신작 극장판 『BanG Dream! Ave Mujica prima aurora』가 일본 전국에서 개봉했다. 10월 21일 극장판 삽입곡을 담은 미니 앨범 『神の名を』 발매, 10월 24~25일 게이오 아레나 TOKYO에서의 7th LIVE 「Virtus」 개최, 12월 23일 극장판 Blu-ray 발매로 이어졌다.',
     },
     goodsEra: '2026',
   },
@@ -543,6 +600,7 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
       'zh-TW': '序章：天文館的星光建議與第 13 話假面揭幕',
       ja: '前史：プラネタリウムの助言と第13話の仮面劇開幕',
       en: 'Prologue: Planetarium Advice & Ep.13 Masquerade Reveal',
+      ko: '서장: 플라네타리움의 조언과 13화 가면극 개막',
     },
     uikaFocus: true,
     summary: {
@@ -554,12 +612,15 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
         'sumimiのアイドルとして登場し、プラネタリウムで燈の背中を優しく押す一方、祥子からの誘いを受け入れ第13話で「ドロリス」として衝撃の初舞台を飾る。',
       en:
         'Introduced as sumimi\'s Uika Misumi; gently inspires Tomori at the planetarium before taking the stage in Episode 13 masked as Doloris.',
+      ko:
+        'sumimi의 아이돌 미스미 우이카로 등장해 플라네타리움에서 방황하는 타카마츠 토모리의 등을 다정하게 밀어주는 한편, 사키코의 권유를 받아들여 13화에서 가면을 쓴 「돌로리스」로서 충격적인 첫 무대를 장식한다.',
     },
     keyMoment: {
       'zh-CN': '「感觉写成歌的话，就能传达出去呢。」／「欢迎来到 Ave Mujica 的世界。」',
       'zh-TW': '「感覺寫成歌的話，就能傳達出去呢。」',
       ja: '「詩って伝わる気がするよね」',
       en: '"Poems feel like they can really reach people, don\'t they?"',
+      ko: '「노래라면 전해질 것 같은 기분이 들어.」 / 「Ave Mujica의 세계에 오신 것을 환영합니다.」',
     },
   },
   {
@@ -572,6 +633,7 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
       'zh-TW': '薔薇花下 ／ 結果證明手段 ／ 我該如何是好？',
       ja: '薔薇の下で ／ 結果が行動を証明する ／ どうすればいいのか？',
       en: 'Under the Rose / The End Justifies the Means / What Shall I Do?',
+      ko: '장미 아래에서 / 결과가 행동을 증명한다 / 어찌해야 하는가?',
     },
     uikaFocus: false,
     summary: {
@@ -583,12 +645,15 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
         '武道館公演を経て快進撃を続ける一方、仮面が外されたことでバンド内の亀裂が深まっていく。初華はsumimiの活動と並行しながら祥子を気遣い続ける。',
       en:
         'Following their Budokan triumph, cracks widen once the masks come off. Uika juggles sumimi commitments while trying to keep Sakiko and the band together.',
+      ko:
+        '부도칸 공연을 거쳐 승승장구하는 한편, 가면이 벗겨지면서 밴드 내부의 균열이 급속도로 깊어진다. 우이카는 sumimi 활동을 병행하면서도 사키코와 밴드를 지키기 위해 애쓴다.',
     },
     keyMoment: {
       'zh-CN': '华丽假面舞台背后的裂痕初现，初华坚定站在祥子一侧。',
       'zh-TW': '華麗舞台背後的裂痕初現，初華堅定站在祥子一側。',
       ja: '華やかなステージの裏で広がる亀裂と、祥子を支えようとする初華の眼差し。',
       en: 'First fractures behind the spectacle as Uika stands steadfastly beside Sakiko.',
+      ko: '화려한 무대 뒤에 번지기 시작한 균열과 사키코의 곁을 굳건히 지키는 우이카의 시선.',
     },
   },
   {
@@ -596,7 +661,7 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
     work: 'avemujica',
     epCode: 'EP.04 – EP.05',
     latinTitle: 'Acta est fabula. / Facta fugis, facienda petis.',
-    meaning: { 'zh-CN': '戏剧终幕 ／ 逃避已成事实，追寻未竟之愿', 'zh-TW': '戲劇終幕 ／ 逃避過往，追尋未竟', ja: '芝居は終わりだ ／ 過去から逃げ、未来を求める', en: 'The Play Is Over / Fleeing the Past, Seeking What Must Be Done' },
+    meaning: { 'zh-CN': '戏剧终幕 ／ 逃避已成事实，追寻未竟之愿', 'zh-TW': '戲劇終幕 ／ 逃避過往，追尋未竟', ja: '芝居は終わりだ ／ 過去から逃げ、未来を求める', en: 'The Play Is Over / Fleeing the Past, Seeking What Must Be Done', ko: '연극은 끝났다 / 과거에서 도망치고, 해야 할 일을 좇다' },
     uikaFocus: true,
     summary: {
       'zh-CN':
@@ -607,12 +672,15 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
         'ツアー途中でバンドが解散。祥子との連絡が途絶える中、初華はアイドルの笑顔を保ちながらも深い喪失感を抱え続ける。',
       en:
         'Ave Mujica disbands mid-tour. Cut off from Sakiko, Uika keeps smiling on camera for sumimi while quietly enduring deep loneliness.',
+      ko:
+        '투어 도중 Ave Mujica가 해산을 선언한다. 사키코와 연락이 끊긴 가운데, 우이카는 카메라 앞에서는 아이돌의 미소를 유지하면서도 홀로 깊은 상실감과 그리움에 잠긴다.',
     },
     keyMoment: {
       'zh-CN': '停留在未读界面的消息与独自等待回复的夜晚。',
       'zh-TW': '停留在未讀介面的訊息與獨自等待回覆的夜晚。',
       ja: '既読のつかないメッセージと、返信を待ち続ける静かな時間。',
       en: 'Unanswered messages and quiet nights waiting for a reply.',
+      ko: '읽음 표시가 뜨지 않는 메시지와 답장을 기다리며 보내는 고요한 밤.',
     },
   },
   {
@@ -625,6 +693,7 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
       'zh-TW': '駕馭己心 ／ 烏雲散盡見晴空 ／ 你乃多頭巨獸',
       ja: '心を統べよ ／ 雲の向こうに太陽 ／ 汝は多頭の獣なり',
       en: 'Rule Your Mind / After Clouds, the Sun / You Are a Many-Headed Beast',
+      ko: '마음을 다스려라 / 먹구름 너머의 태양 / 그대는 머리가 여럿 달린 짐승',
     },
     uikaFocus: false,
     summary: {
@@ -636,12 +705,15 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
         '睦やCRYCHICを巡る過去の因縁が激しく交錯する中盤戦。それぞれの決別を経て、Ave Mujica再結成への動きが再び芽生える。',
       en:
         'Mid-season reckoning over Mutsumi and CRYCHIC\'s past brings closure to old ties while setting the stage for Ave Mujica\'s fraught reunion.',
+      ko:
+        '무츠미(모르티스)와 CRYCHIC을 둘러싼 과거의 인연이 격렬하게 교차하는 중반부. 각자의 결별을 거친 뒤, Ave Mujica 재결성을 향한 움직임이 다시금 싹트기 시작한다.',
     },
     keyMoment: {
       'zh-CN': '暴风眼之外始终注视着祥子动向的初华。',
       'zh-TW': '暴風眼之外始終注視著祥子動向的初華。',
       ja: '渦の外から祥子の行方を見つめ続ける初華。',
       en: 'Watching from the sidelines as Sakiko faces her past.',
+      ko: '소용돌이 바깥에서 사키코의 행방을 줄곧 지켜보는 우이카.',
     },
   },
   {
@@ -649,7 +721,7 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
     work: 'avemujica',
     epCode: 'EP.09',
     latinTitle: 'Ne vivam si abis.',
-    meaning: { 'zh-CN': '若你离去，我亦无法独活', 'zh-TW': '若你離去，我亦無法獨活', ja: '君が居なくなると私も生きていけない', en: 'May I Not Live If You Leave' },
+    meaning: { 'zh-CN': '若你离去，我亦无法独活', 'zh-TW': '若你離去，我亦無法獨活', ja: '君が居なくなると私も生きていけない', en: 'May I Not Live If You Leave', ko: '네가 떠나면 나도 살 수 없어' },
     uikaFocus: true,
     summary: {
       'zh-CN':
@@ -660,12 +732,15 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
         '初華の心の深淵が露わになる重要回。穏やかな微笑みの下に押し込めていた切実すぎる執着と恐怖が溢れ出す。',
       en:
         'A pivotal character episode exposing the breathtaking intensity of Uika\'s fear of abandonment beneath her composed exterior.',
+      ko:
+        '우이카의 내면 심연이 드러나는 핵심 전환점 에피소드. 온화한 미소 뒤에 억눌러 왔던 숨 막힐 듯한 집착과 버림받을지 모른다는 공포가 마침내 터져 나온다.',
     },
     keyMoment: {
       'zh-CN': '拉丁标题「Ne vivam si abis.」直指初华内心最深处的独白。',
       'zh-TW': '拉丁標題「Ne vivam si abis.」直指初華內心最深處的獨白。',
       ja: 'サブタイトルそのものが初華の魂の叫びを象徴。',
       en: 'The Latin title itself voices Uika\'s innermost cry.',
+      ko: '라틴어 부제 「Ne vivam si abis.」 자체가 우이카 영혼의 절규를 상징한다.',
     },
   },
   {
@@ -673,7 +748,7 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
     work: 'avemujica',
     epCode: 'EP.10',
     latinTitle: 'Odi et amo.',
-    meaning: { 'zh-CN': '我恨且我爱（爱恨交织）', 'zh-TW': '我恨且我愛（愛恨交織）', ja: '憎み、そして愛す', en: 'I Hate and I Love' },
+    meaning: { 'zh-CN': '我恨且我爱（爱恨交织）', 'zh-TW': '我恨且我愛（愛恨交織）', ja: '憎み、そして愛す', en: 'I Hate and I Love', ko: '미워하고, 그리고 사랑한다' },
     uikaFocus: true,
     summary: {
       'zh-CN':
@@ -684,12 +759,15 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
         '再集結のステージで『Imprisoned XII』を歌い上げる第10話。初華が紡いだ詞と歌声が、愛と痛みの境界を焼き付ける。',
       en:
         'Ave Mujica returns to the stage with "Imprisoned XII" — Uika pours her unfiltered longing, devotion, and vulnerability into every note.',
+      ko:
+        '재집결한 무대에서 『Imprisoned XII』와 『Crucifix X』를 연주하는 10화. 우이카가 직접 써 내려간 가사와 노랫소리가 사랑과 고통의 경계를 선명하게 새겨 넣는다.',
     },
     keyMoment: {
       'zh-CN': '《Imprisoned XII》舞台独唱中令人屏息的执念独白。',
       'zh-TW': '《Imprisoned XII》舞台獨唱中令人屏息的執念獨白。',
       ja: '『Imprisoned XII』に結晶した抑えきれない想い。',
       en: 'The hauntingly raw vocal performance of "Imprisoned XII".',
+      ko: '『Imprisoned XII』 무대에서 숨을 멎게 하는 절절한 집착의 열창.',
     },
   },
   {
@@ -697,7 +775,7 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
     work: 'avemujica',
     epCode: 'EP.11',
     latinTitle: 'Te ustus amem.',
-    meaning: { 'zh-CN': '纵使焚身，我仍爱你', 'zh-TW': '縱使焚身，我仍愛你', ja: '焼き尽くされても、あなたを愛す', en: 'Though Burned, May I Love You' },
+    meaning: { 'zh-CN': '纵使焚身，我仍爱你', 'zh-TW': '縱使焚身，我仍愛你', ja: '焼き尽くされても、あなたを愛す', en: 'Though Burned, May I Love You', ko: '불타 재가 되어도, 너를 사랑하리' },
     uikaFocus: true,
     summary: {
       'zh-CN':
@@ -708,12 +786,15 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
         '島の記憶と「初華」にまつわる秘密が独白劇のように明かされる衝撃の第11話。嘘を背負いながらも本物の想いを抱き続けた少女の過去が語られる。',
       en:
         'The landmark monologue episode unveiling the truth of the summer island, her name, and the secret she carried to reach Sakiko\'s side.',
+      ko:
+        '섬의 기억과 「우이카」라는 이름에 얽힌 비밀이 1인극 같은 독백으로 밝혀지는 충격의 11화. 거짓을 짊어지면서도 진심 어린 마음을 품고 살아온 소녀의 과거가 낱낱이 드러난다.',
     },
     keyMoment: {
       'zh-CN': '纵使背负着谎言，唯有那片星空下的心意从未虚假。',
       'zh-TW': '縱使背負著謊言，唯有那片星空下的心意從未虛假。',
       ja: '偽りを背負いながらも、あの星空への想いだけは本物だった。',
       en: 'Even carrying a borrowed light, her feelings beneath those stars were utterly real.',
+      ko: '거짓을 짊어졌을지언정, 그 밤하늘의 별빛 아래 품었던 마음만은 진짜였다.',
     },
   },
   {
@@ -721,7 +802,7 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
     work: 'avemujica',
     epCode: 'EP.12 – EP.13',
     latinTitle: 'Fluctuat nec mergitur. / Per aspera ad astra.',
-    meaning: { 'zh-CN': '颠簸而不沉没 ／ 穿越逆境，抵达群星', 'zh-TW': '顛簸而不沉沒 ／ 穿越逆境，抵達群星', ja: '揺らぎながらも、沈まず ／ 逆境を越えて星々へ', en: 'Tossed Yet Unsinkable / Through Hardship to the Stars' },
+    meaning: { 'zh-CN': '颠簸而不沉没 ／ 穿越逆境，抵达群星', 'zh-TW': '顛簸而不沉沒 ／ 穿越逆境，抵達群星', ja: '揺らぎながらも、沈まず ／ 逆境を越えて星々へ', en: 'Tossed Yet Unsinkable / Through Hardship to the Stars', ko: '흔들릴지언정 가라앉지 않으리 / 역경을 넘어 별들에게로' },
     uikaFocus: true,
     summary: {
       'zh-CN':
@@ -732,12 +813,15 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
         'すべてを受け止めた祥子と共に再び手を取り合い、最終話のステージへ。『天球(そら)のMúsica』の歌声とともに、五人は新たな世界へと漕ぎ出す。',
       en:
         'Accepted by Sakiko, Uika returns to center stage in Episode 13, pouring her liberated voice into "Sora no Música" — reaching the stars through hardship.',
+      ko:
+        '모든 것을 받아들인 사키코와 다시 손을 맞잡고 최종화 무대에 선다. 『天球(そら)のMúsica』와 『顔』의 노랫소리와 함께 다섯 사람은 역경을 넘어 새로운 세계로 나아간다.',
     },
     keyMoment: {
       'zh-CN': '《天球(そら)のMúsica》响彻剧场，呼应「Per aspera ad astra」的星辰终点。',
       'zh-TW': '《天球のMúsica》響徹劇場，呼應抵達群星的終點。',
       ja: '『天球(そら)のMúsica』で結実する星々への到達。',
       en: 'Singing "Sora no Música" as the culmination of "Per aspera ad astra".',
+      ko: '『天球(そら)のMúsica』로 결실을 맺는 「Per aspera ad astra」의 별빛 종착지.',
     },
   },
   {
@@ -745,7 +829,7 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
     work: 'movie',
     epCode: 'MOVIE 2026',
     latinTitle: 'BanG Dream! Ave Mujica prima aurora',
-    meaning: { 'zh-CN': '破晓前夕（2026.10.16 日本全国剧场公映）', 'zh-TW': '破曉前夕（2026.10.16 日本全國劇場公映）', ja: '夜明け前（2026年10月16日 劇場公開）', en: 'Before Dawn (Oct 16, 2026 Theatrical Film)' },
+    meaning: { 'zh-CN': '破晓前夕（2026.10.16 日本全国剧场公映）', 'zh-TW': '破曉前夕（2026.10.16 日本全國劇場公映）', ja: '夜明け前（2026年10月16日 劇場公開）', en: 'Before Dawn (Oct 16, 2026 Theatrical Film)', ko: '여명 전 (2026.10.16 일본 전국 극장 개봉)' },
     uikaFocus: true,
     summary: {
       'zh-CN':
@@ -756,12 +840,15 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
         'TVアニメ『BanG Dream! Ave Mujica』の続編となる完全新作劇場版。再デビューから半年以上が過ぎた春、祥子が打ち出した次なる舞台は会員制のシークレットマスカレードであった――「これからご覧にいれますのは、秘密を抱えた、彼女の話」。',
       en:
         'Brand-new theatrical sequel set in spring over half a year after Ave Mujica\'s re-debut. As Sakiko unveils an exclusive members-only Secret Masquerade, the curtain rises on "the story of a girl carrying a secret."',
+      ko:
+        'TV 애니메이션 『BanG Dream! Ave Mujica』의 속편에 해당하는 완전 신작 극장판. 재데뷔로부터 반년 이상이 지난 봄, 사키코가 내건 다음 무대는 회원제 시크릿 마스커레이드였다――「지금부터 보여드릴 이야기는, 비밀을 품은 그녀의 이야기」.',
     },
     keyMoment: {
       'zh-CN': '官方宣传导语：「接下来为您呈现的，是怀揣秘密的她的故事。」（收录插曲《神の名を》等）',
       'zh-TW': '官方宣傳導語：「接下來為您呈現的，是懷揣秘密的她的故事。」',
       ja: '「――これからご覧にいれますのは、秘密を抱えた、彼女の話。」',
       en: '"—What we are about to show you is the story of a girl who holds a secret."',
+      ko: '공식 캐치프레이즈: 「――지금부터 보여드릴 이야기는, 비밀을 품은 그녀의 이야기.」 (삽입곡 『神の名を』 등 수록)',
     },
   },
 ];
@@ -782,6 +869,7 @@ export const DISCOGRAPHY_RELEASES: DiscographyRecord[] = [
       'zh-TW': '2026 年完全新作劇場版《prima aurora》官方 Blu-ray，附全 13 首劇伴原聲 CD。',
       ja: '2026年10月16日公開の完全新作映画本編に加え、劇伴全13曲収録のサウンドトラックCDを同梱したBlu-ray。',
       en: 'Official Blu-ray of the 2026 theatrical film "prima aurora" with 5-language subtitles and a 13-track original soundtrack CD.',
+      ko: '2026년 10월 16일 개봉한 완전 신작 극장판 『prima aurora』 본편과 극반 사운드트랙 CD(전 13곡) 및 5개 국어 자막이 수록된 공식 Blu-ray.',
     },
   },
   {
@@ -799,6 +887,7 @@ export const DISCOGRAPHY_RELEASES: DiscographyRecord[] = [
       'zh-TW': '收錄 2026 劇場版《prima aurora》插曲的 4 曲迷你專輯。',
       ja: '2026年10月16日公開の映画『BanG Dream! Ave Mujica prima aurora』挿入歌を収録した全4曲のミニアルバム。',
       en: '4-track mini album featuring insert songs from the 2026 theatrical film "prima aurora".',
+      ko: '2026년 극장판 『BanG Dream! Ave Mujica prima aurora』 삽입곡을 수록한 4곡 구성 미니 앨범. 5,000장 한정 특장반 Blu-ray에는 TOUR 2026 「Exitus」 -FINAL- 공연 영상이 수록되었다.',
     },
   },
   {
@@ -816,6 +905,7 @@ export const DISCOGRAPHY_RELEASES: DiscographyRecord[] = [
       'zh-TW': '收錄完全新曲《The Whole Blue World》等共 15 首曲目的精選專輯。',
       ja: '完全新曲「The Whole Blue World」を含む全15曲を厳選収録したベストアルバム。',
       en: '15-track compilation featuring brand-new song "The Whole Blue World" alongside signature Ave Mujica tracks.',
+      ko: '완전 신곡 「The Whole Blue World」를 비롯해 「KiLLKiSS」, 「Symbol I : △」 등 대표곡 총 15곡을 엄선 수록한 베스트 앨범.',
     },
   },
   {
@@ -833,6 +923,7 @@ export const DISCOGRAPHY_RELEASES: DiscographyRecord[] = [
       'zh-TW': 'TV 動畫完結後發行的雙 A 面 3rd 單曲。',
       ja: 'TVアニメ後の新章を切り拓いた両A面3rdシングル。',
       en: 'Double A-side 3rd single released ahead of 6th LIVE "Ulterius Procedere".',
+      ko: 'TV 애니메이션 완결 이후 새로운 장을 열어젖힌 더블 A사이드 3rd 싱글. 연말 6th LIVE 「Ulterius Procedere」와 맞물려 큰 화제를 모았다.',
     },
   },
   {
@@ -850,6 +941,7 @@ export const DISCOGRAPHY_RELEASES: DiscographyRecord[] = [
       'zh-TW': '三角初華與純田真奈組成的偶像單元「sumimi」實體特典 CD，展現初華清亮甜美的流行聲線。',
       ja: '三角初華＆純田まなによるアイドルユニット「sumimi」の楽曲2曲を収めたTVアニメBD上下巻同時購入特典CD。',
       en: 'Official physical bonus CD of Uika & Mana\'s idol unit "sumimi" bundled with the TV Anime Blu-ray Upper/Lower set.',
+      ko: '미스미 우이카와 스미타 마나의 2인조 아이돌 유닛 「sumimi」의 두 곡을 수록한 TV 애니메이션 Blu-ray 상·하권 동시 구매 특전 CD. 우이카의 맑고 상큼한 팝 보컬을 만날 수 있다.',
     },
   },
   {
@@ -867,6 +959,7 @@ export const DISCOGRAPHY_RELEASES: DiscographyRecord[] = [
       'zh-TW': '完整收錄 TV 動畫 OP/ED 與全劇插曲的首張正規專輯（2026 年追加發行限定黑膠 LP）。',
       ja: 'TVアニメOP/ED・挿入歌を完全収録した記念すべき1stフルアルバム（2026年5月にアナログ盤も発売）。',
       en: 'Landmark 1st full-length album compiling the TV anime OP, ED, and insert songs (vinyl LP released May 2026).',
+      ko: 'TV 애니메이션 『BanG Dream! Ave Mujica』의 OP/ED 및 삽입곡을 완전 수록한 첫 정규 앨범 (2026년 5월 완전 생산 한정 아날로그 LP 발매).',
     },
   },
   {
@@ -884,6 +977,7 @@ export const DISCOGRAPHY_RELEASES: DiscographyRecord[] = [
       'zh-TW': 'TV 動畫片頭曲《KiLLKiSS》與片尾曲雙主打單曲。',
       ja: 'TVアニメ『BanG Dream! Ave Mujica』OPテーマ＆EDテーマを収録した2ndシングル。',
       en: '2nd single featuring the TV anime opening theme "KiLLKiSS" and ending theme "Georgette Me, Georgette You".',
+      ko: 'TV 애니메이션 『BanG Dream! Ave Mujica』 오프닝 테마 「KiLLKiSS」와 엔딩 테마 「Georgette Me, Georgette You」를 수록한 2nd 싱글.',
     },
   },
   {
@@ -901,6 +995,7 @@ export const DISCOGRAPHY_RELEASES: DiscographyRecord[] = [
       'zh-TW': '以古典四大元素與第五元素「Ether」構築的概念迷你專輯。',
       ja: '火・風・水・地・エーテルの五部作で構成されたコンセプトミニアルバム。',
       en: 'Five-part alchemical element concept mini album culminating in the luminous ballad "Ether".',
+      ko: '불·바람·물·땅의 4원소와 제5원소 「Ether」 5부작으로 구성된 콘셉트 미니 앨범. 격렬한 메탈부터 서정적인 발라드까지 돌로리스의 폭넓은 음역대를 보여준다.',
     },
   },
   {
@@ -918,6 +1013,7 @@ export const DISCOGRAPHY_RELEASES: DiscographyRecord[] = [
       'zh-TW': 'Ave Mujica 首張正式實體單曲，限定盤收錄 1st LIVE「Perdere Omnia」公演藍光。',
       ja: 'Ave Mujica 1stシングル。生産限定盤には1st LIVE「Perdere Omnia」のBlu-rayを収録。',
       en: 'Ave Mujica\'s 1st physical single; limited edition includes the 1st LIVE "Perdere Omnia" Blu-ray.',
+      ko: 'Ave Mujica의 첫 번째 정식 싱글. 생산 한정반에는 요코스카 예술극장 1st LIVE 「Perdere Omnia」 공연 Blu-ray가 수록되었다.',
     },
   },
   {
@@ -935,6 +1031,7 @@ export const DISCOGRAPHY_RELEASES: DiscographyRecord[] = [
       'zh-TW': '意為「骰子已經擲下」的出道首張迷你專輯，限定盤附 0th LIVE 現場藍光影像。',
       ja: '「賽は投げられた」の名を冠したデビューミニアルバム。限定盤BDには0th LIVE映像を収録。',
       en: 'Debut mini album ("The die is cast"), bundling the 0th LIVE "Primo die in scaena" Blu-ray.',
+      ko: '「주사위는 던져졌다」라는 뜻의 데뷔 미니 앨범. 한정반 Blu-ray에는 0th LIVE 「Primo die in scaena」 공연 영상이 수록되었다.',
     },
   },
 ];
@@ -943,7 +1040,7 @@ export const LYRIC_MOTIFS: LyricMotif[] = [
   {
     id: 'motif-star',
     symbol: '✦',
-    title: { 'zh-CN': '星辰、天球与遥远之光', 'zh-TW': '星辰、天球與遙遠之光', ja: '星々・天球と遠い光', en: 'Stars, Celestial Sphere & Distant Light' },
+    title: { 'zh-CN': '星辰、天球与遥远之光', 'zh-TW': '星辰、天球與遙遠之光', ja: '星々・天球と遠い光', en: 'Stars, Celestial Sphere & Distant Light', ko: '별빛, 천구와 아득한 빛' },
     subtitle: 'ASTRA & CAELUM',
     desc: {
       'zh-CN':
@@ -954,13 +1051,15 @@ export const LYRIC_MOTIFS: LyricMotif[] = [
         '幼い夏の夜空とプラネタリウムから連なる初華の核となるモチーフ。憧れへの思慕と、暗闇を抜けて辿り着く希望の象徴。',
       en:
         'Rooted in summer island stargazing and planetarium domes, starlight embodies Uika\'s longing and the celestial destination of "Sora no Música".',
+      ko:
+        '어린 시절 여름밤의 은하수와 플라네타리움에서 이어지는 우이카의 핵심 모티프. 사키코를 향한 동경의 투영이자, 어둠을 뚫고 다다르는 『天球(そら)のMúsica』 속 희망의 이정표다.',
     },
     representativeTracks: ['天球(そら)のMúsica', 'Ether', '八芒星ダンス'],
   },
   {
     id: 'motif-moon',
     symbol: '☾',
-    title: { 'zh-CN': '双月、倒影与幽暗森林', 'zh-TW': '雙月、倒影與幽暗森林', ja: 'ふたつの月・水面の影と深い森', en: 'Twin Moons, Reflections & Deep Forest' },
+    title: { 'zh-CN': '双月、倒影与幽暗森林', 'zh-TW': '雙月、倒影與幽暗森林', ja: 'ふたつの月・水面の影と深い森', en: 'Twin Moons, Reflections & Deep Forest', ko: '두 개의 달, 수면의 그림자와 깊은 숲' },
     subtitle: 'LUNA & UMBRA',
     desc: {
       'zh-CN':
@@ -971,13 +1070,15 @@ export const LYRIC_MOTIFS: LyricMotif[] = [
         '自ら光を発せず太陽の光を映す「月」は、初華の秘めた自己認識とも重なり、『ふたつの月』をはじめとする幻想的な詞世界を形作る。',
       en:
         'Reflecting borrowed light in the dark, the moon mirrors Uika\'s secret self-perception across "Futatsu no Tsuki" and her poetic diaries.',
+      ko:
+        '스스로 빛나지 못하고 태양의 빛을 빌려 비추는 「달」은 우이카의 숨겨진 자기 인식과 겹쳐지며, 『ふたつの月』을 비롯한 환상적인 가사 세계를 빚어낸다.',
     },
     representativeTracks: ['ふたつの月  ~Deep Into The Forest~', '碧い瞳の中に', 'Symbol III : ▽'],
   },
   {
     id: 'motif-mask',
     symbol: '◈',
-    title: { 'zh-CN': '假面、人偶与素颜之痛', 'zh-TW': '假面、人偶與素顏之痛', ja: '仮面・人形と素顔の痛み', en: 'Masquerade, Dolls & Unmasked Pain' },
+    title: { 'zh-CN': '假面、人偶与素颜之痛', 'zh-TW': '假面、人偶與素顏之痛', ja: '仮面・人形と素顔の痛み', en: 'Masquerade, Dolls & Unmasked Pain', ko: '가면, 인형과 민낯의 아픔' },
     subtitle: 'PERSONA & MARIONETTE',
     desc: {
       'zh-CN':
@@ -988,13 +1089,15 @@ export const LYRIC_MOTIFS: LyricMotif[] = [
         '昼のアイドルの笑顔と夜の仮面。仮面を剥ぎ取られた『顔』やマスカレードのモチーフは、演じることと本当の自分の境界を鋭く問いかける。',
       en:
         'Idol smiles by day and lace masks by night — exploring the boundary between performance and raw identity in "Kao" and "Mas?uerade Rhapsody Re?uest".',
+      ko:
+        '낮의 아이돌 미소와 밤의 레이스 가면. 가면이 벗겨진 『顔』과 마스커레이드의 모티프는 연기하는 나와 진짜 나 사이의 경계를 날카롭게 되묻는다.',
     },
     representativeTracks: ['Ave Mujica', 'Mas?uerade Rhapsody Re?uest', '顔', '黒のバースデイ'],
   },
   {
     id: 'motif-cage',
     symbol: '❖',
-    title: { 'zh-CN': '囚笼、十字架与孤注一掷的爱', 'zh-TW': '囚籠、十字架與孤注一擲的愛', ja: '檻・十字架と狂おしい献身', en: 'Cages, Crosses & All-Consuming Devotion' },
+    title: { 'zh-CN': '囚笼、十字架与孤注一掷的爱', 'zh-TW': '囚籠、十字架與孤注一擲的愛', ja: '檻・十字架と狂おしい献身', en: 'Cages, Crosses & All-Consuming Devotion', ko: '새장, 십자가와 모든 것을 건 헌신' },
     subtitle: 'CARCER & AMOR',
     desc: {
       'zh-CN':
@@ -1005,6 +1108,8 @@ export const LYRIC_MOTIFS: LyricMotif[] = [
         '自ら閉じ込められることを望む『Imprisoned XII』や罪を背負う『Crucifix X』など、痛みさえ厭わない一途な献身が結晶化した詞群。',
       en:
         'Willingly locked inside devotion ("Imprisoned XII") and bearing shared burdens ("Crucifix X") with fierce, unconditional intensity.',
+      ko:
+        '스스로 갇히기를 바라는 『Imprisoned XII』와 죄를 짊어지는 『Crucifix X』 등, 아픔마저 기꺼이 감내하는 일편단심의 헌신이 응축된 가사들.',
     },
     representativeTracks: ['Imprisoned XII', 'Crucifix X', 'KiLLKiSS', '神の名を'],
   },
@@ -1025,6 +1130,8 @@ export const GUITAR_SPECS: GuitarSpec[] = [
         'ドロリス（三角初華 / CV.佐々木李子）本人使用仕様の7弦フラッグシップモデル。Alderボディ、Mapleネック＆指板（24F）、米国製 MONSTERTONE-J-7st & SUPER ROCK-J-7st ピックアップ搭載。',
       en:
         'Rico Sasaki\'s exact stage-spec 7-string flagship model for Doloris. Features an Alder body, 24-fret Maple neck/fingerboard, and USA-made MONSTERTONE-J-7st & SUPER ROCK-J-7st pickups.',
+      ko:
+        '돌로리스(미스미 우이카 / CV. 사사키 리코) 본인이 실제 무대에서 사용하는 동일 사양의 7현 플래그십 일렉 기타. 앨더(Alder) 바디와 24프렛 메이플(Maple) 넥·지판, 미국산 MONSTERTONE-J-7st & SUPER ROCK-J-7st 픽업을 탑재했다.',
     },
     img: 'https://schecter.co.jp/wp-content/uploads/2025/08/doloris_fs2.png',
     fallbackImg: 'https://www.ikebe-gakki.com/Contents/ProductImages/0/837771_LL.jpg',
@@ -1039,6 +1146,7 @@ export const GUITAR_SPECS: GuitarSpec[] = [
       'zh-TW': '12 品「Ave Mujica」客製鑲嵌 · 蓄光 Luminlay 側品記',
       ja: '12F「Ave Mujica」インレイ・蓄光 Luminlay サイドポジションマーク',
       en: '12th-fret "Ave Mujica" inlay & glow-in-the-dark Luminlay side dots',
+      ko: '12프렛 「Ave Mujica」 커스텀 인레이 · 축광 Luminlay 사이드 포지션 마크',
     },
     officialUrl: 'https://schecter.co.jp/collaboration/4432/?products=ac-ar-07-avemujica%2Fdoloris%2Fsig',
   },
@@ -1056,6 +1164,8 @@ export const GUITAR_SPECS: GuitarSpec[] = [
         'ドロリスのステージギターのルックスと7弦サウンドを忠実に再現した公式コラボモデル。ゴールドピックガード、12F「Ave Mujica」インレイ、Twin Blade 7弦ピックアップ搭載。',
       en:
         'Official collaboration 7-string model faithfully recreating Doloris\'s gold-pickguard aesthetics and heavy tone with Twin Blade pickups.',
+      ko:
+        '돌로리스의 무대용 7현 기타의 블랙&골드 고딕 비주얼과 묵직한 사운드를 충실히 재현한 공식 컬래버레이션 모델. 골드 픽가드, 12프렛 「Ave Mujica」 인레이, Twin Blade 7현 픽업을 장착했다.',
     },
     img: 'https://schecter.co.jp/wp-content/uploads/2025/08/071025-scaled-e1754445834850.webp',
     fallbackImg: 'https://schecter.co.jp/wp-content/uploads/2025/08/doloris_fs2.png',
@@ -1070,6 +1180,7 @@ export const GUITAR_SPECS: GuitarSpec[] = [
       'zh-TW': '支援直通開關與切單電路 · 附官方琴包',
       ja: 'ダイレクトスイッチ＆コイルタップ対応・ソフトケース付属',
       en: 'Direct switch & coil-tap equipped · Gig bag included',
+      ko: '다이렉트 스위치 & 코일 탭 지원 · 공식 긱백 포함',
     },
     officialUrl: 'https://schecter.co.jp/collaboration/4432/?products=bc-avemujica%2Fdoloris',
   },

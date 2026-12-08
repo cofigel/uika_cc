@@ -53,6 +53,7 @@ interface RawTextRow {
   _english?: string;
   _traditionalChinese?: string;
   _simplifiedChinese?: string;
+  _korean?: string;
 }
 
 interface RawEpisodeRow {
@@ -78,12 +79,13 @@ interface RawCueSheetRow {
 }
 
 function rowToI18n(row: RawTextRow | undefined): I18nMap {
-  if (!row) return { 'zh-CN': '', 'zh-TW': '', ja: '', en: '' };
+  if (!row) return { 'zh-CN': '', 'zh-TW': '', ja: '', en: '', ko: '' };
   const ja = stripRichTags(row._japanese);
   const zhCN = stripRichTags(row._simplifiedChinese) || ja;
   const zhTW = stripRichTags(row._traditionalChinese) || zhCN || ja;
   const en = stripRichTags(row._english) || ja;
-  return { 'zh-CN': zhCN, 'zh-TW': zhTW, ja, en };
+  const ko = stripRichTags(row._korean) || en || ja;
+  return { 'zh-CN': zhCN, 'zh-TW': zhTW, ja, en, ko };
 }
 
 async function fetchStoryTableWithFallback<T>(
@@ -141,13 +143,14 @@ export function loadStoryScript(scriptName: string, preferredRegion = ''): Promi
     }
 
     const joinTextIds = (ids: string[] | undefined): I18nMap => {
-      if (!ids || ids.length === 0) return { 'zh-CN': '', 'zh-TW': '', ja: '', en: '' };
+      if (!ids || ids.length === 0) return { 'zh-CN': '', 'zh-TW': '', ja: '', en: '', ko: '' };
       const maps = ids.map((id) => rowToI18n(textMap.get(id)));
       return {
         'zh-CN': maps.map((m) => m['zh-CN']).filter(Boolean).join(' · '),
         'zh-TW': maps.map((m) => m['zh-TW']).filter(Boolean).join(' · '),
         ja: maps.map((m) => m.ja).filter(Boolean).join('・'),
         en: maps.map((m) => m.en).filter(Boolean).join(' & '),
+        ko: maps.map((m) => m.ko || m.en || m.ja).filter(Boolean).join(' · '),
       };
     };
 
@@ -174,8 +177,8 @@ export function loadStoryScript(scriptName: string, preferredRegion = ''): Promi
           items.push({
             index: idx,
             kind: 'background',
-            speaker: { 'zh-CN': '', 'zh-TW': '', ja: '', en: '' },
-            text: { 'zh-CN': stageName, 'zh-TW': stageName, ja: stageName, en: stageName },
+            speaker: { 'zh-CN': '', 'zh-TW': '', ja: '', en: '', ko: '' },
+            text: { 'zh-CN': stageName, 'zh-TW': stageName, ja: stageName, en: stageName, ko: stageName },
             imageUrl: url,
           });
         }
@@ -195,8 +198,8 @@ export function loadStoryScript(scriptName: string, preferredRegion = ''): Promi
           items.push({
             index: idx,
             kind: 'still',
-            speaker: { 'zh-CN': '', 'zh-TW': '', ja: '', en: '' },
-            text: { 'zh-CN': assetName, 'zh-TW': assetName, ja: assetName, en: assetName },
+            speaker: { 'zh-CN': '', 'zh-TW': '', ja: '', en: '', ko: '' },
+            text: { 'zh-CN': assetName, 'zh-TW': assetName, ja: assetName, en: assetName, ko: assetName },
             imageUrl: url,
           });
         }
@@ -206,7 +209,7 @@ export function loadStoryScript(scriptName: string, preferredRegion = ''): Promi
           items.push({
             index: idx,
             kind: 'telop',
-            speaker: { 'zh-CN': '', 'zh-TW': '', ja: '', en: '' },
+            speaker: { 'zh-CN': '', 'zh-TW': '', ja: '', en: '', ko: '' },
             text,
           });
         }

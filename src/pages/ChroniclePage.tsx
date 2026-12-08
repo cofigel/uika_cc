@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import { formatMessage } from '../i18n/messages';
 import { pickI18n } from '../data/moenotes';
 import { ANIME_EPISODES, MULTIMEDIA_CHRONICLE } from '../data/extra';
 import { PageHeader } from '../components/shared/PageHeader';
@@ -9,7 +10,8 @@ import { IconArrowRight } from '../components/shared/Icons';
 type ChronicleTab = 'timeline' | 'anime';
 
 export const ChroniclePage: React.FC = () => {
-  const { lang } = useApp();
+  const { lang, t } = useApp();
+  const c = t.chronicle;
   const [tab, setTab] = useState<ChronicleTab>('timeline');
   const [eraFilter, setEraFilter] = useState<string>('all');
 
@@ -21,38 +23,16 @@ export const ChroniclePage: React.FC = () => {
       <PageHeader
         roman="HALL I // MULTIMEDIA CHRONICLE & ANIME ARC"
         enTitle="CHRONICLE"
-        title={
-          lang === 'ja'
-            ? '紀事・アニメ軌跡・リアルライブ年表'
-            : lang === 'en'
-            ? 'Multimedia Chronicle, Anime Arc & Live Stages'
-            : '纪事 · 动画轨迹与现实公演编年史'
-        }
-        subtitle={
-          lang === 'ja'
-            ? '2023年0th LIVE＆『It\'s MyGO!!!!!』初登場から、TVアニメ『Ave Mujica』全13話、2026年映画『prima aurora』＆7th LIVE「Virtus」までの歩み'
-            : lang === 'en'
-            ? 'From her 2023 secret debut & "It\'s MyGO!!!!!" appearances through TV Anime "Ave Mujica" Ep.1–13, theatrical film "prima aurora", and 7th LIVE "Virtus"'
-            : '完整记录三角初华 / Doloris 自 2023 年首演与《It\'s MyGO!!!!!》登场，经 TV 动画《Ave Mujica》全 13 话，至 2026 剧场版《prima aurora》与 7th LIVE《Virtus》的跨媒体足迹'
-        }
+        title={c.title}
+        subtitle={c.subtitle}
         tabs={[
           {
             id: 'timeline',
-            label:
-              lang === 'ja'
-                ? `2023–2027 総合年表 (${MULTIMEDIA_CHRONICLE.length})`
-                : lang === 'en'
-                ? `2023–2027 Chronicle (${MULTIMEDIA_CHRONICLE.length})`
-                : `2023–2027 跨媒体总年表 (${MULTIMEDIA_CHRONICLE.length})`,
+            label: formatMessage(c.tabTimeline, { count: MULTIMEDIA_CHRONICLE.length }),
           },
           {
             id: 'anime',
-            label:
-              lang === 'ja'
-                ? `アニメ全13話・劇場版 (${ANIME_EPISODES.length})`
-                : lang === 'en'
-                ? `Anime & Movie Arc (${ANIME_EPISODES.length})`
-                : `TV动画全13话与剧场版 (${ANIME_EPISODES.length})`,
+            label: formatMessage(c.tabAnime, { count: ANIME_EPISODES.length }),
           },
         ]}
         activeTab={tab}
@@ -62,7 +42,7 @@ export const ChroniclePage: React.FC = () => {
       {tab === 'timeline' && (
         <div className="flex flex-wrap justify-end gap-1.5">
           {[
-            ['all', lang === 'ja' ? '全年代' : lang === 'en' ? 'All Eras' : '全部时期'],
+            ['all', c.allEras],
             ['2023-2024', '2023–2024'],
             ['2025', '2025'],
             ['2026', '2026–2027'],
@@ -138,7 +118,7 @@ export const ChroniclePage: React.FC = () => {
                     className="inline-flex items-center gap-1 font-semibold hover:underline"
                     style={{ color: 'var(--uika-accent-strong)' }}
                   >
-                    {lang === 'ja' ? 'この時期の公式グッズを見る' : lang === 'en' ? 'View Era Merchandise' : '查看同期官方周边'}
+                    {c.viewEraGoods}
                     <IconArrowRight size={12} />
                   </Link>
                   <Link
@@ -146,7 +126,7 @@ export const ChroniclePage: React.FC = () => {
                     className="inline-flex items-center gap-1 font-semibold hover:underline"
                     style={{ color: 'var(--uika-text-soft)' }}
                   >
-                    {lang === 'ja' ? '関連ディスコグラフィへ' : lang === 'en' ? 'Explore Discography' : '查阅同期唱片与曲目'}
+                    {c.exploreDiscography}
                     <IconArrowRight size={12} />
                   </Link>
                 </div>
@@ -190,7 +170,7 @@ export const ChroniclePage: React.FC = () => {
                         className="border px-2.5 py-0.5 text-[10px] font-semibold tracking-wider"
                         style={{ borderColor: 'var(--uika-accent)', color: 'var(--uika-accent-strong)' }}
                       >
-                        {lang === 'ja' ? '初華 重要エピソード' : lang === 'en' ? 'Uika Core Focus' : '初华核心人物回'}
+                        {c.uikaCoreFocus}
                       </span>
                     )}
                   </div>
@@ -216,18 +196,14 @@ export const ChroniclePage: React.FC = () => {
 
           <div className="uika-surface flex flex-wrap items-center justify-between gap-3 p-4 text-xs">
             <span style={{ color: 'var(--uika-text-muted)' }}>
-              {lang === 'ja'
-                ? 'ゲーム『Our Notes』収録のメインストーリー・絆ストーリー（全90話フルボイス台本）はゲーム収録室で閲覧できます。'
-                : lang === 'en'
-                ? 'Looking for the 90 voiced in-game ADV scripts? Open the Our Notes Game Annex.'
-                : '如需阅读并播放《Our Notes》游戏内的 90 篇全语音剧本，可前往独立游戏资料专区。'}
+              {c.gameStoriesHint}
             </span>
             <Link
               to="/game?section=stories"
               className="inline-flex items-center gap-1 font-semibold"
               style={{ color: 'var(--uika-accent-strong)' }}
             >
-              {lang === 'ja' ? 'ゲーム内ストーリーリーダーへ' : lang === 'en' ? 'Open Voiced Script Reader' : '打开游戏有声剧本阅读器'}
+              {c.openScriptReader}
               <IconArrowRight size={12} />
             </Link>
           </div>

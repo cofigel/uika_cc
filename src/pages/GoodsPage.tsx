@@ -2,7 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import goodsDb from '../data/goods.json';
-import type { GoodsItem, Lang } from '../data/types';
+import type { GoodsItem } from '../data/types';
 import { PageHeader } from '../components/shared/PageHeader';
 import { Modal } from '../components/shared/Modal';
 import { GothicSelect } from '../components/shared/GothicSelect';
@@ -10,114 +10,8 @@ import { SafeImage } from '../components/shared/SafeImage';
 import { IconExternal, IconHeart } from '../components/shared/Icons';
 import { WishlistShareModal } from '../components/goods/WishlistShareModal';
 
-const GOODS_UI_I18N: Record<
-  Lang,
-  {
-    itemTypes: [string, string][];
-    allEras: string;
-    series: [string, string][];
-    exportShare: string;
-    importJson: string;
-    showing: string;
-    localCacheNote: string;
-  }
-> = {
-  'zh-CN': {
-    itemTypes: [
-      ['acstand', '立牌'],
-      ['keyholder', '挂件'],
-      ['badge', '徽章'],
-      ['plush_figure', '毛绒 / 手办'],
-      ['apparel_daily', '服饰 / 日用'],
-      ['board_media', 'CD / 乐器 / 周边'],
-    ],
-    allEras: '全部年份',
-    series: [
-      ['all', '全部系列'],
-      ['theater', 'prima aurora'],
-      ['live', 'LIVE / 巡演'],
-      ['store', '通贩 / 联动'],
-      ['memorial', '生日 / 动画'],
-      ['collector', '模型 / 影音盘'],
-    ],
-    exportShare: '导出收藏单 / 分享图',
-    importJson: '导入',
-    showing: '显示',
-    localCacheNote: '收藏单与配置仅存于当前浏览器本地缓存，多用户互不影响',
-  },
-  'zh-TW': {
-    itemTypes: [
-      ['acstand', '立牌'],
-      ['keyholder', '吊飾 / 掛件'],
-      ['badge', '徽章'],
-      ['plush_figure', '絨毛 / 模型'],
-      ['apparel_daily', '服飾 / 日用'],
-      ['board_media', 'CD / 樂器 / 周邊'],
-    ],
-    allEras: '全部年份',
-    series: [
-      ['all', '全部系列'],
-      ['theater', 'prima aurora'],
-      ['live', 'LIVE / 巡演'],
-      ['store', '通販 / 聯動'],
-      ['memorial', '生日 / 動畫'],
-      ['collector', '模型 / 影音盤'],
-    ],
-    exportShare: '匯出收藏單 / 分享圖',
-    importJson: '匯入',
-    showing: '顯示',
-    localCacheNote: '收藏單與設定僅存於目前瀏覽器本機快取，多用戶互不影響',
-  },
-  ja: {
-    itemTypes: [
-      ['acstand', 'アクリルスタンド'],
-      ['keyholder', 'キーホルダー'],
-      ['badge', '缶バッジ'],
-      ['plush_figure', 'ぬいぐるみ・フィギュア'],
-      ['apparel_daily', 'アパレル・雑貨'],
-      ['board_media', 'CD・BD・機材'],
-    ],
-    allEras: '全年代',
-    series: [
-      ['all', '全シリーズ'],
-      ['theater', 'prima aurora'],
-      ['live', 'LIVE・ツアー'],
-      ['store', 'ストア・コラボ'],
-      ['memorial', 'バースデー・アニメ'],
-      ['collector', 'フィギュア・円盤'],
-    ],
-    exportShare: '共有画像・出力',
-    importJson: '読込',
-    showing: '表示中',
-    localCacheNote: '※ お気に入りはブラウザごとに個別保存されます',
-  },
-  en: {
-    itemTypes: [
-      ['acstand', 'Acrylic Stand'],
-      ['keyholder', 'Keyholder'],
-      ['badge', 'Can Badge'],
-      ['plush_figure', 'Plush & Figure'],
-      ['apparel_daily', 'Apparel & Daily'],
-      ['board_media', 'CD / BD & Gear'],
-    ],
-    allEras: 'All Eras',
-    series: [
-      ['all', 'All Series'],
-      ['theater', 'prima aurora'],
-      ['live', 'LIVE / Tour'],
-      ['store', 'Store / Collab'],
-      ['memorial', 'Birthday / Anime'],
-      ['collector', 'Figure / Disc'],
-    ],
-    exportShare: 'Export Share Card',
-    importJson: 'Import',
-    showing: 'Showing',
-    localCacheNote: 'Wishlist is stored locally in your browser (per-user isolated)',
-  },
-};
-
 export const GoodsPage: React.FC = () => {
-  const { t, lang, wishlist, toggleWishlist, importWishlist } = useApp();
+  const { t, wishlist, toggleWishlist, importWishlist } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const goods = goodsDb as GoodsItem[];
@@ -130,7 +24,7 @@ export const GoodsPage: React.FC = () => {
   const [onlyWishlist, setOnlyWishlist] = useState(false);
   const [selectedItem, setSelectedItem] = useState<GoodsItem | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
-  const ui = GOODS_UI_I18N[lang];
+  const ui = t.goods;
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();

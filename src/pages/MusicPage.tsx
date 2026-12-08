@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import { formatMessage } from '../i18n/messages';
 import { moenotesMusic, pickI18n, type SongEntry } from '../data/moenotes';
 import { DISCOGRAPHY_RELEASES, GUITAR_SPECS, LYRIC_MOTIFS } from '../data/extra';
 import { useVoicePlayer } from '../hooks/useVoicePlayer';
@@ -11,7 +12,8 @@ type MusicTab = 'discography' | 'lyrics_tracks' | 'gear';
 type TypeFilter = 'all' | 'original' | 'cover';
 
 export const MusicPage: React.FC = () => {
-  const { lang } = useApp();
+  const { lang, t } = useApp();
+  const m = t.music;
   const player = useVoicePlayer();
   const [tab, setTab] = useState<MusicTab>('discography');
   const [unitFilter, setUnitFilter] = useState<'all' | 'Ave Mujica' | 'sumimi'>('all');
@@ -34,7 +36,9 @@ export const MusicPage: React.FC = () => {
         s.title['zh-TW'],
         s.title.ja,
         s.title.en,
+        s.title.ko || '',
         s.lyricist.ja,
+        s.lyricist.ko || '',
         s.composer.ja,
         s.arranger.ja,
       ]
@@ -49,43 +53,20 @@ export const MusicPage: React.FC = () => {
       <PageHeader
         roman="HALL II // DISCOGRAPHY · SUMIMI · LYRIC AESTHETICS & GEAR"
         enTitle="DISCOGRAPHY"
-        title={
-          lang === 'ja'
-            ? '音楽・ディスコグラフィ・作詞世界・使用機材'
-            : lang === 'en'
-            ? 'Discography, sumimi, Lyric Aesthetics & Signature Guitars'
-            : '音乐 · 唱片全集、词作美学与七弦签名琴'
-        }
-        subtitle={
-          lang === 'ja'
-            ? `Ave Mujica ＆ sumimi のフィジカル盤${DISCOGRAPHY_RELEASES.length}作、初華が紡ぐ4つの作詞モチーフ、全${moenotesMusic.length}曲の原曲試聴、およびSCHECTER 7弦シグネチャーモデル`
-            : lang === 'en'
-            ? `${DISCOGRAPHY_RELEASES.length} physical releases across Ave Mujica & sumimi, Uika's 4 lyric motifs, ${moenotesMusic.length} playable tracks, and SCHECTER 7-string signature guitars`
-            : `涵盖 Ave Mujica 与偶像组合 sumimi 共 ${DISCOGRAPHY_RELEASES.length} 部代表影音盘、初华笔下四大词作意象、全 ${moenotesMusic.length} 首曲目原声试听，以及 SCHECTER 七弦签名琴参数`
-        }
+        title={m.title}
+        subtitle={formatMessage(m.subtitle, { releases: DISCOGRAPHY_RELEASES.length, tracks: moenotesMusic.length })}
         tabs={[
           {
             id: 'discography',
-            label:
-              lang === 'ja'
-                ? `CD・BDディスコグラフィ (${DISCOGRAPHY_RELEASES.length})`
-                : lang === 'en'
-                ? `Discography & sumimi (${DISCOGRAPHY_RELEASES.length})`
-                : `实体唱片与 sumimi (${DISCOGRAPHY_RELEASES.length})`,
+            label: formatMessage(m.tabDiscography, { count: DISCOGRAPHY_RELEASES.length }),
           },
           {
             id: 'lyrics_tracks',
-            label:
-              lang === 'ja'
-                ? `作詞モチーフ＆楽曲試聴 (${moenotesMusic.length})`
-                : lang === 'en'
-                ? `Lyric Motifs & Tracks (${moenotesMusic.length})`
-                : `词作意象与曲库试听 (${moenotesMusic.length})`,
+            label: formatMessage(m.tabTracks, { count: moenotesMusic.length }),
           },
           {
             id: 'gear',
-            label:
-              lang === 'ja' ? '使用機材 (SCHECTER 7弦)' : lang === 'en' ? 'Signature 7-String Gear' : '七弦签名吉他 (SCHECTER)',
+            label: m.tabGear,
           },
         ]}
         activeTab={tab}
@@ -109,7 +90,7 @@ export const MusicPage: React.FC = () => {
                 color: unitFilter === u ? 'var(--uika-accent-strong)' : 'var(--uika-text-muted)',
               }}
             >
-              {u === 'all' ? (lang === 'ja' ? 'すべて' : lang === 'en' ? 'All Units' : '全部组合') : u}
+              {u === 'all' ? m.allUnits : u}
             </button>
           ))}
         </div>
@@ -182,7 +163,7 @@ export const MusicPage: React.FC = () => {
                   className="inline-flex items-center gap-1 font-semibold"
                   style={{ color: 'var(--uika-accent-strong)' }}
                 >
-                  {lang === 'ja' ? '公式情報' : lang === 'en' ? 'Official Info' : '官方详情'}
+                  {m.officialInfo}
                   <IconExternal size={12} />
                 </a>
               </div>
@@ -239,9 +220,9 @@ export const MusicPage: React.FC = () => {
             <div className="flex gap-1.5">
               {(
                 [
-                  ['all', lang === 'ja' ? '全曲' : lang === 'en' ? 'All Tracks' : '全部曲目'],
-                  ['original', lang === 'ja' ? 'オリジナル楽曲' : lang === 'en' ? 'Originals' : 'Ave Mujica 原创曲'],
-                  ['cover', lang === 'ja' ? 'カバー歌唱曲' : lang === 'en' ? 'Covers' : 'Doloris 翻唱曲'],
+                  ['all', m.trackAll],
+                  ['original', m.trackOriginal],
+                  ['cover', m.trackCover],
                 ] as const
               ).map(([k, lbl]) => (
                 <button
@@ -266,7 +247,7 @@ export const MusicPage: React.FC = () => {
                 className="inline-flex items-center gap-1 text-xs font-semibold"
                 style={{ color: 'var(--uika-accent-strong)' }}
               >
-                {lang === 'ja' ? '譜面定数・イントロクイズへ' : lang === 'en' ? 'Rhythm Charts & Song Quiz' : '音游谱面定数与猜歌挑战'}
+                {m.chartsQuizCta}
                 <IconArrowRight size={12} />
               </Link>
               <div
@@ -278,7 +259,7 @@ export const MusicPage: React.FC = () => {
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder={lang === 'ja' ? '曲名・作詞作曲で検索...' : lang === 'en' ? 'Search track or writer...' : '搜索曲名或词曲作者...'}
+                  placeholder={m.searchPlaceholder}
                   className="w-44 bg-transparent text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--uika-accent)] sm:text-xs"
                   style={{ color: 'var(--uika-text)' }}
                 />
@@ -325,7 +306,7 @@ export const MusicPage: React.FC = () => {
                       }}
                     >
                       {player.playingId === `song-prev-${selectedSong.id}` ? <IconStop size={13} /> : <IconVolume size={14} />}
-                      {lang === 'ja' ? 'サビ試聴' : lang === 'en' ? 'Chorus Clip' : '副歌试听'}
+                      {m.chorusClip}
                     </button>
                   )}
                   {selectedSong.fullAudioUrl && (
@@ -342,27 +323,27 @@ export const MusicPage: React.FC = () => {
                       }}
                     >
                       {player.playingId === `song-full-${selectedSong.id}` ? <IconStop size={13} /> : <IconVolume size={14} />}
-                      {lang === 'ja' ? 'フル音源再生' : lang === 'en' ? 'Play Track' : '播放音源'}
+                      {m.playTrack}
                     </button>
                   )}
                 </div>
 
                 <dl className="space-y-1.5 text-xs">
                   <div className="flex justify-between gap-2">
-                    <dt style={{ color: 'var(--uika-text-muted)' }}>{lang === 'ja' ? '作詞' : lang === 'en' ? 'Lyrics' : '作词'}</dt>
+                    <dt style={{ color: 'var(--uika-text-muted)' }}>{m.lyricsLabel}</dt>
                     <dd className="text-right font-medium" style={{ color: 'var(--uika-text)' }}>
                       {pickI18n(selectedSong.lyricist, lang)}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt style={{ color: 'var(--uika-text-muted)' }}>{lang === 'ja' ? '作曲' : lang === 'en' ? 'Music' : '作曲'}</dt>
+                    <dt style={{ color: 'var(--uika-text-muted)' }}>{m.musicLabel}</dt>
                     <dd className="text-right font-medium" style={{ color: 'var(--uika-text)' }}>
                       {pickI18n(selectedSong.composer, lang)}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
                     <dt style={{ color: 'var(--uika-text-muted)' }}>
-                      {lang === 'ja' ? '編曲' : lang === 'en' ? 'Arrangement' : '编曲'}
+                      {m.arrangementLabel}
                     </dt>
                     <dd className="text-right font-medium" style={{ color: 'var(--uika-text)' }}>
                       {pickI18n(selectedSong.arranger, lang)}
@@ -404,7 +385,7 @@ export const MusicPage: React.FC = () => {
                           )}
                         </div>
                         <div className="mt-0.5 truncate text-xs" style={{ color: 'var(--uika-text-muted)' }}>
-                          {lang === 'ja' ? '作詞' : '词'}: {pickI18n(s.lyricist, lang)} · {lang === 'ja' ? '曲' : '曲'}: {pickI18n(s.composer, lang)}
+                          {m.lyricsShort}: {pickI18n(s.lyricist, lang)} · {m.musicShort}: {pickI18n(s.composer, lang)}
                         </div>
                       </div>
                     </div>

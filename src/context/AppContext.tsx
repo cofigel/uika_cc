@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
-import type { Lang, PersonaMode, ServerRegion } from '../data/types';
+import { detectBrowserLang, type Lang, type PersonaMode, type ServerRegion } from '../data/types';
 import { UI_MESSAGES, type UiMessages } from '../i18n/messages';
 
 export interface PersonaVeilState {
@@ -65,8 +65,9 @@ declare global {
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [lang, setLangState] = useState<Lang>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.lang) as Lang | null;
-    return saved && saved in UI_MESSAGES ? saved : 'zh-CN';
+    const saved = safeReadStorage(STORAGE_KEYS.lang) as Lang | null;
+    if (saved && saved in UI_MESSAGES) return saved;
+    return detectBrowserLang();
   });
 
   const [persona, setPersonaState] = useState<PersonaMode>(() => {

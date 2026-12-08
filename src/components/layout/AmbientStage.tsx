@@ -270,7 +270,7 @@ export const AmbientStage: React.FC = () => {
 };
 
 export const FloatingControls: React.FC = () => {
-  const { uiPersona, togglePersona, lang } = useApp();
+  const { uiPersona, togglePersona, t } = useApp();
   const [showTopBtn, setShowTopBtn] = useState(false);
 
   useEffect(() => {
@@ -280,18 +280,7 @@ export const FloatingControls: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const tooltipText =
-    uiPersona === 'doloris'
-      ? lang === 'ja'
-        ? '素顔の初華（昼）へ切替'
-        : lang === 'en'
-        ? 'Switch to Daylight Uika'
-        : '切换人格 · 白昼初华'
-      : lang === 'ja'
-      ? '仮面の歌姫（夜）へ切替'
-      : lang === 'en'
-      ? 'Switch to Masked Doloris'
-      : '切换人格 · 假面 Doloris';
+  const tooltipText = uiPersona === 'doloris' ? t.ambient.switchToUika : t.ambient.switchToDoloris;
 
   return (
     <>

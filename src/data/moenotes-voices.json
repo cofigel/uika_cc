@@ -6,13 +6,15 @@
       "zh-CN": "等级提升",
       "zh-TW": "等級提升",
       "ja": "レベルアップ",
-      "en": "Level Up"
+      "en": "Level Up",
+      "ko": "레벨 업"
     },
     "text": {
       "zh-CN": "感觉力量涌现出来了……！",
       "zh-TW": "感覺湧出了一股力量……！",
       "ja": "なんか力が湧いてきた……！",
-      "en": "I feel power surging through me...!"
+      "en": "I feel power surging through me...!",
+      "ko": "뭔가 힘이 솟아나......!"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/Growth_Uika_LevelUP_01.m4a",
     "cueName": "Growth_Uika_LevelUP_01",
@@ -25,13 +27,15 @@
       "zh-CN": "觉醒/突破",
       "zh-TW": "覺醒/突破",
       "ja": "覚醒・ランクアップ",
-      "en": "Awakening / Rank Up"
+      "en": "Awakening / Rank Up",
+      "ko": "각성 / 랭크 업"
     },
     "text": {
       "zh-CN": "变强了呢",
       "zh-TW": "實力提升了呢",
       "ja": "パワーアップ、だね",
-      "en": "A power-up, then."
+      "en": "A power-up, then.",
+      "ko": "파워업이네"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/Growth_Uika_SpecialTraining_01.m4a",
     "cueName": "Growth_Uika_SpecialTraining_01",
@@ -44,13 +48,15 @@
       "zh-CN": "技能提升",
       "zh-TW": "技能提升",
       "ja": "スキルアップ",
-      "en": "Skill Up"
+      "en": "Skill Up",
+      "ko": "스킬 업"
     },
     "text": {
       "zh-CN": "为了能传达给更多更多的人……！",
       "zh-TW": "希望能傳達更多更多音樂……！",
       "ja": "もっともっと届けられるように……！",
-      "en": "So I can reach even more people...!"
+      "en": "So I can reach even more people...!",
+      "ko": "더욱더 전해질 수 있도록......!"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/Growth_Uika_SkillUP_01.m4a",
     "cueName": "Growth_Uika_SkillUP_01",
@@ -63,13 +69,15 @@
       "zh-CN": "演出通关",
       "zh-TW": "演出通關",
       "ja": "ライブクリア",
-      "en": "Live Clear"
+      "en": "Live Clear",
+      "ko": "라이브 클리어"
     },
     "text": {
       "zh-CN": "哼哼，做到了",
       "zh-TW": "呵呵，太好了",
       "ja": "ふふっ、やった",
-      "en": "Hehe, we did it."
+      "en": "Hehe, we did it.",
+      "ko": "헤헤, 좋아"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/Growth_Uika_Awakening_01.m4a",
     "cueName": "Growth_Uika_Awakening_01",
@@ -82,13 +90,15 @@
       "zh-CN": "高分评价",
       "zh-TW": "高分評價",
       "ja": "ライブ評価・良",
-      "en": "High Score Clear"
+      "en": "High Score Clear",
+      "ko": "라이브 평가·양호"
     },
     "text": {
       "zh-CN": "完成了一场很棒的假面舞会呢",
       "zh-TW": "剛才的假面舞會很完美呢",
       "ja": "素敵なマスカレードになったね",
-      "en": "It was a wonderful masquerade."
+      "en": "It was a wonderful masquerade.",
+      "ko": "멋진 매스커레이드가 되었네"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Finish_Clear_01.m4a",
     "cueName": "Live_Uika_Finish_Clear_01",
@@ -101,13 +111,15 @@
       "zh-CN": "大成功 / 全连",
       "zh-TW": "大成功 / 全連",
       "ja": "大成功・フルコンボ",
-      "en": "Great Success / FC"
+      "en": "Great Success / FC",
+      "ko": "대성공 / 풀 콤보"
     },
     "text": {
       "zh-CN": "太厉害了，大成功哦……！",
       "zh-TW": "好厲害，演出非常成功……！",
       "ja": "すごい、大成功だよ……！",
-      "en": "Wow, it was a huge success...!"
+      "en": "Wow, it was a huge success...!",
+      "ko": "대단해, 대성공이야......!"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Finish_FC_01.m4a",
     "cueName": "Live_Uika_Finish_FC_01",
@@ -120,13 +132,15 @@
       "zh-CN": "演出失败",
       "zh-TW": "演出失敗",
       "ja": "ライブ失敗",
-      "en": "Live Failed"
+      "en": "Live Failed",
+      "ko": "라이브 실패"
     },
     "text": {
       "zh-CN": "竟然能办出这么棒的假面舞会……",
       "zh-TW": "我們竟然能完成這麼精彩的假面舞會……",
       "ja": "こんな凄いマスカレードができるなんて……",
-      "en": "I can't believe we could put on such an amazing masquerade..."
+      "en": "I can't believe we could put on such an amazing masquerade...",
+      "ko": "이렇게 멋진 매스커레이드를 할 수 있다니......"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Finish_AP_01.m4a",
     "cueName": "Live_Uika_Finish_AP_01",
@@ -139,13 +153,15 @@
       "zh-CN": "主页问候",
       "zh-TW": "主頁問候",
       "ja": "ホーム挨拶",
-      "en": "Home Greeting"
+      "en": "Home Greeting",
+      "ko": "홈 인사"
     },
     "text": {
       "zh-CN": "观众席就像星空一样闪耀着……好漂亮",
       "zh-TW": "觀眾席像星空一樣閃閃發亮……好美",
       "ja": "客席が星空みたいに煌めいて……キレイ",
-      "en": "The audience sparkled like a starry sky... So beautiful."
+      "en": "The audience sparkled like a starry sky... So beautiful.",
+      "ko": "객석이 별하늘처럼 반짝여서...... 예쁘네"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/Result_Uika_Score_SS_01.m4a",
     "cueName": "Result_Uika_Score_SS_01",
@@ -158,13 +174,15 @@
       "zh-CN": "主页问候",
       "zh-TW": "主頁問候",
       "ja": "ホーム挨拶",
-      "en": "Home Greeting"
+      "en": "Home Greeting",
+      "ko": "홈 인사"
     },
     "text": {
       "zh-CN": "好厉害……我的心现在还在扑通扑通跳！",
       "zh-TW": "太精彩了……我的內心仍然悸動不已！",
       "ja": "すごい……まだ胸がドキドキしてる！",
-      "en": "Incredible... My heart is still pounding!"
+      "en": "Incredible... My heart is still pounding!",
+      "ko": "대단해...... 아직도 가슴이 두근거려!"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/Result_Uika_Score_S_01.m4a",
     "cueName": "Result_Uika_Score_S_01",
@@ -177,13 +195,15 @@
       "zh-CN": "主页问候",
       "zh-TW": "主頁問候",
       "ja": "ホーム挨拶",
-      "en": "Home Greeting"
+      "en": "Home Greeting",
+      "ko": "홈 인사"
     },
     "text": {
       "zh-CN": "气氛很热烈呢！大家要不要一起庆祝一下？",
       "zh-TW": "氣氛真熱烈！大家一起去慶功吧？",
       "ja": "盛り上がったね！　みんなでお祝いしない？",
-      "en": "That was exciting! Why don't we all celebrate?"
+      "en": "That was exciting! Why don't we all celebrate?",
+      "ko": "분위기 엄청 달아올랐어! 다 같이 축하하지 않을래?"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/Result_Uika_Score_A_01.m4a",
     "cueName": "Result_Uika_Score_A_01",
@@ -196,13 +216,15 @@
       "zh-CN": "主页问候",
       "zh-TW": "主頁問候",
       "ja": "ホーム挨拶",
-      "en": "Home Greeting"
+      "en": "Home Greeting",
+      "ko": "홈 인사"
     },
     "text": {
       "zh-CN": "我觉得感觉相当不错呢",
       "zh-TW": "我覺得感覺滿不錯的",
       "ja": "けっこういい感じだったと思うな",
-      "en": "I think it was pretty good."
+      "en": "I think it was pretty good.",
+      "ko": "꽤 괜찮았다고 생각해"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/Result_Uika_Score_B_01.m4a",
     "cueName": "Result_Uika_Score_B_01",
@@ -215,13 +237,15 @@
       "zh-CN": "主页问候",
       "zh-TW": "主頁問候",
       "ja": "ホーム挨拶",
-      "en": "Home Greeting"
+      "en": "Home Greeting",
+      "ko": "홈 인사"
     },
     "text": {
       "zh-CN": "嗯，下次要更加努力",
       "zh-TW": "唔～下次要更加努力",
       "ja": "うーん、次もっとがんばろう",
-      "en": "Hmm, let's try harder next time."
+      "en": "Hmm, let's try harder next time.",
+      "ko": "음, 다음엔 더 열심히 하자"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/Result_Uika_Score_C_01.m4a",
     "cueName": "Result_Uika_Score_C_01",
@@ -234,13 +258,15 @@
       "zh-CN": "主页问候",
       "zh-TW": "主頁問候",
       "ja": "ホーム挨拶",
-      "en": "Home Greeting"
+      "en": "Home Greeting",
+      "ko": "홈 인사"
     },
     "text": {
       "zh-CN": "这样可不行……得想点办法……",
       "zh-TW": "這樣不行……得想想辦法……",
       "ja": "こんなんじゃダメ……どうにかしないと……",
-      "en": "This is no good... I have to do something..."
+      "en": "This is no good... I have to do something...",
+      "ko": "이래선 안 돼...... 어떻게든 해야 해......"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/Result_Uika_Score_D_01.m4a",
     "cueName": "Result_Uika_Score_D_01",
@@ -253,13 +279,15 @@
       "zh-CN": "特别语音",
       "zh-TW": "特別語音",
       "ja": "スペシャルボイス",
-      "en": "Special Voice"
+      "en": "Special Voice",
+      "ko": "스페셜 보이스"
     },
     "text": {
       "zh-CN": "我们是第1名？好厉害！太棒了",
       "zh-TW": "我們是第一名？好厲害！太棒了",
       "ja": "私達が一番？　すごい！　やったね",
-      "en": "We're number one? Amazing! We did it!"
+      "en": "We're number one? Amazing! We did it!",
+      "ko": "우리가 1등이야? 대단해! 잘됐네"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/Result_Uika_Battle_1st_01.m4a",
     "cueName": "Result_Uika_Battle_1st_01",
@@ -272,13 +300,15 @@
       "zh-CN": "生日语音",
       "zh-TW": "生日語音",
       "ja": "誕生日ボイス",
-      "en": "Birthday Voice"
+      "en": "Birthday Voice",
+      "ko": "생일 보이스"
     },
     "text": {
       "zh-CN": "就差一点点了呢。下次继续努力吧",
       "zh-TW": "只差那麼一點呢。下次加油吧",
       "ja": "あとちょっとだったね。次、がんばろう",
-      "en": "We were almost there. Let's try again."
+      "en": "We were almost there. Let's try again.",
+      "ko": "조금만 더 하면 됐는데. 다음엔 힘내자"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/Result_Uika_Battle_high_01.m4a",
     "cueName": "Result_Uika_Battle_high_01",
@@ -291,13 +321,15 @@
       "zh-CN": "角色羁绊",
       "zh-TW": "角色羈絆",
       "ja": "キャラクターランク",
-      "en": "Character Rank"
+      "en": "Character Rank",
+      "ko": "캐릭터 랭크"
     },
     "text": {
       "zh-CN": "必须要多加练习才行，呢",
       "zh-TW": "必須再多加練習呢",
       "ja": "もっと練習しないと、だね",
-      "en": "We need to practice more."
+      "en": "We need to practice more.",
+      "ko": "더 연습해야겠네"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/Result_Uika_Battle_low_01.m4a",
     "cueName": "Result_Uika_Battle_low_01",
@@ -310,13 +342,15 @@
       "zh-CN": "主页日常交谈",
       "zh-TW": "主頁日常交談",
       "ja": "ホーム通常会話",
-      "en": "Home Talk"
+      "en": "Home Talk",
+      "ko": "홈 일상 대화"
     },
     "text": {
       "zh-CN": "歌词我一般都是在手机上写的",
       "zh-TW": "歌詞我大多是用手機寫的。",
       "ja": "歌詞はスマホで書くことが多いかな",
-      "en": "I usually write lyrics on my phone."
+      "en": "I usually write lyrics on my phone.",
+      "ko": "가사는 주로 스마트폰으로 쓰는 편이야"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_Common_01.m4a",
     "cueName": "BandTop_Uika_Common_01",
@@ -332,13 +366,15 @@
       "zh-CN": "主页日常交谈",
       "zh-TW": "主頁日常交談",
       "ja": "ホーム通常会話",
-      "en": "Home Talk"
+      "en": "Home Talk",
+      "ko": "홈 일상 대화"
     },
     "text": {
       "zh-CN": "我有星象馆的年票哦",
       "zh-TW": "我有星象館的年票喔。",
       "ja": "プラネタリウムの年パス持ってるんだ",
-      "en": "I have an annual pass for the planetarium."
+      "en": "I have an annual pass for the planetarium.",
+      "ko": "플라네타리움 연간 회원권 끊었어"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_Common_02.m4a",
     "cueName": "BandTop_Uika_Common_02",
@@ -354,13 +390,15 @@
       "zh-CN": "主页日常交谈",
       "zh-TW": "主頁日常交談",
       "ja": "ホーム通常会話",
-      "en": "Home Talk"
+      "en": "Home Talk",
+      "ko": "홈 일상 대화"
     },
     "text": {
       "zh-CN": "原来花女也有天文部啊。我太忙了，大概没法参加吧",
       "zh-TW": "花女也有天文社啊。不過我很忙，應該無法加入吧。",
       "ja": "花女にも天文部ってあるんだ。忙しいから無理かなぁ",
-      "en": "Hanasakigawa has an Astronomy Club too? I'd love to join, but I might be too busy."
+      "en": "Hanasakigawa has an Astronomy Club too? I'd love to join, but I might be too busy.",
+      "ko": "하나사키가와에도 천문부가 있구나. 바빠서 들어가긴 힘들겠지만"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_Common_03.m4a",
     "cueName": "BandTop_Uika_Common_03",
@@ -376,13 +414,15 @@
       "zh-CN": "季节限定语音 (4/1~4/30)",
       "zh-TW": "季節限定語音 (4/1~4/30)",
       "ja": "季節限定トーク (4/1~4/30)",
-      "en": "Seasonal Talk (4/1~4/30)"
+      "en": "Seasonal Talk (4/1~4/30)",
+      "ko": "시즌 한정 토크 (4/1~4/30)"
     },
     "text": {
       "zh-CN": "小真奈约我一起去赏花！",
       "zh-TW": "小奈約我一起去賞櫻了！",
       "ja": "まなちゃんにお花見行こうって誘われちゃった！",
-      "en": "Mana-chan invited me to go see the cherry blossoms!"
+      "en": "Mana-chan invited me to go see the cherry blossoms!",
+      "ko": "마나 짱이 꽃구경 가자고 했어!"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_Spring_01.m4a",
     "cueName": "BandTop_Uika_Spring_01",
@@ -398,13 +438,15 @@
       "zh-CN": "季节限定语音 (4/1~4/30)",
       "zh-TW": "季節限定語音 (4/1~4/30)",
       "ja": "季節限定トーク (4/1~4/30)",
-      "en": "Seasonal Talk (4/1~4/30)"
+      "en": "Seasonal Talk (4/1~4/30)",
+      "ko": "시즌 한정 토크 (4/1~4/30)"
     },
     "text": {
       "zh-CN": "春天到了嘛，我就新买了一个同款不同色的马克杯",
       "zh-TW": "趁著春天，我買了不同顏色的新馬克杯。",
       "ja": "春だし、新しく色違いのマグカップ買ったんだ",
-      "en": "It's spring, so I bought a new mug in a different color."
+      "en": "It's spring, so I bought a new mug in a different color.",
+      "ko": "봄이기도 해서, 다른 색의 머그컵을 새로 샀어"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_Spring_02.m4a",
     "cueName": "BandTop_Uika_Spring_02",
@@ -420,13 +462,15 @@
       "zh-CN": "季节限定语音 (7/1~8/31)",
       "zh-TW": "季節限定語音 (7/1~8/31)",
       "ja": "季節限定トーク (7/1~8/31)",
-      "en": "Seasonal Talk (7/1~8/31)"
+      "en": "Seasonal Talk (7/1~8/31)",
+      "ko": "시즌 한정 토크 (7/1~8/31)"
     },
     "text": {
       "zh-CN": "……掉在那边的是蝉吗？……绕路走吧",
       "zh-TW": "……掉在那裡的是蟬嗎？我還是繞路走吧……",
       "ja": "……あそこに落ちてるの蝉？　……遠回りしよう",
-      "en": "Is that a cicada on the ground over there...? I'll take the long way around..."
+      "en": "Is that a cicada on the ground over there...? I'll take the long way around...",
+      "ko": "......저기 떨어져 있는 거 매미야? ......돌아가자"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_Summer_01.m4a",
     "cueName": "BandTop_Uika_Summer_01",
@@ -442,13 +486,15 @@
       "zh-CN": "季节限定语音 (7/1~8/31)",
       "zh-TW": "季節限定語音 (7/1~8/31)",
       "ja": "季節限定トーク (7/1~8/31)",
-      "en": "Seasonal Talk (7/1~8/31)"
+      "en": "Seasonal Talk (7/1~8/31)",
+      "ko": "시즌 한정 토크 (7/1~8/31)"
     },
     "text": {
       "zh-CN": "在家里喝冰咖啡，感觉很放松",
       "zh-TW": "在家喝冰咖啡能讓人靜下心來。",
       "ja": "アイスコーヒー、家で飲むと落ち着く",
-      "en": "Drinking iced coffee at home always helps me relax."
+      "en": "Drinking iced coffee at home always helps me relax.",
+      "ko": "집에서 아이스커피 마시면 힐링 돼"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_Summer_02.m4a",
     "cueName": "BandTop_Uika_Summer_02",
@@ -464,13 +510,15 @@
       "zh-CN": "季节限定语音 (9/1~11/30)",
       "zh-TW": "季節限定語音 (9/1~11/30)",
       "ja": "季節限定トーク (9/1~11/30)",
-      "en": "Seasonal Talk (9/1~11/30)"
+      "en": "Seasonal Talk (9/1~11/30)",
+      "ko": "시즌 한정 토크 (9/1~11/30)"
     },
     "text": {
       "zh-CN": "中秋的明月啊。月光总让人觉得很安心呢",
       "zh-TW": "中秋滿月啊……總覺得月光能讓心情平靜下來呢。",
       "ja": "中秋の名月かぁ。月の光はなんだか落ち着くな",
-      "en": "The harvest moon... Moonlight feels so calming somehow."
+      "en": "The harvest moon... Moonlight feels so calming somehow.",
+      "ko": "추석 보름달이네. 달빛을 보고 있으면 왠지 마음이 차분해져"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_Autumn_01.m4a",
     "cueName": "BandTop_Uika_Autumn_01",
@@ -486,13 +534,15 @@
       "zh-CN": "季节限定语音 (9/1~11/30)",
       "zh-TW": "季節限定語音 (9/1~11/30)",
       "ja": "季節限定トーク (9/1~11/30)",
-      "en": "Seasonal Talk (9/1~11/30)"
+      "en": "Seasonal Talk (9/1~11/30)",
+      "ko": "시즌 한정 토크 (9/1~11/30)"
     },
     "text": {
       "zh-CN": "新买的咖啡豆，不知道小祥会不会喜欢呢？",
       "zh-TW": "不知道小祥會不會喜歡我新買的咖啡豆？",
       "ja": "新しいコーヒー豆、さきちゃん気に入ってくれるかな？",
-      "en": "I wonder if Saki-chan will like these new coffee beans."
+      "en": "I wonder if Saki-chan will like these new coffee beans.",
+      "ko": "새로 산 커피 원두, 사키 짱 입맛에 맞을까?"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_Autumn_02.m4a",
     "cueName": "BandTop_Uika_Autumn_02",
@@ -508,13 +558,15 @@
       "zh-CN": "季节限定语音 (12/1~2/28)",
       "zh-TW": "季節限定語音 (12/1~2/28)",
       "ja": "季節限定トーク (12/1~2/28)",
-      "en": "Seasonal Talk (12/1~2/28)"
+      "en": "Seasonal Talk (12/1~2/28)",
+      "ko": "시즌 한정 토크 (12/1~2/28)"
     },
     "text": {
       "zh-CN": "冬天的星座我也很喜欢哦，那颗最亮的星星就是天狼星",
       "zh-TW": "我也喜歡冬天的星座。那顆最亮的就是天狼星喔。",
       "ja": "冬の星座も好きだな。あの一番明るい星がシリウスだよ",
-      "en": "I love winter constellations too. That brightest star is Sirius."
+      "en": "I love winter constellations too. That brightest star is Sirius.",
+      "ko": "겨울 별자리도 좋아해. 저기 제일 밝게 빛나는 별이 시리우스야"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_Winter_01.m4a",
     "cueName": "BandTop_Uika_Winter_01",
@@ -530,13 +582,15 @@
       "zh-CN": "季节限定语音 (12/1~2/28)",
       "zh-TW": "季節限定語音 (12/1~2/28)",
       "ja": "季節限定トーク (12/1~2/28)",
-      "en": "Seasonal Talk (12/1~2/28)"
+      "en": "Seasonal Talk (12/1~2/28)",
+      "ko": "시즌 한정 토크 (12/1~2/28)"
     },
     "text": {
       "zh-CN": "我一直都带着润喉糖哦，日常的保养是很重要的",
       "zh-TW": "我會隨身攜帶喉糖，畢竟日常保養是很重要的。",
       "ja": "のど飴はいつも持ってるよ。日々のケアが大事だから",
-      "en": "I always keep throat lozenges with me. Daily care is important."
+      "en": "I always keep throat lozenges with me. Daily care is important.",
+      "ko": "목캔디는 항상 들고 다녀. 우린 평소 목 관리가 생명이니까"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_Winter_02.m4a",
     "cueName": "BandTop_Uika_Winter_02",
@@ -552,13 +606,15 @@
       "zh-CN": "季节限定语音 (12/24~12/26)",
       "zh-TW": "季節限定語音 (12/24~12/26)",
       "ja": "季節限定トーク (12/24~12/26)",
-      "en": "Seasonal Talk (12/24~12/26)"
+      "en": "Seasonal Talk (12/24~12/26)",
+      "ko": "시즌 한정 토크 (12/24~12/26)"
     },
     "text": {
       "zh-CN": "圣诞快乐。听到圣歌总感觉被治愈了呢",
       "zh-TW": "聖誕快樂。聽聖歌會讓人有種被療癒的感覺呢。",
       "ja": "メリークリスマス。讃美歌を聴くとなんか癒されるなぁ",
-      "en": "Merry Christmas. Listening to hymns feels so soothing."
+      "en": "Merry Christmas. Listening to hymns feels so soothing.",
+      "ko": "메리 크리스마스. 찬송가를 듣고 있으면 힐링 되는 기분이야"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_Xmas_01.m4a",
     "cueName": "BandTop_Uika_Xmas_01",
@@ -574,13 +630,15 @@
       "zh-CN": "季节限定语音 (1/1~1/4)",
       "zh-TW": "季節限定語音 (1/1~1/4)",
       "ja": "季節限定トーク (1/1~1/4)",
-      "en": "Seasonal Talk (1/1~1/4)"
+      "en": "Seasonal Talk (1/1~1/4)",
+      "ko": "시즌 한정 토크 (1/1~1/4)"
     },
     "text": {
       "zh-CN": "新年好。今年我也会继续为Mujica奉献",
       "zh-TW": "新年快樂。今年我也會把一切都獻給Mujica。",
       "ja": "あけましておめでとう。今年もムジカに捧げるよ",
-      "en": "Happy New Year. This year, too, I'll devote myself to Mujica."
+      "en": "Happy New Year. This year, too, I'll devote myself to Mujica.",
+      "ko": "새해 복 많이 받아. 올해도 내 모든 걸 무지카에 바칠게"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_NewYear_01.m4a",
     "cueName": "BandTop_Uika_NewYear_01",
@@ -596,13 +654,15 @@
       "zh-CN": "季节限定语音 (2/14~2/15)",
       "zh-TW": "季節限定語音 (2/14~2/15)",
       "ja": "季節限定トーク (2/14~2/15)",
-      "en": "Seasonal Talk (2/14~2/15)"
+      "en": "Seasonal Talk (2/14~2/15)",
+      "ko": "시즌 한정 토크 (2/14~2/15)"
     },
     "text": {
       "zh-CN": "难得有机会，今年要不要挑战一下手工巧克力呢",
       "zh-TW": "難得有這個機會，今年要不要來挑戰手工巧克力呢。",
       "ja": "せっかくだし今年は手作りチョコに挑戦してみようかな",
-      "en": "Since it's a special occasion, maybe I'll try making chocolate by hand this year."
+      "en": "Since it's a special occasion, maybe I'll try making chocolate by hand this year.",
+      "ko": "기왕 하는 거, 올해는 수제 초콜릿에 도전해 볼까"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_Valentine_01.m4a",
     "cueName": "BandTop_Uika_Valentine_01",
@@ -618,13 +678,15 @@
       "zh-CN": "主页日常交谈",
       "zh-TW": "主頁日常交談",
       "ja": "ホーム通常会話",
-      "en": "Home Talk"
+      "en": "Home Talk",
+      "ko": "홈 일상 대화"
     },
     "text": {
       "zh-CN": "我会带来一场难忘的假面舞会的。敬请期待吧",
       "zh-TW": "我會讓大家永遠無法忘懷這場假面舞會。敬請期待吧。",
       "ja": "忘れられないマスカレードにするから。楽しみにしてて",
-      "en": "I'll make it a masquerade you'll never forget. Look forward to it."
+      "en": "I'll make it a masquerade you'll never forget. Look forward to it.",
+      "ko": "잊지 못할 매스커레이드로 만들 테니까. 기대해"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceRealLive_06/BandTop_Uika_RealLive_01.m4a",
     "cueName": "BandTop_Uika_RealLive_01",
@@ -640,13 +702,15 @@
       "zh-CN": "主页日常交谈",
       "zh-TW": "主頁日常交談",
       "ja": "ホーム通常会話",
-      "en": "Home Talk"
+      "en": "Home Talk",
+      "ko": "홈 일상 대화"
     },
     "text": {
       "zh-CN": "今天我也会全力去唱歌哦",
       "zh-TW": "今天也會盡全力去唱歌。",
       "ja": "今日も全力で歌ってくるね",
-      "en": "I'm gonna go sing my heart out again today, okay?"
+      "en": "I'm gonna go sing my heart out again today, okay?",
+      "ko": "오늘도 진심을 다해 노래할게"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceRealLive_06/BandTop_Uika_RealLive_02.m4a",
     "cueName": "BandTop_Uika_RealLive_02",
@@ -662,13 +726,15 @@
       "zh-CN": "生日祝福语音",
       "zh-TW": "生日祝福語音",
       "ja": "誕生日トーク",
-      "en": "Birthday Talk"
+      "en": "Birthday Talk",
+      "ko": "생일 축하 토크"
     },
     "text": {
       "zh-CN": "那个……谢谢你的祝福……",
       "zh-TW": "那個……謝謝大家的祝賀……",
       "ja": "えっと……お祝い、ありがとう……",
-      "en": "Um... Thank you for celebrating my birthday..."
+      "en": "Um... Thank you for celebrating my birthday...",
+      "ko": "어...... 축하해 줘서, 정말 고마워......"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_BD_Self_2026_01.m4a",
     "cueName": "BandTop_Uika_BD_Self_2026_01",
@@ -684,13 +750,15 @@
       "zh-CN": "生日祝福语音",
       "zh-TW": "生日祝福語音",
       "ja": "誕生日トーク",
-      "en": "Birthday Talk"
+      "en": "Birthday Talk",
+      "ko": "생일 축하 토크"
     },
     "text": {
       "zh-CN": "小睦，生日快乐。不知道你会不会喜欢这个拨片呢？",
       "zh-TW": "小睦，生日快樂。不知道妳會不會喜歡這個撥片？",
       "ja": "睦ちゃん、おめでとう。ピック喜んでもらえるかな？",
-      "en": "Happy birthday, Mutsumi-chan. I hope you like these guitar picks."
+      "en": "Happy birthday, Mutsumi-chan. I hope you like these guitar picks.",
+      "ko": "무츠미 짱, 생일 축하해. 이 피크 맘에 들어 할까?"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_BD_Mutsumi_2027_01.m4a",
     "cueName": "BandTop_Uika_BD_Mutsumi_2027_01",
@@ -706,13 +774,15 @@
       "zh-CN": "生日祝福语音",
       "zh-TW": "生日祝福語音",
       "ja": "誕生日トーク",
-      "en": "Birthday Talk"
+      "en": "Birthday Talk",
+      "ko": "생일 축하 토크"
     },
     "text": {
       "zh-CN": "小海铃，生日快乐。这支触控笔，如果不介意的话就拿去用吧",
       "zh-TW": "小海，生日快樂。不嫌棄的話，請收下這支觸控筆吧。",
       "ja": "海鈴ちゃん、おめでとう。タッチペンよかったら使って",
-      "en": "Happy birthday, Umiri-chan. Use this stylus if you'd like."
+      "en": "Happy birthday, Umiri-chan. Use this stylus if you'd like.",
+      "ko": "우미리 짱, 생일 축하해. 이 터치펜 마음에 들었으면 해"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_BD_Umiri_2027_01.m4a",
     "cueName": "BandTop_Uika_BD_Umiri_2027_01",
@@ -728,13 +798,15 @@
       "zh-CN": "生日祝福语音",
       "zh-TW": "生日祝福語音",
       "ja": "誕生日トーク",
-      "en": "Birthday Talk"
+      "en": "Birthday Talk",
+      "ko": "생일 축하 토크"
     },
     "text": {
       "zh-CN": "小若麦，生日快乐。那个，谢谢你平时的关照",
       "zh-TW": "小若，生日快樂。那個……一直以來都很謝謝妳。",
       "ja": "にゃむちゃん、おめでとう。その、いつもありがとう",
-      "en": "Happy birthday, Nyamu-chan. Um... Thank you for everything."
+      "en": "Happy birthday, Nyamu-chan. Um... Thank you for everything.",
+      "ko": "냐무 짱, 생일 축하해. 그... 항상 고마워"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_BD_Nyamu_2027_01.m4a",
     "cueName": "BandTop_Uika_BD_Nyamu_2027_01",
@@ -750,13 +822,15 @@
       "zh-CN": "生日祝福语音",
       "zh-TW": "生日祝福語音",
       "ja": "誕生日トーク",
-      "en": "Birthday Talk"
+      "en": "Birthday Talk",
+      "ko": "생일 축하 토크"
     },
     "text": {
       "zh-CN": "小祥，生日快乐。我给你买了生日蛋糕哦",
       "zh-TW": "小祥，生日快樂。我買好用來慶祝的蛋糕囉。",
       "ja": "さきちゃん、おめでとう。お祝いのケーキ買ってあるよ",
-      "en": "Happy birthday, Saki-chan. I got you a cake to celebrate."
+      "en": "Happy birthday, Saki-chan. I got you a cake to celebrate.",
+      "ko": "사키 짱, 생일 축하해. 같이 축하 파티 할 케이크 사놨어"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/BandTop_Uika_BD_Sakiko_2027_01.m4a",
     "cueName": "BandTop_Uika_BD_Sakiko_2027_01",
@@ -772,13 +846,15 @@
       "zh-CN": "初华生日祝贺 · 海铃",
       "zh-TW": "初華生日祝賀 · 海鈴",
       "ja": "初華誕生日祝い · 海鈴",
-      "en": "For Uika's Birthday · Umiri"
+      "en": "For Uika's Birthday · Umiri",
+      "ko": "우이카 생일 축하 · 우미리"
     },
     "text": {
       "zh-CN": "三角同学的生日。今后也一起前进吧",
       "zh-TW": "今天是三角同學的生日。今後也一起並肩前進吧。",
       "ja": "三角さんの誕生日。これからも一緒に進みましょう",
-      "en": "It's Misumi-san's birthday. Let's keep moving forward together."
+      "en": "It's Misumi-san's birthday. Let's keep moving forward together.",
+      "ko": "미스미 씨의 생일이네요. 앞으로도 함께 나아가죠"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_08/BandTop_Umiri_BD_Uika_2027_01.m4a",
     "cueName": "BandTop_Umiri_BD_Uika_2027_01",
@@ -794,13 +870,15 @@
       "zh-CN": "初华生日祝贺 · 若麦",
       "zh-TW": "初華生日祝賀 · 若麥",
       "ja": "初華誕生日祝い · にゃむ",
-      "en": "For Uika's Birthday · Nyamu"
+      "en": "For Uika's Birthday · Nyamu",
+      "ko": "우이카 생일 축하 · 냐무"
     },
     "text": {
       "zh-CN": "初子生快。我觉得你不用太逞强，按自己的节奏来就好",
       "zh-TW": "初子生快。我覺得別太勉強自己，慢慢來就好了。",
       "ja": "ウイコおめ。あんま無理せずやってけばいいと思うよ",
-      "en": "Happy birthday, Uiko. Just don't push yourself too hard, okay?"
+      "en": "Happy birthday, Uiko. Just don't push yourself too hard, okay?",
+      "ko": "우이코 생축. 너무 무리하지 말고 천천히 해나가면 돼"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_09/BandTop_Nyamu_BD_Uika_2027_01_1.m4a",
     "cueName": "BandTop_Nyamu_BD_Uika_2027_01_1",
@@ -816,13 +894,15 @@
       "zh-CN": "主页日常交谈",
       "zh-TW": "主頁日常交談",
       "ja": "ホーム通常会話",
-      "en": "Home Talk"
+      "en": "Home Talk",
+      "ko": "홈 일상 대화"
     },
     "text": {
       "zh-CN": "早上好。今天也一起加油吧",
       "zh-TW": "早安。今天也一起加油吧。",
       "ja": "おはよう。今日もがんばろうね",
-      "en": "Good morning. Let's do our best today."
+      "en": "Good morning. Let's do our best today.",
+      "ko": "좋은 아침. 오늘도 파이팅"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/Login_Uika_Daily_01.m4a",
     "cueName": "Login_Uika_Daily_01",
@@ -838,13 +918,15 @@
       "zh-CN": "时段问候",
       "zh-TW": "時段問候",
       "ja": "時間帯挨拶",
-      "en": "Time Greeting"
+      "en": "Time Greeting",
+      "ko": "시간대 인사"
     },
     "text": {
       "zh-CN": "能感觉到成长，真让人开心呢",
       "zh-TW": "能感覺到成長很令人開心呢。",
       "ja": "成長を感じられるって嬉しいよね",
-      "en": "It's nice when you can feel yourself growing, isn't it?"
+      "en": "It's nice when you can feel yourself growing, isn't it?",
+      "ko": "성장이 눈에 보이니까 정말 뿌듯하네"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/Growth_Uika_CharaRankUP_01.m4a",
     "cueName": "Growth_Uika_CharaRankUP_01",
@@ -860,13 +942,15 @@
       "zh-CN": "主页日常交谈",
       "zh-TW": "主頁日常交談",
       "ja": "ホーム通常会話",
-      "en": "Home Talk"
+      "en": "Home Talk",
+      "ko": "홈 일상 대화"
     },
     "text": {
       "zh-CN": "好像有很多方便的东西，要不要去看看？",
       "zh-TW": "好像有很多方便的東西。要不要去看看？",
       "ja": "便利なものが沢山あるみたい。見て行かない？",
-      "en": "Looks like there are plenty of useful things here. Want to take a look?"
+      "en": "Looks like there are plenty of useful things here. Want to take a look?",
+      "ko": "쓸만한 게 많아 보이네. 같이 둘러보고 갈래?"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/Exchange_Uika_Top_01.m4a",
     "cueName": "Exchange_Uika_Top_01",
@@ -882,13 +966,15 @@
       "zh-CN": "主页日常交谈",
       "zh-TW": "主頁日常交談",
       "ja": "ホーム通常会話",
-      "en": "Home Talk"
+      "en": "Home Talk",
+      "ko": "홈 일상 대화"
     },
     "text": {
       "zh-CN": "感觉力量涌现出来了……！",
       "zh-TW": "感覺湧出了一股力量……！",
       "ja": "なんか力が湧いてきた……！",
-      "en": "I feel power surging through me...!"
+      "en": "I feel power surging through me...!",
+      "ko": "뭔가 힘이 솟아나......!"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceSystem_06/Growth_Uika_LevelUP_01.m4a",
     "cueName": "Growth_Uika_LevelUP_01",
@@ -904,13 +990,15 @@
       "zh-CN": "抽卡获得 · 让思念响彻这瞬间",
       "zh-TW": "抽卡獲得 · 讓思念迴響於剎那間",
       "ja": "ガチャ獲得 · 刹那に想い響かせて",
-      "en": "Gacha · Fleeting Echo"
+      "en": "Gacha · Fleeting Echo",
+      "ko": "가챠 획득 · 찰나에 마음을 울리며"
     },
     "text": {
       "zh-CN": "让你们沉醉于Ave Mujica的世界",
       "zh-TW": "讓你們見識Ave Mujica的世界",
       "ja": "魅せてあげる、Ave Mujicaの世界",
-      "en": "I'll show you the world of Ave Mujica."
+      "en": "I'll show you the world of Ave Mujica.",
+      "ko": "보여주겠어, Ave Mujica의 세계를"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceGacha_06_00056/Member_Uika_Gacha_00056.m4a",
     "cueName": "Member_Uika_Gacha_00056",
@@ -924,13 +1012,15 @@
       "zh-CN": "抽卡获得 · 无餍之渴",
       "zh-TW": "抽卡獲得 · 永無止境的渴望",
       "ja": "ガチャ獲得 · 満ちることなき渇き",
-      "en": "Gacha · Unquenchable Thirst"
+      "en": "Gacha · Unquenchable Thirst",
+      "ko": "가챠 획득 · 채워지지 않는 갈증"
     },
     "text": {
       "zh-CN": "迷路了吗，真是可怜",
       "zh-TW": "真是可憐。居然迷路到這裡來。",
       "ja": "かわいそうに。迷い込んじゃったんだ",
-      "en": "Poor thing. You've wandered in."
+      "en": "Poor thing. You've wandered in.",
+      "ko": "안됐네. 길을 잘못 들었구나."
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceGacha_06_00073/Member_Uika_Gacha_00073.m4a",
     "cueName": "Member_Uika_Gacha_00073",
@@ -944,13 +1034,15 @@
       "zh-CN": "演出技能发动",
       "zh-TW": "演出技能發動",
       "ja": "ライブスキル発動",
-      "en": "Live Skill Activation"
+      "en": "Live Skill Activation",
+      "ko": "라이브 스킬 발동"
     },
     "text": {
       "zh-CN": "我会释放出我的一切……！",
       "zh-TW": "我會讓自己徹底解放……！",
       "ja": "僕のすべてを解き放つから……！",
-      "en": "'Cause I'm giving it everything I've got...!"
+      "en": "'Cause I'm giving it everything I've got...!",
+      "ko": "내 모든 걸 해방할 테니까......!"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_LiveSkill_Comon_Call_01.m4a",
     "cueName": "Live_Uika_LiveSkill_Comon_Call_01",
@@ -963,14 +1055,16 @@
       "zh-CN": "开场语音 (初始)",
       "zh-TW": "開場語音 (初始)",
       "ja": "ライブ開始 (初期)",
-      "en": "Live Start (Default)"
+      "en": "Live Start (Default)",
+      "ko": "라이브 시작 (기본)"
     },
     "unlockRank": 0,
     "text": {
       "zh-CN": "我的心意，会全部倾注在歌声里",
       "zh-TW": "我會將心意全部傾注在歌聲裡",
       "ja": "私の想い、全部歌に込めるから",
-      "en": "I'll pour all my feelings into my song!"
+      "en": "I'll pour all my feelings into my song!",
+      "ko": "내 마음, 전부 노래에 담을 거야"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Start_01.m4a",
     "cueName": "Live_Uika_Start_01",
@@ -983,14 +1077,16 @@
       "zh-CN": "开场语音 (角色等级 20)",
       "zh-TW": "開場語音 (角色等級 20)",
       "ja": "ライブ開始 (Rank 20)",
-      "en": "Live Start (Rank 20)"
+      "en": "Live Start (Rank 20)",
+      "ko": "라이브 시작 (Rank 20)"
     },
     "unlockRank": 20,
     "text": {
       "zh-CN": "Mujica的虚幻乐园，由我来守护……！",
       "zh-TW": "Mujica的箱庭，由我來守護……！",
       "ja": "ムジカの箱庭は、私が守る……！",
-      "en": "I will protect... Mujica's little world!"
+      "en": "I will protect... Mujica's little world!",
+      "ko": "무지카의 모형 정원은 내가 지키겠어......!"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Start_02.m4a",
     "cueName": "Live_Uika_Start_02",
@@ -1003,14 +1099,16 @@
       "zh-CN": "开场语音 (角色等级 30)",
       "zh-TW": "開場語音 (角色等級 30)",
       "ja": "ライブ開始 (Rank 30)",
-      "en": "Live Start (Rank 30)"
+      "en": "Live Start (Rank 30)",
+      "ko": "라이브 시작 (Rank 30)"
     },
     "unlockRank": 30,
     "text": {
       "zh-CN": "将我的歌声，献给你",
       "zh-TW": "我會將歌聲獻給妳",
       "ja": "僕の歌声を、貴女に捧げるよ",
-      "en": "I dedicate my song to you."
+      "en": "I dedicate my song to you.",
+      "ko": "내 노래를 그대에게 바칠게"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Start_03.m4a",
     "cueName": "Live_Uika_Start_03",
@@ -1023,14 +1121,16 @@
       "zh-CN": "开场语音 (角色等级 40)",
       "zh-TW": "開場語音 (角色等級 40)",
       "ja": "ライブ開始 (Rank 40)",
-      "en": "Live Start (Rank 40)"
+      "en": "Live Start (Rank 40)",
+      "ko": "라이브 시작 (Rank 40)"
     },
     "unlockRank": 40,
     "text": {
       "zh-CN": "我，毋畏悲伤",
       "zh-TW": "我毋畏悲傷",
       "ja": "我、悲しみを恐れるなかれ",
-      "en": "I do not fear sorrow."
+      "en": "I do not fear sorrow.",
+      "ko": "나, 슬픔을 두려워하지 않을지어다"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Start_04.m4a",
     "cueName": "Live_Uika_Start_04",
@@ -1043,14 +1143,16 @@
       "zh-CN": "开场语音 (角色等级 50)",
       "zh-TW": "開場語音 (角色等級 50)",
       "ja": "ライブ開始 (Rank 50)",
-      "en": "Live Start (Rank 50)"
+      "en": "Live Start (Rank 50)",
+      "ko": "라이브 시작 (Rank 50)"
     },
     "unlockRank": 50,
     "text": {
       "zh-CN": "欢迎来到，Ave Mujica的世界",
       "zh-TW": "歡迎來到Ave Mujica的世界",
       "ja": "ようこそ、アベムジカの世界へ",
-      "en": "Welcome to the world of Ave Mujica."
+      "en": "Welcome to the world of Ave Mujica.",
+      "ko": "아베 무지카의 세계에 오신 것을 환영합니다"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Start_05.m4a",
     "cueName": "Live_Uika_Start_05",
@@ -1063,13 +1165,15 @@
       "zh-CN": "激奏演出 #1",
       "zh-TW": "激奏演出 #1",
       "ja": "撃奏ボイス #1",
-      "en": "Gekisou Voice #1"
+      "en": "Gekisou Voice #1",
+      "ko": "격주 보이스 #1"
     },
     "text": {
       "zh-CN": "感觉无论到哪里都能一直走下去……！",
       "zh-TW": "感覺可以持續到天涯海角……！",
       "ja": "どこまでもいけちゃいそう……！",
-      "en": "Feels like I can go anywhere...!"
+      "en": "Feels like I can go anywhere...!",
+      "ko": "어디까지든 갈 수 있을 것 같아......!"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_GekisouStart_Combo_01.m4a",
     "cueName": "Live_Uika_GekisouStart_Combo_01",
@@ -1082,13 +1186,15 @@
       "zh-CN": "激奏演出 #2",
       "zh-TW": "激奏演出 #2",
       "ja": "撃奏ボイス #2",
-      "en": "Gekisou Voice #2"
+      "en": "Gekisou Voice #2",
+      "ko": "격주 보이스 #2"
     },
     "text": {
       "zh-CN": "接下来才是决出胜负的时候呢……！",
       "zh-TW": "勝負現在才要開始……！",
       "ja": "ここからが勝負だね……！",
-      "en": "The real battle starts now...!"
+      "en": "The real battle starts now...!",
+      "ko": "이제부터가 승부야......!"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_GekisouStart_Just_01.m4a",
     "cueName": "Live_Uika_GekisouStart_Just_01",
@@ -1101,13 +1207,15 @@
       "zh-CN": "激奏演出 #3",
       "zh-TW": "激奏演出 #3",
       "ja": "撃奏ボイス #3",
-      "en": "Gekisou Voice #3"
+      "en": "Gekisou Voice #3",
+      "ko": "격주 보이스 #3"
     },
     "text": {
       "zh-CN": "好，就保持这个状态吧",
       "zh-TW": "好，就照這個氣勢繼續吧",
       "ja": "よし、この調子でいこう",
-      "en": "Alright, let's keep this up!"
+      "en": "Alright, let's keep this up!",
+      "ko": "좋아, 이대로 가자"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_GekisouStart_Luck_01.m4a",
     "cueName": "Live_Uika_GekisouStart_Luck_01",
@@ -1120,13 +1228,15 @@
       "zh-CN": "激奏演出 #4",
       "zh-TW": "激奏演出 #4",
       "ja": "撃奏ボイス #4",
-      "en": "Gekisou Voice #4"
+      "en": "Gekisou Voice #4",
+      "ko": "격주 보이스 #4"
     },
     "text": {
       "zh-CN": "诶，第1名？太好了",
       "zh-TW": "咦？第一名？太好了～",
       "ja": "えっ、１位？　やったぁ",
-      "en": "Eh, first place? Yay!"
+      "en": "Eh, first place? Yay!",
+      "ko": "어, 1위? 좋아"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Gekisou_1st_01.m4a",
     "cueName": "Live_Uika_Gekisou_1st_01",
@@ -1139,13 +1249,15 @@
       "zh-CN": "连击互动 #1",
       "zh-TW": "連擊互動 #1",
       "ja": "コンボ掛け合い #1",
-      "en": "Combo Call #1"
+      "en": "Combo Call #1",
+      "ko": "콤보 대화 #1"
     },
     "text": {
       "zh-CN": "奏响我们的旋律吧",
       "zh-TW": "讓我們的旋律響徹全場吧",
       "ja": "僕達の調べを響かせよう",
-      "en": "Let's make our melody resound!"
+      "en": "Let's make our melody resound!",
+      "ko": "우리의 음악을 제대로 울려보자"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Combo_Comon_Call_01.m4a",
     "cueName": "Live_Uika_Combo_Comon_Call_01",
@@ -1158,13 +1270,15 @@
       "zh-CN": "连击互动 #2",
       "zh-TW": "連擊互動 #2",
       "ja": "コンボ掛け合い #2",
-      "en": "Combo Call #2"
+      "en": "Combo Call #2",
+      "ko": "콤보 대화 #2"
     },
     "text": {
       "zh-CN": "嗯，就这样一口气冲到底吧！",
       "zh-TW": "嗯，就這樣一路衝到底吧！",
       "ja": "うん、このまま駆け抜けよう！",
-      "en": "Yes, let's push through just like this!"
+      "en": "Yes, let's push through just like this!",
+      "ko": "응, 이대로 달려 나가자!"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Combo_Comon_Res_01.m4a",
     "cueName": "Live_Uika_Combo_Comon_Res_01",
@@ -1177,13 +1291,15 @@
       "zh-CN": "连击互动 #1",
       "zh-TW": "連擊互動 #1",
       "ja": "コンボ掛け合い #1",
-      "en": "Combo Call #1"
+      "en": "Combo Call #1",
+      "ko": "콤보 대화 #1"
     },
     "text": {
       "zh-CN": "我会释放出我的一切……！",
       "zh-TW": "我會讓自己徹底解放……！",
       "ja": "僕のすべてを解き放つから……！",
-      "en": "'Cause I'm giving it everything I've got...!"
+      "en": "'Cause I'm giving it everything I've got...!",
+      "ko": "내 모든 걸 해방할 테니까......!"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_LiveSkill_Comon_Call_01.m4a",
     "cueName": "Live_Uika_LiveSkill_Comon_Call_01",
@@ -1196,13 +1312,15 @@
       "zh-CN": "连击互动 #2",
       "zh-TW": "連擊互動 #2",
       "ja": "コンボ掛け合い #2",
-      "en": "Combo Call #2"
+      "en": "Combo Call #2",
+      "ko": "콤보 대화 #2"
     },
     "text": {
       "zh-CN": "献上这首歌，与音乐……！",
       "zh-TW": "將這首歌、這份樂音全數獻上……！",
       "ja": "この歌を、音を、捧げる……！",
-      "en": "I'll dedicate this song, this sound...!"
+      "en": "I'll dedicate this song, this sound...!",
+      "ko": "이 노래를, 소리를, 바치겠어......!"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_LiveSkill_Comon_Res_01.m4a",
     "cueName": "Live_Uika_LiveSkill_Comon_Res_01",
@@ -1215,13 +1333,15 @@
       "zh-CN": "双人互动 · Mortis / 若叶睦",
       "zh-TW": "雙人互動 · Mortis / 若葉睦",
       "ja": "ペア掛け合い · モーティス / 若葉 睦",
-      "en": "Pair Dialogue · Mortis / Mutsumi Wakaba"
+      "en": "Pair Dialogue · Mortis / Mutsumi Wakaba",
+      "ko": "페어 대화 · 모르티스 / 와카바 무츠미"
     },
     "text": {
       "zh-CN": "小睦的技术好厉害",
       "zh-TW": "小睦的技巧真棒",
       "ja": "睦ちゃん、すごいテクニック",
-      "en": "Mutsumi-chan, your technique is amazing."
+      "en": "Mutsumi-chan, your technique is amazing.",
+      "ko": "무츠미 짱, 대단한 실력이야"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Combo_CP_Mutsumi_Call_01.m4a",
     "cueName": "Live_Uika_Combo_CP_Mutsumi_Call_01",
@@ -1232,14 +1352,16 @@
         "zh-CN": "Mortis / 若叶睦",
         "zh-TW": "Mortis / 若葉睦",
         "ja": "モーティス / 若葉 睦",
-        "en": "Mortis / Mutsumi Wakaba"
+        "en": "Mortis / Mutsumi Wakaba",
+        "ko": "모르티스 / 와카바 무츠미"
       },
       "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/7/character_face_icon/character_face_icon.webp",
       "text": {
         "zh-CN": "初华的歌声也很好听",
         "zh-TW": "初華的聲音也很不錯",
         "ja": "初華もいい声",
-        "en": "Uika, your voice sounds great, too!"
+        "en": "Uika, your voice sounds great, too!",
+        "ko": "우이카 목소리도 듣기 좋아"
       },
       "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_07/Live_Mutsumi_Combo_CP_Uika_Res_01.m4a",
       "role": "reply"
@@ -1252,13 +1374,15 @@
       "zh-CN": "双人互动 · Timoris / 八幡海铃",
       "zh-TW": "雙人互動 · Timoris / 八幡海鈴",
       "ja": "ペア掛け合い · ティモリス / 八幡 海鈴",
-      "en": "Pair Dialogue · Timoris / Umiri Yahata"
+      "en": "Pair Dialogue · Timoris / Umiri Yahata",
+      "ko": "페어 대화 · 티모리스 / 야하타 우미리"
     },
     "text": {
       "zh-CN": "小海铃的贝斯声，让人很容易跟着唱",
       "zh-TW": "小海的旋律，唱起來很舒服",
       "ja": "海鈴ちゃんの音、歌いやすい",
-      "en": "Umiri-chan's sound is so easy to sing along to."
+      "en": "Umiri-chan's sound is so easy to sing along to.",
+      "ko": "우미리 짱의 연주 소리는, 노래하기 편해"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Combo_CP_Umiri_Call_01.m4a",
     "cueName": "Live_Uika_Combo_CP_Umiri_Call_01",
@@ -1269,14 +1393,16 @@
         "zh-CN": "Timoris / 八幡海铃",
         "zh-TW": "Timoris / 八幡海鈴",
         "ja": "ティモリス / 八幡 海鈴",
-        "en": "Timoris / Umiri Yahata"
+        "en": "Timoris / Umiri Yahata",
+        "ko": "티모리스 / 야하타 우미리"
       },
       "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/8/character_face_icon/character_face_icon.webp",
       "text": {
         "zh-CN": "嗯，请再多依赖我一些吧",
         "zh-TW": "嗯，請再多依靠我一些",
         "ja": "ええ、もっと頼りにしてください",
-        "en": "Yeah, rely on me more!"
+        "en": "Yeah, rely on me more!",
+        "ko": "네, 저를 더 의지해 주세요"
       },
       "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_08/Live_Umiri_Combo_CP_Uika_Res_01.m4a",
       "role": "reply"
@@ -1289,13 +1415,15 @@
       "zh-CN": "双人互动 · Amoris / 祐天寺若麦",
       "zh-TW": "雙人互動 · Amoris / 祐天寺若麥",
       "ja": "ペア掛け合い · アモーリス / 祐天寺 にゃむ",
-      "en": "Pair Dialogue · Amoris / Nyamu Yūtenji"
+      "en": "Pair Dialogue · Amoris / Nyamu Yūtenji",
+      "ko": "페어 대화 · 아모리스 / 유텐지 냐무"
     },
     "text": {
       "zh-CN": "小若麦的鼓声让人很安心呢",
       "zh-TW": "小若的鼓聲很令人安心",
       "ja": "にゃむちゃんのドラム安心するな",
-      "en": "Nyamu-chan's drumming is so reassuring."
+      "en": "Nyamu-chan's drumming is so reassuring.",
+      "ko": "냐무 짱의 드럼, 너무 안심이 돼"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Combo_CP_Nyamu_Call_01.m4a",
     "cueName": "Live_Uika_Combo_CP_Nyamu_Call_01",
@@ -1306,14 +1434,16 @@
         "zh-CN": "Amoris / 祐天寺若麦",
         "zh-TW": "Amoris / 祐天寺若麥",
         "ja": "アモーリス / 祐天寺 にゃむ",
-        "en": "Amoris / Nyamu Yūtenji"
+        "en": "Amoris / Nyamu Yūtenji",
+        "ko": "아모리스 / 유텐지 냐무"
       },
       "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/9/character_face_icon/character_face_icon.webp",
       "text": {
         "zh-CN": "哎呀，这算不了什么！",
         "zh-TW": "哎呀，這點小事不算什麼！",
         "ja": "ま、これくらいはね！",
-        "en": "Well, this is no big deal!"
+        "en": "Well, this is no big deal!",
+        "ko": "뭐, 이 정도쯤이야!"
       },
       "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_09/Live_Nyamu_Combo_CP_Uika_Res_01.m4a",
       "role": "reply"
@@ -1326,13 +1456,15 @@
       "zh-CN": "双人互动 · Oblivionis / 丰川祥子",
       "zh-TW": "雙人互動 · Oblivionis / 豐川祥子",
       "ja": "ペア掛け合い · オブリビオニス / 豊川 祥子",
-      "en": "Pair Dialogue · Oblivionis / Sakiko Togawa"
+      "en": "Pair Dialogue · Oblivionis / Sakiko Togawa",
+      "ko": "페어 대화 · 오블리비오니스 / 토가와 사키코"
     },
     "text": {
       "zh-CN": "小祥！你的音色真美啊",
       "zh-TW": "小祥！很棒的音色呢",
       "ja": "さきちゃん！　素敵な音色だね",
-      "en": "Saki-chan! Such a gorgeous tone."
+      "en": "Saki-chan! Such a gorgeous tone.",
+      "ko": "사키 짱! 정말로 멋진 음색이야"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Combo_CP_Sakiko_Call_01.m4a",
     "cueName": "Live_Uika_Combo_CP_Sakiko_Call_01",
@@ -1343,14 +1475,16 @@
         "zh-CN": "Oblivionis / 丰川祥子",
         "zh-TW": "Oblivionis / 豐川祥子",
         "ja": "オブリビオニス / 豊川 祥子",
-        "en": "Oblivionis / Sakiko Togawa"
+        "en": "Oblivionis / Sakiko Togawa",
+        "ko": "오블리비오니스 / 토가와 사키코"
       },
       "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/10/character_face_icon/character_face_icon.webp",
       "text": {
         "zh-CN": "初华才是，状态绝佳哦",
         "zh-TW": "初華才是，狀態很不錯喔",
         "ja": "初華こそ、いい調子ですわよ",
-        "en": "Uika, you're in great form yourself!"
+        "en": "Uika, you're in great form yourself!",
+        "ko": "우이카야말로 컨디션이 좋네요"
       },
       "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_10/Live_Sakiko_Combo_CP_Uika_Res_01.m4a",
       "role": "reply"
@@ -1363,13 +1497,15 @@
       "zh-CN": "双人互动 · Mortis / 若叶睦",
       "zh-TW": "雙人互動 · Mortis / 若葉睦",
       "ja": "ペア掛け合い · モーティス / 若葉 睦",
-      "en": "Pair Dialogue · Mortis / Mutsumi Wakaba"
+      "en": "Pair Dialogue · Mortis / Mutsumi Wakaba",
+      "ko": "페어 대화 · 모르티스 / 와카바 무츠미"
     },
     "text": {
       "zh-CN": "真的吗？小睦也很帅气哦",
       "zh-TW": "真的？小睦也很帥氣喔",
       "ja": "ホント？　睦ちゃんも格好いいよ",
-      "en": "Really? Mutsumi-chan is cool, too!"
+      "en": "Really? Mutsumi-chan is cool, too!",
+      "ko": "진짜? 무츠미 짱도 아주 멋져"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Combo_CP_Mutsumi_Res_01.m4a",
     "cueName": "Live_Uika_Combo_CP_Mutsumi_Res_01",
@@ -1380,14 +1516,16 @@
         "zh-CN": "Mortis / 若叶睦",
         "zh-TW": "Mortis / 若葉睦",
         "ja": "モーティス / 若葉 睦",
-        "en": "Mortis / Mutsumi Wakaba"
+        "en": "Mortis / Mutsumi Wakaba",
+        "ko": "모르티스 / 와카바 무츠미"
       },
       "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/7/character_face_icon/character_face_icon.webp",
       "text": {
         "zh-CN": "初华，歌声真美",
         "zh-TW": "初華，歌聲很美",
         "ja": "初華、きれいな歌声",
-        "en": "Uika, your singing voice is beautiful."
+        "en": "Uika, your singing voice is beautiful.",
+        "ko": "우이카, 목소리가 너무 아름다워"
       },
       "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_07/Live_Mutsumi_Combo_CP_Uika_Call_01.m4a",
       "role": "lead"
@@ -1400,13 +1538,15 @@
       "zh-CN": "双人互动 · Timoris / 八幡海铃",
       "zh-TW": "雙人互動 · Timoris / 八幡海鈴",
       "ja": "ペア掛け合い · ティモリス / 八幡 海鈴",
-      "en": "Pair Dialogue · Timoris / Umiri Yahata"
+      "en": "Pair Dialogue · Timoris / Umiri Yahata",
+      "ko": "페어 대화 · 티모리스 / 야하타 우미리"
     },
     "text": {
       "zh-CN": "谢谢。我会让气氛更加热烈的",
       "zh-TW": "謝謝。我會把氣氛炒得更熱烈",
       "ja": "ありがとう。もっと盛り上げるね",
-      "en": "Thanks. I'll make it even better!"
+      "en": "Thanks. I'll make it even better!",
+      "ko": "고마워. 더 신나게 만들어 볼게"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Combo_CP_Umiri_Res_01.m4a",
     "cueName": "Live_Uika_Combo_CP_Umiri_Res_01",
@@ -1417,14 +1557,16 @@
         "zh-CN": "Timoris / 八幡海铃",
         "zh-TW": "Timoris / 八幡海鈴",
         "ja": "ティモリス / 八幡 海鈴",
-        "en": "Timoris / Umiri Yahata"
+        "en": "Timoris / Umiri Yahata",
+        "ko": "티모리스 / 야하타 우미리"
       },
       "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/8/character_face_icon/character_face_icon.webp",
       "text": {
         "zh-CN": "三角同学，歌声真好听",
         "zh-TW": "三角同學，妳的歌聲很棒",
         "ja": "三角さん、いい歌声です",
-        "en": "Misumi-san, you have a wonderful singing voice."
+        "en": "Misumi-san, you have a wonderful singing voice.",
+        "ko": "미스미 씨, 목소리가 아주 좋네요"
       },
       "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_08/Live_Umiri_Combo_CP_Uika_Call_01.m4a",
       "role": "lead"
@@ -1437,13 +1579,15 @@
       "zh-CN": "双人互动 · Amoris / 祐天寺若麦",
       "zh-TW": "雙人互動 · Amoris / 祐天寺若麥",
       "ja": "ペア掛け合い · アモーリス / 祐天寺 にゃむ",
-      "en": "Pair Dialogue · Amoris / Nyamu Yūtenji"
+      "en": "Pair Dialogue · Amoris / Nyamu Yūtenji",
+      "ko": "페어 대화 · 아모리스 / 유텐지 냐무"
     },
     "text": {
       "zh-CN": "太好了！就这样继续上吧",
       "zh-TW": "太好了！那就這樣繼續喔",
       "ja": "よかった！　このまま行くね",
-      "en": "Great! I'll keep going like this!"
+      "en": "Great! I'll keep going like this!",
+      "ko": "다행이다! 계속 이대로 가볼게"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Combo_CP_Nyamu_Res_01.m4a",
     "cueName": "Live_Uika_Combo_CP_Nyamu_Res_01",
@@ -1454,14 +1598,16 @@
         "zh-CN": "Amoris / 祐天寺若麦",
         "zh-TW": "Amoris / 祐天寺若麥",
         "ja": "アモーリス / 祐天寺 にゃむ",
-        "en": "Amoris / Nyamu Yūtenji"
+        "en": "Amoris / Nyamu Yūtenji",
+        "ko": "아모리스 / 유텐지 냐무"
       },
       "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/9/character_face_icon/character_face_icon.webp",
       "text": {
         "zh-CN": "初子，感觉超棒！",
         "zh-TW": "初子，感覺超棒！",
         "ja": "ウイコ、超いい感じ！",
-        "en": "Uiko, feeling absolutely amazing!"
+        "en": "Uiko, feeling absolutely amazing!",
+        "ko": "우이코, 느낌 완전 좋아!"
       },
       "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_09/Live_Nyamu_Combo_CP_Uika_Call_01.m4a",
       "role": "lead"
@@ -1474,13 +1620,15 @@
       "zh-CN": "双人互动 · Oblivionis / 丰川祥子",
       "zh-TW": "雙人互動 · Oblivionis / 豐川祥子",
       "ja": "ペア掛け合い · オブリビオニス / 豊川 祥子",
-      "en": "Pair Dialogue · Oblivionis / Sakiko Togawa"
+      "en": "Pair Dialogue · Oblivionis / Sakiko Togawa",
+      "ko": "페어 대화 · 오블리비오니스 / 토가와 사키코"
     },
     "text": {
       "zh-CN": "谢谢。我会更加努力的",
       "zh-TW": "謝謝。我會更加努力的",
       "ja": "ありがとう。私もっとがんばるね",
-      "en": "Thanks. I'll try even harder!"
+      "en": "Thanks. I'll try even harder!",
+      "ko": "고마워. 더 열심히 할게"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_Combo_CP_Sakiko_Res_01.m4a",
     "cueName": "Live_Uika_Combo_CP_Sakiko_Res_01",
@@ -1491,14 +1639,16 @@
         "zh-CN": "Oblivionis / 丰川祥子",
         "zh-TW": "Oblivionis / 豐川祥子",
         "ja": "オブリビオニス / 豊川 祥子",
-        "en": "Oblivionis / Sakiko Togawa"
+        "en": "Oblivionis / Sakiko Togawa",
+        "ko": "오블리비오니스 / 토가와 사키코"
       },
       "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/10/character_face_icon/character_face_icon.webp",
       "text": {
         "zh-CN": "初华的歌声真美妙呢",
         "zh-TW": "初華，很棒的歌聲呢",
         "ja": "初華、素敵な歌声ですわね",
-        "en": "Uika, you have such a lovely voice."
+        "en": "Uika, you have such a lovely voice.",
+        "ko": "우이카, 목소리가 아주 멋져요"
       },
       "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_10/Live_Sakiko_Combo_CP_Uika_Call_01.m4a",
       "role": "lead"
@@ -1511,13 +1661,15 @@
       "zh-CN": "双人互动 · Mortis / 若叶睦",
       "zh-TW": "雙人互動 · Mortis / 若葉睦",
       "ja": "ペア掛け合い · モーティス / 若葉 睦",
-      "en": "Pair Dialogue · Mortis / Mutsumi Wakaba"
+      "en": "Pair Dialogue · Mortis / Mutsumi Wakaba",
+      "ko": "페어 대화 · 모르티스 / 와카바 무츠미"
     },
     "text": {
       "zh-CN": "Mortis",
       "zh-TW": "Mortis",
       "ja": "モーティス",
-      "en": "Mortis"
+      "en": "Mortis",
+      "ko": "모르티스"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_LiveSkill_CP_Mutsumi_Call_01.m4a",
     "cueName": "Live_Uika_LiveSkill_CP_Mutsumi_Call_01",
@@ -1528,14 +1680,16 @@
         "zh-CN": "Mortis / 若叶睦",
         "zh-TW": "Mortis / 若葉睦",
         "ja": "モーティス / 若葉 睦",
-        "en": "Mortis / Mutsumi Wakaba"
+        "en": "Mortis / Mutsumi Wakaba",
+        "ko": "모르티스 / 와카바 무츠미"
       },
       "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/7/character_face_icon/character_face_icon.webp",
       "text": {
         "zh-CN": "嗯，我会听从你的声音",
         "zh-TW": "嗯，我會聽從妳的聲音",
         "ja": "うん、貴女の声に従うよ",
-        "en": "Yeah, I'll follow your voice!"
+        "en": "Yeah, I'll follow your voice!",
+        "ko": "응, 너의 목소리를 따를게"
       },
       "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_07/Live_Mutsumi_LiveSkill_CP_Uika_Res_01.m4a",
       "role": "reply"
@@ -1548,13 +1702,15 @@
       "zh-CN": "双人互动 · Timoris / 八幡海铃",
       "zh-TW": "雙人互動 · Timoris / 八幡海鈴",
       "ja": "ペア掛け合い · ティモリス / 八幡 海鈴",
-      "en": "Pair Dialogue · Timoris / Umiri Yahata"
+      "en": "Pair Dialogue · Timoris / Umiri Yahata",
+      "ko": "페어 대화 · 티모리스 / 야하타 우미리"
     },
     "text": {
       "zh-CN": "Timoris",
       "zh-TW": "Timoris",
       "ja": "ティモリス",
-      "en": "Timoris"
+      "en": "Timoris",
+      "ko": "티모리스"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_LiveSkill_CP_Umiri_Call_01.m4a",
     "cueName": "Live_Uika_LiveSkill_CP_Umiri_Call_01",
@@ -1565,14 +1721,16 @@
         "zh-CN": "Timoris / 八幡海铃",
         "zh-TW": "Timoris / 八幡海鈴",
         "ja": "ティモリス / 八幡 海鈴",
-        "en": "Timoris / Umiri Yahata"
+        "en": "Timoris / Umiri Yahata",
+        "ko": "티모리스 / 야하타 우미리"
       },
       "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/8/character_face_icon/character_face_icon.webp",
       "text": {
         "zh-CN": "我会用我的音色，成为你的支撑",
         "zh-TW": "我會用我的音樂支持妳們",
         "ja": "私の音で、支えてみせます",
-        "en": "I'll support you with my sound!"
+        "en": "I'll support you with my sound!",
+        "ko": "저의 연주로, 지탱해 보이겠습니다"
       },
       "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_08/Live_Umiri_LiveSkill_CP_Uika_Res_01.m4a",
       "role": "reply"
@@ -1585,13 +1743,15 @@
       "zh-CN": "双人互动 · Amoris / 祐天寺若麦",
       "zh-TW": "雙人互動 · Amoris / 祐天寺若麥",
       "ja": "ペア掛け合い · アモーリス / 祐天寺 にゃむ",
-      "en": "Pair Dialogue · Amoris / Nyamu Yūtenji"
+      "en": "Pair Dialogue · Amoris / Nyamu Yūtenji",
+      "ko": "페어 대화 · 아모리스 / 유텐지 냐무"
     },
     "text": {
       "zh-CN": "Amoris",
       "zh-TW": "Amoris",
       "ja": "アモーリス",
-      "en": "Amoris"
+      "en": "Amoris",
+      "ko": "아모리스"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_LiveSkill_CP_Nyamu_Call_01.m4a",
     "cueName": "Live_Uika_LiveSkill_CP_Nyamu_Call_01",
@@ -1602,14 +1762,16 @@
         "zh-CN": "Amoris / 祐天寺若麦",
         "zh-TW": "Amoris / 祐天寺若麥",
         "ja": "アモーリス / 祐天寺 にゃむ",
-        "en": "Amoris / Nyamu Yūtenji"
+        "en": "Amoris / Nyamu Yūtenji",
+        "ko": "아모리스 / 유텐지 냐무"
       },
       "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/9/character_face_icon/character_face_icon.webp",
       "text": {
         "zh-CN": "了解，要大干一场了吗～",
         "zh-TW": "了解，那就上吧～",
         "ja": "了解、いっちゃいますか〜",
-        "en": "Roger, shall we go?"
+        "en": "Roger, shall we go?",
+        "ko": "알았어, 한번 가 볼까~"
       },
       "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_09/Live_Nyamu_LiveSkill_CP_Uika_Res_01.m4a",
       "role": "reply"
@@ -1622,13 +1784,15 @@
       "zh-CN": "双人互动 · Oblivionis / 丰川祥子",
       "zh-TW": "雙人互動 · Oblivionis / 豐川祥子",
       "ja": "ペア掛け合い · オブリビオニス / 豊川 祥子",
-      "en": "Pair Dialogue · Oblivionis / Sakiko Togawa"
+      "en": "Pair Dialogue · Oblivionis / Sakiko Togawa",
+      "ko": "페어 대화 · 오블리비오니스 / 토가와 사키코"
     },
     "text": {
       "zh-CN": "Oblivionis",
       "zh-TW": "Oblivionis",
       "ja": "オブリビオニス",
-      "en": "Oblivionis"
+      "en": "Oblivionis",
+      "ko": "오블리비오니스"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_LiveSkill_CP_Sakiko_Call_01.m4a",
     "cueName": "Live_Uika_LiveSkill_CP_Sakiko_Call_01",
@@ -1639,14 +1803,16 @@
         "zh-CN": "Oblivionis / 丰川祥子",
         "zh-TW": "Oblivionis / 豐川祥子",
         "ja": "オブリビオニス / 豊川 祥子",
-        "en": "Oblivionis / Sakiko Togawa"
+        "en": "Oblivionis / Sakiko Togawa",
+        "ko": "오블리비오니스 / 토가와 사키코"
       },
       "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/10/character_face_icon/character_face_icon.webp",
       "text": {
         "zh-CN": "不可松懈，我们要上了哦",
         "zh-TW": "別鬆懈，我們要上了喔",
         "ja": "気を抜かずに行きますわよ",
-        "en": "I'll go without letting my guard down!"
+        "en": "I'll go without letting my guard down!",
+        "ko": "방심하지 말고 갑시다"
       },
       "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_10/Live_Sakiko_LiveSkill_CP_Uika_Res_01.m4a",
       "role": "reply"
@@ -1659,13 +1825,15 @@
       "zh-CN": "双人互动 · Mortis / 若叶睦",
       "zh-TW": "雙人互動 · Mortis / 若葉睦",
       "ja": "ペア掛け合い · モーティス / 若葉 睦",
-      "en": "Pair Dialogue · Mortis / Mutsumi Wakaba"
+      "en": "Pair Dialogue · Mortis / Mutsumi Wakaba",
+      "ko": "페어 대화 · 모르티스 / 와카바 무츠미"
     },
     "text": {
       "zh-CN": "嗯，我也会加油的",
       "zh-TW": "嗯，我也會加油的",
       "ja": "うん、僕もがんばるね",
-      "en": "Yeah, I'll do my best, too!"
+      "en": "Yeah, I'll do my best, too!",
+      "ko": "응, 나도 열심히 할게"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_LiveSkill_CP_Mutsumi_Res_01.m4a",
     "cueName": "Live_Uika_LiveSkill_CP_Mutsumi_Res_01",
@@ -1676,14 +1844,16 @@
         "zh-CN": "Mortis / 若叶睦",
         "zh-TW": "Mortis / 若葉睦",
         "ja": "モーティス / 若葉 睦",
-        "en": "Mortis / Mutsumi Wakaba"
+        "en": "Mortis / Mutsumi Wakaba",
+        "ko": "모르티스 / 와카바 무츠미"
       },
       "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/7/character_face_icon/character_face_icon.webp",
       "text": {
         "zh-CN": "Doloris",
         "zh-TW": "Doloris",
         "ja": "ドロリス",
-        "en": "Doloris"
+        "en": "Doloris",
+        "ko": "돌로리스"
       },
       "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_07/Live_Mutsumi_LiveSkill_CP_Uika_Call_01.m4a",
       "role": "lead"
@@ -1696,13 +1866,15 @@
       "zh-CN": "双人互动 · Timoris / 八幡海铃",
       "zh-TW": "雙人互動 · Timoris / 八幡海鈴",
       "ja": "ペア掛け合い · ティモリス / 八幡 海鈴",
-      "en": "Pair Dialogue · Timoris / Umiri Yahata"
+      "en": "Pair Dialogue · Timoris / Umiri Yahata",
+      "ko": "페어 대화 · 티모리스 / 야하타 우미리"
     },
     "text": {
       "zh-CN": "明白了，一口气把气氛推向高潮吧",
       "zh-TW": "知道了，一口氣炒熱氣氛吧",
       "ja": "わかった、一気に盛り上げよう",
-      "en": "Got it, let's liven it up all at once!"
+      "en": "Got it, let's liven it up all at once!",
+      "ko": "알았어, 순식간에 분위기를 띄워 올리자"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_LiveSkill_CP_Umiri_Res_01.m4a",
     "cueName": "Live_Uika_LiveSkill_CP_Umiri_Res_01",
@@ -1713,14 +1885,16 @@
         "zh-CN": "Timoris / 八幡海铃",
         "zh-TW": "Timoris / 八幡海鈴",
         "ja": "ティモリス / 八幡 海鈴",
-        "en": "Timoris / Umiri Yahata"
+        "en": "Timoris / Umiri Yahata",
+        "ko": "티모리스 / 야하타 우미리"
       },
       "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/8/character_face_icon/character_face_icon.webp",
       "text": {
         "zh-CN": "Doloris",
         "zh-TW": "Doloris",
         "ja": "ドロリス",
-        "en": "Doloris"
+        "en": "Doloris",
+        "ko": "돌로리스"
       },
       "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_08/Live_Umiri_LiveSkill_CP_Uika_Call_01.m4a",
       "role": "lead"
@@ -1733,13 +1907,15 @@
       "zh-CN": "双人互动 · Amoris / 祐天寺若麦",
       "zh-TW": "雙人互動 · Amoris / 祐天寺若麥",
       "ja": "ペア掛け合い · アモーリス / 祐天寺 にゃむ",
-      "en": "Pair Dialogue · Amoris / Nyamu Yūtenji"
+      "en": "Pair Dialogue · Amoris / Nyamu Yūtenji",
+      "ko": "페어 대화 · 아모리스 / 유텐지 냐무"
     },
     "text": {
       "zh-CN": "嗯，我也要毫无保留地上了哦",
       "zh-TW": "嗯，我也會全力以赴喔",
       "ja": "うん、僕も遠慮なく行くよ",
-      "en": "Yeah, I'll go all out, too!"
+      "en": "Yeah, I'll go all out, too!",
+      "ko": "응, 나도 마음껏 가 볼게"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_LiveSkill_CP_Nyamu_Res_01.m4a",
     "cueName": "Live_Uika_LiveSkill_CP_Nyamu_Res_01",
@@ -1750,14 +1926,16 @@
         "zh-CN": "Amoris / 祐天寺若麦",
         "zh-TW": "Amoris / 祐天寺若麥",
         "ja": "アモーリス / 祐天寺 にゃむ",
-        "en": "Amoris / Nyamu Yūtenji"
+        "en": "Amoris / Nyamu Yūtenji",
+        "ko": "아모리스 / 유텐지 냐무"
       },
       "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/9/character_face_icon/character_face_icon.webp",
       "text": {
         "zh-CN": "Doloris",
         "zh-TW": "Doloris",
         "ja": "ドロリス",
-        "en": "Doloris"
+        "en": "Doloris",
+        "ko": "돌로리스"
       },
       "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_09/Live_Nyamu_LiveSkill_CP_Uika_Call_01.m4a",
       "role": "lead"
@@ -1770,13 +1948,15 @@
       "zh-CN": "双人互动 · Oblivionis / 丰川祥子",
       "zh-TW": "雙人互動 · Oblivionis / 豐川祥子",
       "ja": "ペア掛け合い · オブリビオニス / 豊川 祥子",
-      "en": "Pair Dialogue · Oblivionis / Sakiko Togawa"
+      "en": "Pair Dialogue · Oblivionis / Sakiko Togawa",
+      "ko": "페어 대화 · 오블리비오니스 / 토가와 사키코"
     },
     "text": {
       "zh-CN": "我会听从你的，Oblivionis",
       "zh-TW": "我會遵從妳的，Oblivionis",
       "ja": "貴女に従うよ、オブリビオニス",
-      "en": "I'll follow you, Oblivionis!"
+      "en": "I'll follow you, Oblivionis!",
+      "ko": "당신을 따를게, 오블리비오니스"
     },
     "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_06/Live_Uika_LiveSkill_CP_Sakiko_Res_01.m4a",
     "cueName": "Live_Uika_LiveSkill_CP_Sakiko_Res_01",
@@ -1787,14 +1967,16 @@
         "zh-CN": "Oblivionis / 丰川祥子",
         "zh-TW": "Oblivionis / 豐川祥子",
         "ja": "オブリビオニス / 豊川 祥子",
-        "en": "Oblivionis / Sakiko Togawa"
+        "en": "Oblivionis / Sakiko Togawa",
+        "ko": "오블리비오니스 / 토가와 사키코"
       },
       "faceIconUrl": "https://assets.bdon.moe/ja/Character/Image/10/character_face_icon/character_face_icon.webp",
       "text": {
         "zh-CN": "Doloris",
         "zh-TW": "Doloris",
         "ja": "ドロリス",
-        "en": "Doloris"
+        "en": "Doloris",
+        "ko": "돌로리스"
       },
       "audioUrl": "https://assets.bdon.moe/ja/Cri/Sound/VoiceLive_10/Live_Sakiko_LiveSkill_CP_Uika_Call_01.m4a",
       "role": "lead"

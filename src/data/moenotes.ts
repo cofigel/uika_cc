@@ -1,4 +1,4 @@
-import type { Lang } from './types';
+import { LANG_FALLBACK_ORDER, type Lang } from './types';
 import profileJson from './moenotes-profile.json';
 import cardsJson from './moenotes-cards.json';
 import voicesJson from './moenotes-voices.json';
@@ -10,11 +10,16 @@ export interface I18nMap {
   'zh-TW': string;
   ja: string;
   en: string;
+  ko: string;
 }
 
 export function pickI18n(map: I18nMap | null | undefined, lang: Lang): string {
   if (!map) return '';
-  return map[lang] || map['zh-CN'] || map.ja || map.en || '';
+  for (const code of LANG_FALLBACK_ORDER[lang]) {
+    const hit = map[code];
+    if (hit) return hit;
+  }
+  return '';
 }
 
 export interface CharacterSummary {

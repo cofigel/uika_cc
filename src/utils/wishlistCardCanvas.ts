@@ -1,4 +1,5 @@
 import type { GoodsItem, Lang, PersonaMode } from '../data/types';
+import { UI_MESSAGES, formatMessage } from '../i18n/messages';
 import { resolveMediaUrl } from './media';
 
 export interface WishlistShareOptions {
@@ -334,25 +335,15 @@ export async function renderWishlistShareImage(options: WishlistShareOptions): P
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  const mainTitle =
-    lang === 'ja'
-      ? theme === 'doloris'
-        ? 'ドロリス · グッズコレクション'
-        : '三角初華 · グッズコレクション'
-      : lang === 'en'
-        ? theme === 'doloris'
-          ? 'DOLORIS · COLLECTION'
-          : 'MISUMI UIKA · COLLECTION'
-        : lang === 'zh-TW'
-          ? theme === 'doloris'
-            ? 'Doloris · 周邊收藏單'
-            : '三角初華 · 周邊收藏單'
-          : theme === 'doloris'
-            ? 'Doloris · 周边收藏单'
-            : '三角初华 · 周边收藏单';
+  const wm = UI_MESSAGES[lang].wishlistModal;
+  const mainTitle = theme === 'doloris' ? wm.canvasTitleDoloris : wm.canvasTitleUika;
+  const serifStack =
+    lang === 'ko'
+      ? '"Noto Serif KR", "Noto Serif JP", "Cormorant Garamond", serif'
+      : '"Noto Serif SC", "Noto Serif JP", "Noto Serif KR", "Cormorant Garamond", serif';
 
   ctx.fillStyle = pal.textPrimary;
-  ctx.font = '700 34px "Noto Serif SC", "Noto Serif JP", "Cormorant Garamond", serif';
+  ctx.font = `700 34px ${serifStack}`;
   ctx.fillText(mainTitle, logicalW / 2, 100);
 
   const totalPrice = items.reduce((sum, item) => sum + (item.priceNum || 0), 0);
@@ -360,15 +351,13 @@ export async function renderWishlistShareImage(options: WishlistShareOptions): P
   if (collectorName?.trim()) {
     summaryParts.push(collectorName.trim());
   }
-  summaryParts.push(
-    lang === 'ja' ? `全 ${items.length} 点` : lang === 'en' ? `${items.length} Items` : `共 ${items.length} 件`,
-  );
+  summaryParts.push(formatMessage(wm.canvasItemsCount, { count: items.length }));
   if (showPrice) {
     summaryParts.push(`¥${totalPrice.toLocaleString('en-US')}`);
   }
 
   ctx.fillStyle = pal.goldStrong;
-  ctx.font = '600 15px "Cinzel", "Noto Serif SC", "Noto Serif JP", serif';
+  ctx.font = `600 15px "Cinzel", ${serifStack}`;
   ctx.fillText(summaryParts.join('  ·  '), logicalW / 2, 146);
 
   drawGothicDivider(ctx, logicalW / 2, 184, 230, pal.gold);

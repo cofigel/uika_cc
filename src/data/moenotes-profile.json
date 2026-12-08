@@ -5,19 +5,22 @@
     "zh-CN": "Doloris / 三角初华",
     "zh-TW": "Doloris / 三角初華",
     "ja": "ドロリス / 三角 初華",
-    "en": "Doloris / Uika Misumi"
+    "en": "Doloris / Uika Misumi",
+    "ko": "돌로리스 / 미스미 우이카"
   },
   "shortName": {
     "zh-CN": "初华",
     "zh-TW": "初華",
     "ja": "初華",
-    "en": "Uika"
+    "en": "Uika",
+    "ko": "우이카"
   },
   "enName": {
     "zh-CN": "Doloris / Uika Misumi",
     "zh-TW": "Doloris / Uika Misumi",
     "ja": "Doloris / Uika Misumi",
-    "en": "Doloris / Uika Misumi"
+    "en": "Doloris / Uika Misumi",
+    "ko": "Doloris / Uika Misumi"
   },
   "bandPart": "Gt.&Vo.",
   "color": "#bb9955",
@@ -30,55 +33,64 @@
     "zh-CN": "巨蟹座",
     "zh-TW": "巨蟹座",
     "ja": "蟹座",
-    "en": "Cancer"
+    "en": "Cancer",
+    "ko": "게자리"
   },
   "voiceActor": {
     "zh-CN": "CV. 佐佐木李子",
     "zh-TW": "CV. 佐佐木李子",
     "ja": "CV. 佐々木 李子",
-    "en": "CV. Rico Sasaki"
+    "en": "CV. Rico Sasaki",
+    "ko": "CV. 사사키 리코"
   },
   "height": {
     "zh-CN": "160cm",
     "zh-TW": "160cm",
     "ja": "160cm",
-    "en": "160cm"
+    "en": "160cm",
+    "ko": "160cm"
   },
   "school": {
     "zh-CN": "花咲川女子学园",
     "zh-TW": "花咲川女子學園",
     "ja": "花咲川女子学園",
-    "en": "Hanasakigawa Girls' Academy"
+    "en": "Hanasakigawa Girls' Academy",
+    "ko": "하나사키가와 여학원"
   },
   "schoolClass": {
     "zh-CN": "高中1年级・B班(1-B)",
     "zh-TW": "高中一年級·B班（1-B）",
     "ja": "高校1年生・B組(1-B)",
-    "en": "First-Year Student, Class B (1-B)"
+    "en": "First-Year Student, Class B (1-B)",
+    "ko": "고등학교 1학년·B반 (1-B)"
   },
   "favoriteFood": {
     "zh-CN": "腌橄榄、鱼、素面",
     "zh-TW": "醃漬橄欖、魚、素麵",
     "ja": "オリーブのマリネ、魚、そうめん",
-    "en": "Pickled olives, fish, somen"
+    "en": "Pickled olives, fish, somen",
+    "ko": "올리브 마리네이드, 생선, 소면"
   },
   "hobby": {
     "zh-CN": "在星象馆观赏星象、电影鉴赏、读书",
     "zh-TW": "去星象館、電影欣賞、閱讀",
     "ja": "プラネタリウム鑑賞、映画鑑賞、読書",
-    "en": "Planetarium appreciation, watching films, reading"
+    "en": "Planetarium appreciation, watching films, reading",
+    "ko": "플라네타리움 가기, 영화 감상, 독서"
   },
   "catchCopy": {
     "zh-CN": "「感觉用歌就能传达出去呢」",
     "zh-TW": "「用詩感覺就能傳達出去了。」",
     "ja": "「詩って伝わる気がするよね」",
-    "en": "Poems feel like they can really reach people, don't they?"
+    "en": "Poems feel like they can really reach people, don't they?",
+    "ko": "「시는 마음이 전해지는 것 같아」"
   },
   "description": {
     "zh-CN": "花咲川女子学园的高一学生。与海铃、立希同班。目前作为偶像组合「sumimi」的一员开展活动。喜欢看星星。与祥子自幼相识，被其邀请加入乐队时毫不犹豫地答应了。在Ave Mujica乐队中负责作词。",
     "zh-TW": "花咲川女子學園高一生。與海鈴、立希同班。同時以偶像團體「sumimi」成員的身分展開活動。喜歡看星星。與祥子自幼相識，因此面對祥子的組團邀約，毫不猶豫地一口答應。在Ave Mujica中負責作詞。",
     "ja": "花咲川女子学園の高校1年生。海鈴、立希とは同じクラス。アイドルユニット「sumimi」としても活動中。星を見ることが好き。祥子とは幼い頃からの知り合いで、バンドへの勧誘に二つ返事で応えた。Ave Mujicaでは作詞を担当している。",
-    "en": "A 1st-year student at Hanasakigawa Girls' Academy. She is in the same class as Umiri and Taki. She also performs as part of the idol unit \"sumimi\". She enjoys stargazing. She has known Sakiko since childhood and readily agreed to join the band when invited. In Ave Mujica, she is responsible for lyric writing."
+    "en": "A 1st-year student at Hanasakigawa Girls' Academy. She is in the same class as Umiri and Taki. She also performs as part of the idol unit \"sumimi\". She enjoys stargazing. She has known Sakiko since childhood and readily agreed to join the band when invited. In Ave Mujica, she is responsible for lyric writing.",
+    "ko": "하나사키가와 여학원 고등학교 1학년. 우미리, 타키와는 같은 반이다. 아이돌 유닛 「sumimi」로도 활동 중이며, 별을 보는 것을 좋아한다. 사키코와는 어린 시절부터 알고 지낸 사이로, 밴드 권유에도 망설임 없이 응했다. Ave Mujica에서는 작사를 담당하고 있다."
   },
   "images": {
     "thumbnail": "https://assets.bdon.moe/ja/Character/Image/6/character_thumbnail/character_thumbnail.webp",
@@ -93,13 +105,15 @@
       "zh-CN": "Ave Mujica",
       "zh-TW": "Ave Mujica",
       "ja": "Ave Mujica",
-      "en": "Ave Mujica"
+      "en": "Ave Mujica",
+      "ko": "Ave Mujica"
     },
     "description": {
       "zh-CN": "以充满哥特气息、华美而沉重的曲风为特色。\n她们的舞台围绕丰川祥子所主导的独特世界观展开，\n并以惊人的表现力，\n令观众不断为之倾倒。",
       "zh-TW": "以充滿歌德風格，\n兼具唯美與厚重感的樂曲為特色。\n她們的舞台體現了豐川祥子所打造的獨特世界觀，\n並憑藉著那驚人的表現力，持續令觀眾為之傾倒。",
       "ja": "ゴシックに満ちた耽美でヘヴィな楽曲が持ち味。\nそのステージは豊川祥子が創り上げた\n独自の世界観を追求したものとなっており、\nその凄まじい表現力によって観客を魅了し続けている。",
-      "en": "Their signature is gothic, decadent, and heavy songs. Their stage performances pursue a unique world crafted by Sakiko Togawa, captivating audiences through an overwhelming level of performance."
+      "en": "Their signature is gothic, decadent, and heavy songs. Their stage performances pursue a unique world crafted by Sakiko Togawa, captivating audiences through an overwhelming level of performance.",
+      "ko": "고딕 감성이 물씬 풍기는 탐미적이고 헤비한 곡이 특징이다.\n토가와 사키코가 창조해 낸 독자적인 세계관을\n무대 위에 고스란히 구현해 내며,\n압도적인 표현력으로 관객을 사로잡고 있다."
     },
     "mainColor": "#881144",
     "bgmAudioUrl": "https://assets.bdon.moe/ja/Cri/Sound/A_KiLLKiSS_short/A_KiLLKiSS_short.m4a",
@@ -122,25 +136,29 @@
         "zh-CN": "Doloris / 三角初华",
         "zh-TW": "Doloris / 三角初華",
         "ja": "ドロリス / 三角 初華",
-        "en": "Doloris / Uika Misumi"
+        "en": "Doloris / Uika Misumi",
+        "ko": "돌로리스 / 미스미 우이카"
       },
       "shortName": {
         "zh-CN": "初华",
         "zh-TW": "初華",
         "ja": "初華",
-        "en": "Uika"
+        "en": "Uika",
+        "ko": "우이카"
       },
       "voiceActor": {
         "zh-CN": "CV. 佐佐木李子",
         "zh-TW": "CV. 佐佐木李子",
         "ja": "CV. 佐々木 李子",
-        "en": "CV. Rico Sasaki"
+        "en": "CV. Rico Sasaki",
+        "ko": "CV. 사사키 리코"
       },
       "constellation": {
         "zh-CN": "巨蟹座",
         "zh-TW": "巨蟹座",
         "ja": "蟹座",
-        "en": "Cancer"
+        "en": "Cancer",
+        "ko": "게자리"
       },
       "birthday": {
         "month": 6,
@@ -160,25 +178,29 @@
         "zh-CN": "Mortis / 若叶睦",
         "zh-TW": "Mortis / 若葉睦",
         "ja": "モーティス / 若葉 睦",
-        "en": "Mortis / Mutsumi Wakaba"
+        "en": "Mortis / Mutsumi Wakaba",
+        "ko": "모르티스 / 와카바 무츠미"
       },
       "shortName": {
         "zh-CN": "睦",
         "zh-TW": "睦",
         "ja": "睦",
-        "en": "Mutsumi"
+        "en": "Mutsumi",
+        "ko": "무츠미"
       },
       "voiceActor": {
         "zh-CN": "CV. 渡濑结月",
         "zh-TW": "CV. 渡瀨結月",
         "ja": "CV. 渡瀬 結月",
-        "en": "CV. Yuzuki Watase"
+        "en": "CV. Yuzuki Watase",
+        "ko": "CV. 와타세 유즈키"
       },
       "constellation": {
         "zh-CN": "摩羯座",
         "zh-TW": "魔羯座",
         "ja": "山羊座",
-        "en": "Capricorn"
+        "en": "Capricorn",
+        "ko": "염소자리"
       },
       "birthday": {
         "month": 1,
@@ -198,25 +220,29 @@
         "zh-CN": "Timoris / 八幡海铃",
         "zh-TW": "Timoris / 八幡海鈴",
         "ja": "ティモリス / 八幡 海鈴",
-        "en": "Timoris / Umiri Yahata"
+        "en": "Timoris / Umiri Yahata",
+        "ko": "티모리스 / 야하타 우미리"
       },
       "shortName": {
         "zh-CN": "海铃",
         "zh-TW": "海鈴",
         "ja": "海鈴",
-        "en": "Umiri"
+        "en": "Umiri",
+        "ko": "우미리"
       },
       "voiceActor": {
         "zh-CN": "CV. 冈田梦以",
         "zh-TW": "CV. 岡田夢以",
         "ja": "CV. 岡田 夢以",
-        "en": "CV. Mei Okada"
+        "en": "CV. Mei Okada",
+        "ko": "CV. 오카다 메이"
       },
       "constellation": {
         "zh-CN": "白羊座",
         "zh-TW": "牡羊座",
         "ja": "牡羊座",
-        "en": "Aries"
+        "en": "Aries",
+        "ko": "양자리"
       },
       "birthday": {
         "month": 4,
@@ -236,25 +262,29 @@
         "zh-CN": "Amoris / 祐天寺若麦",
         "zh-TW": "Amoris / 祐天寺若麥",
         "ja": "アモーリス / 祐天寺 にゃむ",
-        "en": "Amoris / Nyamu Yūtenji"
+        "en": "Amoris / Nyamu Yūtenji",
+        "ko": "아모리스 / 유텐지 냐무"
       },
       "shortName": {
         "zh-CN": "若麦",
         "zh-TW": "若麥",
         "ja": "にゃむ",
-        "en": "Nyamu"
+        "en": "Nyamu",
+        "ko": "냐무"
       },
       "voiceActor": {
         "zh-CN": "CV. 米泽茜",
         "zh-TW": "CV. 米澤茜",
         "ja": "CV. 米澤 茜",
-        "en": "CV. Akane Yonezawa"
+        "en": "CV. Akane Yonezawa",
+        "ko": "CV. 요네자와 아카네"
       },
       "constellation": {
         "zh-CN": "双子座",
         "zh-TW": "雙子座",
         "ja": "双子座",
-        "en": "Gemini"
+        "en": "Gemini",
+        "ko": "쌍둥이자리"
       },
       "birthday": {
         "month": 6,
@@ -274,25 +304,29 @@
         "zh-CN": "Oblivionis / 丰川祥子",
         "zh-TW": "Oblivionis / 豐川祥子",
         "ja": "オブリビオニス / 豊川 祥子",
-        "en": "Oblivionis / Sakiko Togawa"
+        "en": "Oblivionis / Sakiko Togawa",
+        "ko": "오블리비오니스 / 토가와 사키코"
       },
       "shortName": {
         "zh-CN": "祥子",
         "zh-TW": "祥子",
         "ja": "祥子",
-        "en": "Sakiko"
+        "en": "Sakiko",
+        "ko": "사키코"
       },
       "voiceActor": {
         "zh-CN": "CV. 高尾奏音",
         "zh-TW": "CV. 高尾奏音",
         "ja": "CV. 高尾 奏音",
-        "en": "CV. Kanon Takao"
+        "en": "CV. Kanon Takao",
+        "ko": "CV. 타카오 카논"
       },
       "constellation": {
         "zh-CN": "水瓶座",
         "zh-TW": "水瓶座",
         "ja": "水瓶座",
-        "en": "Aquarius"
+        "en": "Aquarius",
+        "ko": "물병자리"
       },
       "birthday": {
         "month": 2,
@@ -316,7 +350,8 @@
         "zh-CN": "舞台演出服 (Story)",
         "zh-TW": "舞台演出服 (Story)",
         "ja": "ステージ衣装 (ADV)",
-        "en": "Stage Outfit (Story)"
+        "en": "Stage Outfit (Story)",
+        "ko": "무대 의상 (Story)"
       },
       "iconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
       "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
@@ -332,7 +367,8 @@
         "zh-CN": "日常服装 (Story)",
         "zh-TW": "日常服裝 (Story)",
         "ja": "私服 (ADV)",
-        "en": "Casual Outfit (Story)"
+        "en": "Casual Outfit (Story)",
+        "ko": "일상복 (Story)"
       },
       "iconUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_face_icon/character_face_icon.webp",
       "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_casual/character_casual.webp",
@@ -348,7 +384,8 @@
         "zh-CN": "常规服装",
         "zh-TW": "一般服裝",
         "ja": "通常衣装",
-        "en": "Default Costume"
+        "en": "Default Costume",
+        "ko": "일반 의상"
       },
       "iconUrl": "https://assets.bdon.moe/ja/Character/costume/6/icon_costume_default%20_01/icon_costume_default%20_01.webp",
       "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",
@@ -364,7 +401,8 @@
         "zh-CN": "常规服装",
         "zh-TW": "一般服裝",
         "ja": "通常衣装",
-        "en": "Default Costume"
+        "en": "Default Costume",
+        "ko": "일반 의상"
       },
       "iconUrl": "https://assets.bdon.moe/ja/Character/costume/6/icon_costume_default%20_01/icon_costume_default%20_01.webp",
       "spriteUrl": "https://assets.bdon.moe/ja/Character/Image/6/character_sprite/character_sprite.webp",

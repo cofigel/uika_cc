@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { formatMessage } from '../../i18n/messages';
 import { moenotesExtras, moenotesProfile, pickI18n } from '../../data/moenotes';
 import { useVoicePlayer } from '../../hooks/useVoicePlayer';
 import { loadStoryScript, type LoadedStoryScript } from '../../utils/storyReader';
@@ -18,7 +19,8 @@ interface ActiveStoryTarget {
 }
 
 export const GameStoriesPanel: React.FC = () => {
-  const { lang } = useApp();
+  const { lang, t } = useApp();
+  const sMsg = t.game.stories;
   const player = useVoicePlayer();
   const [tab, setTab] = useState<StoryTab>('chapters');
   const [activeChapterId, setActiveChapterId] = useState<number>(moenotesExtras.storyChapters[0]?.id ?? 2);
@@ -109,28 +111,13 @@ export const GameStoriesPanel: React.FC = () => {
           [
             [
               'chapters',
-              lang === 'ja'
-                ? `本編・イベント章 (${moenotesExtras.storyChapters.length}章 / ${moenotesExtras.storyChapters.reduce((n, c) => n + c.episodes.length, 0)}話)`
-                : lang === 'en'
-                ? `Main & Event (${moenotesExtras.storyChapters.length} Ch / ${moenotesExtras.storyChapters.reduce((n, c) => n + c.episodes.length, 0)} Eps)`
-                : `主线与活动章节 (${moenotesExtras.storyChapters.length} 章 · ${moenotesExtras.storyChapters.reduce((n, c) => n + c.episodes.length, 0)} 话)`,
+              formatMessage(sMsg.subChapters, {
+                chapters: moenotesExtras.storyChapters.length,
+                episodes: moenotesExtras.storyChapters.reduce((n, c) => n + c.episodes.length, 0),
+              }),
             ],
-            [
-              'friendship',
-              lang === 'ja'
-                ? `初華の絆ストーリー (${moenotesExtras.friendshipEpisodes.length}話)`
-                : lang === 'en'
-                ? `Bond Stories (${moenotesExtras.friendshipEpisodes.length})`
-                : `初华羁绊剧情 (${moenotesExtras.friendshipEpisodes.length} 话)`,
-            ],
-            [
-              'other',
-              lang === 'ja'
-                ? `エリア・ライブ後会話 (${moenotesExtras.otherStories.length})`
-                : lang === 'en'
-                ? `Area & Live Talks (${moenotesExtras.otherStories.length})`
-                : `街角区域与演出对话 (${moenotesExtras.otherStories.length})`,
-            ],
+            ['friendship', formatMessage(sMsg.subFriendship, { count: moenotesExtras.friendshipEpisodes.length })],
+            ['other', formatMessage(sMsg.subOther, { count: moenotesExtras.otherStories.length })],
           ] as [StoryTab, string][]
         ).map(([key, label]) => (
           <button
@@ -182,7 +169,7 @@ export const GameStoriesPanel: React.FC = () => {
                         {ch.category === 'event' ? 'Event Story' : 'Main Story'} · Chapter #{ch.id}
                       </span>
                       <span className="text-[11px]" style={{ color: 'var(--uika-text-muted)' }}>
-                        {ch.episodes.length} {lang === 'ja' ? '話' : lang === 'en' ? 'eps' : '话'} · {ch.startAt.split(' ')[0]}
+                        {ch.episodes.length} {sMsg.epsUnit} · {ch.startAt.split(' ')[0]}
                       </span>
                     </div>
                     <h3 className="mt-1 text-base font-bold" style={{ color: 'var(--uika-text)' }}>
@@ -203,8 +190,7 @@ export const GameStoriesPanel: React.FC = () => {
             <div className="uika-surface p-5">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-base font-bold" style={{ color: 'var(--uika-text)' }}>
-                  {pickI18n(activeChapter.name, lang)} · {activeChapter.episodes.length}{' '}
-                  {lang === 'ja' ? '話（クリックで台本・音声再生）' : lang === 'en' ? 'Episodes (Click to read & listen)' : '话目录（点击阅读有声剧本）'}
+                  {pickI18n(activeChapter.name, lang)} · {activeChapter.episodes.length} {sMsg.chapterEpsHint}
                 </h3>
               </div>
 
@@ -259,7 +245,7 @@ export const GameStoriesPanel: React.FC = () => {
                       <div className="mt-3 flex items-center justify-between text-[11px]" style={{ color: 'var(--uika-accent-strong)' }}>
                         <span className="inline-flex items-center gap-1 font-semibold">
                           <IconBook size={12} />
-                          {lang === 'ja' ? '台本・ボイスを開く' : lang === 'en' ? 'Read Voiced Script' : '阅读有声剧本'}
+                          {sMsg.readVoicedScript}
                         </span>
                         <span className="font-mono" style={{ color: 'var(--uika-text-muted)' }}>
                           ADV #{ep.advId}
@@ -322,11 +308,7 @@ export const GameStoriesPanel: React.FC = () => {
                     {pickI18n(ep.partner.name, lang)} · Ep.{ep.episodeNumber}
                   </div>
                   <div className="mt-0.5 text-[11px]" style={{ color: 'var(--uika-text-muted)' }}>
-                    {lang === 'ja'
-                      ? `解放：絆ランク ${ep.unlockLevel} · クリックで再生`
-                      : lang === 'en'
-                      ? `Friendship Lv.${ep.unlockLevel} · Click to read`
-                      : `解锁等级 ${ep.unlockLevel} · 点击阅读有声对话`}
+                    {formatMessage(sMsg.friendshipUnlockHint, { level: ep.unlockLevel })}
                   </div>
                 </div>
               </div>
@@ -341,22 +323,13 @@ export const GameStoriesPanel: React.FC = () => {
           <div className="flex flex-wrap gap-2">
             {(
               [
-                ['all', lang === 'ja' ? `すべて (${moenotesExtras.otherStories.length})` : lang === 'en' ? `All (${moenotesExtras.otherStories.length})` : `全部短篇对话 (${moenotesExtras.otherStories.length})`],
-                [
-                  'spot',
-                  lang === 'ja'
-                    ? `エリア会話 (${moenotesExtras.otherStories.filter((s) => s.kind === 'spot').length})`
-                    : lang === 'en'
-                    ? `Area Spot Talks (${moenotesExtras.otherStories.filter((s) => s.kind === 'spot').length})`
-                    : `街角区域点触对话 (${moenotesExtras.otherStories.filter((s) => s.kind === 'spot').length})`,
-                ],
+                ['all', formatMessage(sMsg.otherAll, { count: moenotesExtras.otherStories.length })],
+                ['spot', formatMessage(sMsg.otherSpot, { count: moenotesExtras.otherStories.filter((s) => s.kind === 'spot').length })],
                 [
                   'live_result',
-                  lang === 'ja'
-                    ? `ライブ終了後会話 (${moenotesExtras.otherStories.filter((s) => s.kind === 'live_result').length})`
-                    : lang === 'en'
-                    ? `After-Live Talks (${moenotesExtras.otherStories.filter((s) => s.kind === 'live_result').length})`
-                    : `演出结束双人对话 (${moenotesExtras.otherStories.filter((s) => s.kind === 'live_result').length})`,
+                  formatMessage(sMsg.otherLiveResult, {
+                    count: moenotesExtras.otherStories.filter((s) => s.kind === 'live_result').length,
+                  }),
                 ],
               ] as const
             ).map(([k, lbl]) => (
@@ -462,8 +435,8 @@ export const GameStoriesPanel: React.FC = () => {
 
                 {(
                   [
-                    ['log', lang === 'ja' ? '全文ログ表示' : lang === 'en' ? 'Full Script Log' : '全剧本台词模式'],
-                    ['vn', lang === 'ja' ? '劇場ノベル表示' : lang === 'en' ? 'VN Stage Mode' : '剧场背景演出模式'],
+                    ['log', sMsg.modeLog],
+                    ['vn', sMsg.modeVn],
                   ] as const
                 ).map(([m, lbl]) => (
                   <button
@@ -485,11 +458,7 @@ export const GameStoriesPanel: React.FC = () => {
 
             {scriptLoading && (
               <div className="py-12 text-center text-sm" style={{ color: 'var(--uika-text-muted)' }}>
-                {lang === 'ja'
-                  ? 'Our Notes 公式スクリプト・音声データを読み込み中...'
-                  : lang === 'en'
-                  ? 'Loading official Our Notes script, stage backgrounds & voice cues...'
-                  : '正在从 Our Notes 资源库实时加载官方剧本、舞台场景与原声语音...'}
+                {sMsg.loadingScript}
               </div>
             )}
 
@@ -611,7 +580,7 @@ export const GameStoriesPanel: React.FC = () => {
                     style={{ borderColor: 'var(--uika-border)', color: 'var(--uika-text)' }}
                   >
                     <IconArrowLeft size={13} />
-                    {lang === 'ja' ? '前の台詞' : lang === 'en' ? 'Previous' : '上一句'}
+                    {sMsg.prevLine}
                   </button>
 
                   {currentVnStep.voiceUrl && (
@@ -622,7 +591,7 @@ export const GameStoriesPanel: React.FC = () => {
                       style={{ backgroundColor: 'var(--uika-accent)', color: '#0c0914' }}
                     >
                       {player.playingId === `vn-voice-${currentVnStep.index}` ? <IconStop size={13} /> : <IconVolume size={14} />}
-                      {lang === 'ja' ? 'ボイス再生' : lang === 'en' ? 'Play Voice' : '播放本句语音'}
+                      {sMsg.playLineVoice}
                     </button>
                   )}
 
@@ -633,7 +602,7 @@ export const GameStoriesPanel: React.FC = () => {
                     className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold disabled:opacity-40"
                     style={{ borderColor: 'var(--uika-border)', color: 'var(--uika-text)' }}
                   >
-                    {lang === 'ja' ? '次の台詞' : lang === 'en' ? 'Next' : '下一句'}
+                    {sMsg.nextLine}
                     <IconArrowRight size={13} />
                   </button>
                 </div>

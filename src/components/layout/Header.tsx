@@ -1,16 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
-import type { Lang } from '../../data/types';
+import { LANG_OPTIONS } from '../../i18n/messages';
 import { IconClose, IconCrest, IconGlobe, IconMenu, IconMoon, IconSearch, IconSun } from '../shared/Icons';
 import { GothicSelect } from '../shared/GothicSelect';
-
-const LANG_OPTIONS: { value: Lang; label: string }[] = [
-  { value: 'zh-CN', label: '简体中文' },
-  { value: 'zh-TW', label: '繁體中文' },
-  { value: 'ja', label: '日本語' },
-  { value: 'en', label: 'English' },
-];
 
 export const Header: React.FC = () => {
   const { t, lang, setLang, persona, uiPersona, togglePersona, setSearchOpen } = useApp();

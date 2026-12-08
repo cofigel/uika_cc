@@ -17,6 +17,7 @@ const DATA_SRC = path.join(ROOT, 'data_source', 'moenotes-masterdata');
 const JP_DIR = path.join(DATA_SRC, 'jp');
 const HK_DIR = path.join(DATA_SRC, 'hk-tw-mo');
 const EN_DIR = path.join(DATA_SRC, 'en');
+const KR_DIR = path.join(DATA_SRC, 'kr');
 const OUT_DIR = path.join(ROOT, 'src', 'data');
 
 const UIKA_ID = 6;
@@ -57,10 +58,11 @@ function assetWebpUrl(assetPath, lang = 'ja', region = '') {
   return releaseFileUrl(clean, `${last}.webp`, lang, region);
 }
 
-// Merge 4-language MasterText across hk-tw-mo + en + jp
+// Merge 5-language MasterText across hk-tw-mo + en + kr + jp
 const jpTexts = new Map(readTable(JP_DIR, 'MasterText.json').map((r) => [r._id, r]));
 const hkTexts = new Map(readTable(HK_DIR, 'MasterText.json').map((r) => [r._id, r]));
 const enTexts = new Map(readTable(EN_DIR, 'MasterText.json').map((r) => [r._id, r]));
+const krTexts = new Map(readTable(KR_DIR, 'MasterText.json').map((r) => [r._id, r]));
 
 function cleanStr(s) {
   if (typeof s !== 'string') return '';
@@ -71,16 +73,18 @@ function cleanStr(s) {
 }
 
 function getI18n(textId, raw = false) {
-  if (!textId) return { 'zh-CN': '', 'zh-TW': '', ja: '', en: '' };
+  if (!textId) return { 'zh-CN': '', 'zh-TW': '', ja: '', en: '', ko: '' };
   const hk = hkTexts.get(textId);
   const jp = jpTexts.get(textId);
   const enRow = enTexts.get(textId);
+  const kr = krTexts.get(textId);
   const norm = raw ? (v) => (typeof v === 'string' ? v.replace(/\u00a0/g, ' ').trim() : '') : cleanStr;
-  const ja = norm(jp?._japanese || hk?._japanese || enRow?._japanese || '');
-  const zhCN = norm(hk?._simplifiedChinese || jp?._simplifiedChinese || enRow?._simplifiedChinese || ja);
+  const ja = norm(jp?._japanese || hk?._japanese || enRow?._japanese || kr?._japanese || '');
+  const zhCN = norm(hk?._simplifiedChinese || jp?._simplifiedChinese || enRow?._simplifiedChinese || kr?._simplifiedChinese || ja);
   const zhTW = norm(hk?._traditionalChinese || jp?._traditionalChinese || zhCN || ja);
-  const en = norm(enRow?._english || hk?._english || jp?._english || ja);
-  return { 'zh-CN': zhCN, 'zh-TW': zhTW, ja, en };
+  const en = norm(enRow?._english || hk?._english || jp?._english || kr?._english || ja);
+  const ko = norm(kr?._korean || hk?._korean || jp?._korean || enRow?._korean || en || ja);
+  return { 'zh-CN': zhCN, 'zh-TW': zhTW, ja, en, ko };
 }
 
 // Sound lookup
@@ -113,8 +117,8 @@ function charSummary(charId) {
     const fallback = `#${charId}`;
     return {
       id: charId,
-      name: { 'zh-CN': fallback, 'zh-TW': fallback, ja: fallback, en: fallback },
-      shortName: { 'zh-CN': fallback, 'zh-TW': fallback, ja: fallback, en: fallback },
+      name: { 'zh-CN': fallback, 'zh-TW': fallback, ja: fallback, en: fallback, ko: fallback },
+      shortName: { 'zh-CN': fallback, 'zh-TW': fallback, ja: fallback, en: fallback, ko: fallback },
       color: '#bb9955',
       faceIconUrl: '',
       thumbnailUrl: '',
@@ -186,6 +190,7 @@ const costumes = readTable(JP_DIR, 'MasterCharacterCostume.json')
             'zh-TW': c._id === 6001 ? '舞台演出服 (Story)' : c._id === 6002 ? '日常服裝 (Story)' : '舞台演出服 (3D/Live2D)',
             ja: c._id === 6001 ? 'ステージ衣装 (ADV)' : c._id === 6002 ? '私服 (ADV)' : 'ライブ衣装 (Live2D)',
             en: c._id === 6001 ? 'Stage Outfit (Story)' : c._id === 6002 ? 'Casual Outfit (Story)' : 'Stage Outfit (Live)',
+            ko: c._id === 6001 ? '무대 의상 (Story)' : c._id === 6002 ? '일상복 (Story)' : '라이브 의상 (Live2D)',
           },
       iconUrl: grp?._iconPath ? assetWebpUrl(grp._iconPath) : assetWebpUrl(`Character/Image/${UIKA_ID}/character_face_icon`),
       spriteUrl:
@@ -254,35 +259,35 @@ const CARD_TYPE_MAP = {
     uiColor: 'Red',
     color: '#e14b62',
     iconUrl: `${UI_ASSET_HOST}/CardType-Red.png`,
-    label: { 'zh-CN': '红宝石', 'zh-TW': '紅寶石', ja: 'ルビー', en: 'Ruby' },
+    label: { 'zh-CN': '红宝石', 'zh-TW': '紅寶石', ja: 'ルビー', en: 'Ruby', ko: '루비' },
   },
   2: {
     code: 'Sapphire',
     uiColor: 'Blue',
     color: '#4589e6',
     iconUrl: `${UI_ASSET_HOST}/CardType-Blue.png`,
-    label: { 'zh-CN': '蓝宝石', 'zh-TW': '藍寶石', ja: 'サファイア', en: 'Sapphire' },
+    label: { 'zh-CN': '蓝宝石', 'zh-TW': '藍寶石', ja: 'サファイア', en: 'Sapphire', ko: '사파이어' },
   },
   3: {
     code: 'Jade',
     uiColor: 'Green',
     color: '#38b27c',
     iconUrl: `${UI_ASSET_HOST}/CardType-Green.png`,
-    label: { 'zh-CN': '翡翠', 'zh-TW': '翡翠', ja: 'ジェイド', en: 'Jade' },
+    label: { 'zh-CN': '翡翠', 'zh-TW': '翡翠', ja: 'ジェイド', en: 'Jade', ko: '제이드' },
   },
   4: {
     code: 'Amber',
     uiColor: 'Yellow',
     color: '#e6a23c',
     iconUrl: `${UI_ASSET_HOST}/CardType-Yellow.png`,
-    label: { 'zh-CN': '琥珀', 'zh-TW': '琥珀', ja: 'アンバー', en: 'Amber' },
+    label: { 'zh-CN': '琥珀', 'zh-TW': '琥珀', ja: 'アンバー', en: 'Amber', ko: '앰버' },
   },
   5: {
     code: 'Purple',
     uiColor: 'Purple',
     color: '#8b6ad6',
     iconUrl: `${UI_ASSET_HOST}/CardType-Purple.png`,
-    label: { 'zh-CN': '紫水晶', 'zh-TW': '紫水晶', ja: 'パープル', en: 'Purple' },
+    label: { 'zh-CN': '紫水晶', 'zh-TW': '紫水晶', ja: 'パープル', en: 'Purple', ko: '퍼플' },
   },
 };
 
@@ -386,6 +391,7 @@ function resolveSkill(map, effectTable, idField, id) {
     'zh-TW': formatSkillTemplate(rawDesc['zh-TW'], effects),
     ja: formatSkillTemplate(rawDesc.ja, effects),
     en: formatSkillTemplate(rawDesc.en, effects),
+    ko: formatSkillTemplate(rawDesc.ko, effects),
   };
   return {
     id,
@@ -601,6 +607,7 @@ const bandItems = readTable(JP_DIR, 'MasterBandItem.json')
         'zh-TW': fill(rawDesc['zh-TW'], maxPct),
         ja: fill(rawDesc.ja, maxPct),
         en: fill(rawDesc.en, maxPct),
+        ko: fill(rawDesc.ko, maxPct),
       },
       imageUrl: releaseFileUrl(`Band/${b._bandId}/BandItem/${b._id}/band_item`, 'band_item.webp', 'ja'),
     };
@@ -643,24 +650,24 @@ const gameItems = allItemsRaw
 // 3. All 8 Official Voice Tables (including MasterTalk Live2D Home Voices)
 // =========================================================================
 const CHAR_VOICE_TYPE_LABELS = {
-  0: { 'zh-CN': '等级提升', 'zh-TW': '等級提升', ja: 'レベルアップ', en: 'Level Up' },
-  1: { 'zh-CN': '觉醒/突破', 'zh-TW': '覺醒/突破', ja: '覚醒・ランクアップ', en: 'Awakening / Rank Up' },
-  2: { 'zh-CN': '技能提升', 'zh-TW': '技能提升', ja: 'スキルアップ', en: 'Skill Up' },
-  3: { 'zh-CN': '演出通关', 'zh-TW': '演出通關', ja: 'ライブクリア', en: 'Live Clear' },
-  4: { 'zh-CN': '高分评价', 'zh-TW': '高分評價', ja: 'ライブ評価・良', en: 'High Score Clear' },
-  5: { 'zh-CN': '大成功 / 全连', 'zh-TW': '大成功 / 全連', ja: '大成功・フルコンボ', en: 'Great Success / FC' },
-  6: { 'zh-CN': '演出失败', 'zh-TW': '演出失敗', ja: 'ライブ失敗', en: 'Live Failed' },
-  7: { 'zh-CN': '主页问候', 'zh-TW': '主頁問候', ja: 'ホーム挨拶', en: 'Home Greeting' },
-  8: { 'zh-CN': '特别语音', 'zh-TW': '特別語音', ja: 'スペシャルボイス', en: 'Special Voice' },
-  9: { 'zh-CN': '生日语音', 'zh-TW': '生日語音', ja: '誕生日ボイス', en: 'Birthday Voice' },
-  10: { 'zh-CN': '角色羁绊', 'zh-TW': '角色羈絆', ja: 'キャラクターランク', en: 'Character Rank' },
+  0: { 'zh-CN': '等级提升', 'zh-TW': '等級提升', ja: 'レベルアップ', en: 'Level Up', ko: '레벨 업' },
+  1: { 'zh-CN': '觉醒/突破', 'zh-TW': '覺醒/突破', ja: '覚醒・ランクアップ', en: 'Awakening / Rank Up', ko: '각성 / 랭크 업' },
+  2: { 'zh-CN': '技能提升', 'zh-TW': '技能提升', ja: 'スキルアップ', en: 'Skill Up', ko: '스킬 업' },
+  3: { 'zh-CN': '演出通关', 'zh-TW': '演出通關', ja: 'ライブクリア', en: 'Live Clear', ko: '라이브 클리어' },
+  4: { 'zh-CN': '高分评价', 'zh-TW': '高分評價', ja: 'ライブ評価・良', en: 'High Score Clear', ko: '라이브 평가·양호' },
+  5: { 'zh-CN': '大成功 / 全连', 'zh-TW': '大成功 / 全連', ja: '大成功・フルコンボ', en: 'Great Success / FC', ko: '대성공 / 풀 콤보' },
+  6: { 'zh-CN': '演出失败', 'zh-TW': '演出失敗', ja: 'ライブ失敗', en: 'Live Failed', ko: '라이브 실패' },
+  7: { 'zh-CN': '主页问候', 'zh-TW': '主頁問候', ja: 'ホーム挨拶', en: 'Home Greeting', ko: '홈 인사' },
+  8: { 'zh-CN': '特别语音', 'zh-TW': '特別語音', ja: 'スペシャルボイス', en: 'Special Voice', ko: '스페셜 보이스' },
+  9: { 'zh-CN': '生日语音', 'zh-TW': '生日語音', ja: '誕生日ボイス', en: 'Birthday Voice', ko: '생일 보이스' },
+  10: { 'zh-CN': '角色羁绊', 'zh-TW': '角色羈絆', ja: 'キャラクターランク', en: 'Character Rank', ko: '캐릭터 랭크' },
 };
 
 const TALK_CATEGORY_LABELS = {
-  0: { 'zh-CN': '主页日常交谈', 'zh-TW': '主頁日常交談', ja: 'ホーム通常会話', en: 'Home Talk' },
-  1: { 'zh-CN': '时段问候', 'zh-TW': '時段問候', ja: '時間帯挨拶', en: 'Time Greeting' },
-  2: { 'zh-CN': '季节限定语音', 'zh-TW': '季節限定語音', ja: '季節限定トーク', en: 'Seasonal Talk' },
-  3: { 'zh-CN': '生日祝福语音', 'zh-TW': '生日祝福語音', ja: '誕生日トーク', en: 'Birthday Talk' },
+  0: { 'zh-CN': '主页日常交谈', 'zh-TW': '主頁日常交談', ja: 'ホーム通常会話', en: 'Home Talk', ko: '홈 일상 대화' },
+  1: { 'zh-CN': '时段问候', 'zh-TW': '時段問候', ja: '時間帯挨拶', en: 'Time Greeting', ko: '시간대 인사' },
+  2: { 'zh-CN': '季节限定语音', 'zh-TW': '季節限定語音', ja: '季節限定トーク', en: 'Seasonal Talk', ko: '시즌 한정 토크' },
+  3: { 'zh-CN': '生日祝福语音', 'zh-TW': '生日祝福語音', ja: '誕生日トーク', en: 'Birthday Talk', ko: '생일 축하 토크' },
 };
 
 const voices = [];
@@ -676,6 +683,7 @@ for (const v of readTable(JP_DIR, 'MasterCharacterVoice.json').filter((r) => r._
       'zh-TW': `角色語音 #${v._type}`,
       ja: `ボイス #${v._type}`,
       en: `Voice #${v._type}`,
+      ko: `보이스 #${v._type}`,
     },
     text: getI18n(v._textId),
     audioUrl: audio?.audioUrl || '',
@@ -701,12 +709,14 @@ for (const t of readTable(JP_DIR, 'MasterTalk.json').filter(
           'zh-TW': `初華生日祝賀 · ${speaker.shortName['zh-TW']}`,
           ja: `初華誕生日祝い · ${speaker.shortName.ja}`,
           en: `For Uika's Birthday · ${speaker.shortName.en}`,
+          ko: `우이카 생일 축하 · ${speaker.shortName.ko}`,
         }
       : {
           'zh-CN': `${baseLbl['zh-CN']}${seasonSuffix}`,
           'zh-TW': `${baseLbl['zh-TW']}${seasonSuffix}`,
           ja: `${baseLbl.ja}${seasonSuffix}`,
           en: `${baseLbl.en}${seasonSuffix}`,
+          ko: `${baseLbl.ko}${seasonSuffix}`,
         },
     text: getI18n(t._textId),
     audioUrl: audio?.audioUrl || '',
@@ -729,6 +739,7 @@ for (const c of memberCards) {
         'zh-TW': `抽卡獲得 · ${c.subtitle['zh-TW']}`,
         ja: `ガチャ獲得 · ${c.subtitle.ja}`,
         en: `Gacha · ${c.subtitle.en}`,
+        ko: `가챠 획득 · ${c.subtitle.ko}`,
       },
       text: c.gachaVoice.text,
       audioUrl: c.gachaVoice.audioUrl,
@@ -751,6 +762,7 @@ for (const v of readTable(JP_DIR, 'MasterLiveCharacter.json').filter((r) => r._c
         'zh-TW': '演出技能發動',
         ja: 'ライブスキル発動',
         en: 'Live Skill Activation',
+        ko: '라이브 스킬 발동',
       },
       text: getI18n(v._liveSkillVoiceTextID),
       audioUrl: audio?.audioUrl || '',
@@ -772,8 +784,9 @@ for (const v of readTable(JP_DIR, 'MasterLiveStartCharacterVoice.json').filter((
           'zh-TW': `開場語音 (角色等級 ${v._unlockCharacterRank})`,
           ja: `ライブ開始 (Rank ${v._unlockCharacterRank})`,
           en: `Live Start (Rank ${v._unlockCharacterRank})`,
+          ko: `라이브 시작 (Rank ${v._unlockCharacterRank})`,
         }
-      : { 'zh-CN': '开场语音 (初始)', 'zh-TW': '開場語音 (初始)', ja: 'ライブ開始 (初期)', en: 'Live Start (Default)' },
+      : { 'zh-CN': '开场语音 (初始)', 'zh-TW': '開場語音 (初始)', ja: 'ライブ開始 (初期)', en: 'Live Start (Default)', ko: '라이브 시작 (기본)' },
     unlockRank: v._unlockCharacterRank || 0,
     text: getI18n(v._voiceTextId),
     audioUrl: audio?.audioUrl || '',
@@ -793,6 +806,7 @@ for (const v of readTable(JP_DIR, 'MasterLiveGekisouVoice.json').filter((r) => r
       'zh-TW': `激奏演出 #${v._gekisouVoiceType + 1}`,
       ja: `撃奏ボイス #${v._gekisouVoiceType + 1}`,
       en: `Gekisou Voice #${v._gekisouVoiceType + 1}`,
+      ko: `격주 보이스 #${v._gekisouVoiceType + 1}`,
     },
     text: getI18n(v._voiceTextID),
     audioUrl: audio?.audioUrl || '',
@@ -812,6 +826,7 @@ for (const v of readTable(JP_DIR, 'MasterLiveDialogueCommon.json').filter((r) =>
       'zh-TW': `連擊互動 #${v._dialogueCallType}`,
       ja: `コンボ掛け合い #${v._dialogueCallType}`,
       en: `Combo Call #${v._dialogueCallType}`,
+      ko: `콤보 대화 #${v._dialogueCallType}`,
     },
     text: getI18n(v._comboVoiceTextID),
     audioUrl: audio?.audioUrl || '',
@@ -843,6 +858,7 @@ for (const v of readTable(JP_DIR, 'MasterLiveDialogueFixedPair.json').filter(
       'zh-TW': `雙人互動 · ${partner.name['zh-TW']}`,
       ja: `ペア掛け合い · ${partner.name.ja}`,
       en: `Pair Dialogue · ${partner.name.en}`,
+      ko: `페어 대화 · ${partner.name.ko}`,
     },
     text: getI18n(uikaTextId),
     audioUrl: uikaAudio?.audioUrl || '',
@@ -959,12 +975,14 @@ const bandBackgrounds = [
       'zh-TW': 'Ave Mujica 樂團空間背景',
       ja: 'Ave Mujica ルーム背景',
       en: 'Ave Mujica Band Room',
+      ko: 'Ave Mujica 밴드 룸 배경',
     },
     description: {
       'zh-CN': 'Our Notes 游戏内 Ave Mujica 专属房间场景背景 (Band/2/band_room_background)',
       'zh-TW': 'Our Notes 遊戲內 Ave Mujica 專屬房間場景背景',
       ja: 'ゲーム内 Ave Mujica 専用ルーム背景',
       en: 'Official Ave Mujica band room scene in Our Notes',
+      ko: 'Our Notes 인게임 Ave Mujica 전용 밴드 룸 배경',
     },
     imageUrl: assetWebpUrl(`Band/${MUJICA_BAND_ID}/band_room_background`),
     thumbnailUrl: assetWebpUrl(`Band/${MUJICA_BAND_ID}/band_room_background`),
@@ -977,12 +995,14 @@ const bandBackgrounds = [
       'zh-TW': 'Ave Mujica 演出舞台背景',
       ja: 'Ave Mujica ステージ背景',
       en: 'Ave Mujica Live Stage',
+      ko: 'Ave Mujica 라이브 스테이지 배경',
     },
     description: {
       'zh-CN': 'Our Notes 游戏内 Ave Mujica 专属假面舞会舞台背景 (Band/2/band_stage_background)',
       'zh-TW': 'Our Notes 遊戲內 Ave Mujica 專屬假面舞會舞台背景',
       ja: 'ゲーム内 Ave Mujica 専用ステージ背景',
       en: 'Official Ave Mujica masquerade stage scene in Our Notes',
+      ko: 'Our Notes 인게임 Ave Mujica 전용 가면무도회 스테이지 배경',
     },
     imageUrl: assetWebpUrl(`Band/${MUJICA_BAND_ID}/band_stage_background`),
     thumbnailUrl: assetWebpUrl(`Band/${MUJICA_BAND_ID}/band_stage_background`),
@@ -995,12 +1015,14 @@ const bandBackgrounds = [
       'zh-TW': 'Ave Mujica 錄音練習室背景',
       ja: 'Ave Mujica スタジオ背景',
       en: 'Ave Mujica Studio',
+      ko: 'Ave Mujica 스튜디오 배경',
     },
     description: {
       'zh-CN': 'Our Notes 游戏内 Ave Mujica 专属排练室背景 (Band/2/band_studio_background)',
       'zh-TW': 'Our Notes 遊戲內 Ave Mujica 專屬排練室背景',
       ja: 'ゲーム内 Ave Mujica 専用スタジオ背景',
       en: 'Official Ave Mujica studio rehearsal background in Our Notes',
+      ko: 'Our Notes 인게임 Ave Mujica 전용 리허설 스튜디오 배경',
     },
     imageUrl: assetWebpUrl(`Band/${MUJICA_BAND_ID}/band_studio_background`),
     thumbnailUrl: assetWebpUrl(`Band/${MUJICA_BAND_ID}/band_studio_background`),
@@ -1095,7 +1117,7 @@ const homeSpotTalks = readTable(JP_DIR, 'MasterStoryHomeSpotTapTalkEpisode.json'
   .map((ep) => {
     const adv = advMap.get(ep._advId);
     const spot = homeSpotMap.get(ep._spotId);
-    const spotName = spot?._nameTextId ? getI18n(spot._nameTextId) : { 'zh-CN': '街角区域', 'zh-TW': '街角區域', ja: 'エリア会話', en: 'Area Spot' };
+    const spotName = spot?._nameTextId ? getI18n(spot._nameTextId) : { 'zh-CN': '街角区域', 'zh-TW': '街角區域', ja: 'エリア会話', en: 'Area Spot', ko: '에어리어 대화' };
     return {
       id: `spot-${ep._id}`,
       kind: 'spot',
@@ -1127,12 +1149,14 @@ const liveResultTalks = readTable(JP_DIR, 'MasterStoryLiveResultEpisode.json')
             'zh-TW': `演出結束對話 · ${chars.map((c) => c.shortName['zh-TW']).join(' & ')}`,
             ja: `ライブ終了後会話 · ${chars.map((c) => c.shortName.ja).join(' & ')}`,
             en: `After-Live Talk · ${chars.map((c) => c.shortName.en).join(' & ')}`,
+            ko: `라이브 종료 대화 · ${chars.map((c) => c.shortName.ko).join(' & ')}`,
           },
       subLabel: {
         'zh-CN': '演出结束互动',
         'zh-TW': '演出結束互動',
         ja: 'ライブ後掛け合い',
         en: 'After-Live Talk',
+        ko: '라이브 종료 대화',
       },
       characters: chars,
     };

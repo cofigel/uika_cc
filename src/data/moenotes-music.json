@@ -6,25 +6,29 @@
       "zh-CN": "Ave Mujica",
       "zh-TW": "Ave Mujica",
       "ja": "Ave Mujica",
-      "en": "Ave Mujica"
+      "en": "Ave Mujica",
+      "ko": "Ave Mujica"
     },
     "lyricist": {
       "zh-CN": "上松範康（Elements Garden）、織田あすか（Elements Garden）",
       "zh-TW": "上松範康（Elements Garden）、織田あすか（Elements Garden）",
       "ja": "上松範康（Elements Garden）、織田あすか（Elements Garden）",
-      "en": "Noriyasu Agematsu (Elements Garden), Asuka Oda (Elements Garden)"
+      "en": "Noriyasu Agematsu (Elements Garden), Asuka Oda (Elements Garden)",
+      "ko": "아게마츠 노리야스 (Elements Garden), 오다 아스카 (Elements Garden)"
     },
     "composer": {
       "zh-CN": "上松範康（Elements Garden）",
       "zh-TW": "上松範康（Elements Garden）",
       "ja": "上松範康（Elements Garden）",
-      "en": "Noriyasu Agematsu (Elements Garden)"
+      "en": "Noriyasu Agematsu (Elements Garden)",
+      "ko": "아게마츠 노리야스 (Elements Garden)"
     },
     "arranger": {
       "zh-CN": "藤間仁（Elements Garden）",
       "zh-TW": "藤間仁（Elements Garden）",
       "ja": "藤間仁（Elements Garden）",
-      "en": "Hitoshi Fujima (Elements Garden)"
+      "en": "Hitoshi Fujima (Elements Garden)",
+      "ko": "후지마 히토시 (Elements Garden)"
     },
     "vocals": [
       {
@@ -34,25 +38,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -98,25 +106,29 @@
       "zh-CN": "KiLLKiSS",
       "zh-TW": "KiLLKiSS",
       "ja": "KiLLKiSS",
-      "en": "KiLLKiSS"
+      "en": "KiLLKiSS",
+      "ko": "KiLLKiSS"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "長谷川大介(SUPA LOVE)、Diggy-MO’",
       "zh-TW": "長谷川大介(SUPA LOVE)、Diggy-MO’",
       "ja": "長谷川大介(SUPA LOVE)、Diggy-MO’",
-      "en": "Daisuke Hasegawa (SUPA LOVE), Diggy-MO’"
+      "en": "Daisuke Hasegawa (SUPA LOVE), Diggy-MO’",
+      "ko": "하세가와 다이스케(SUPA LOVE), Diggy-MO’"
     },
     "arranger": {
       "zh-CN": "長谷川大介(SUPA LOVE)",
       "zh-TW": "長谷川大介(SUPA LOVE)",
       "ja": "長谷川大介(SUPA LOVE)",
-      "en": "Daisuke Hasegawa (SUPA LOVE)"
+      "en": "Daisuke Hasegawa (SUPA LOVE)",
+      "ko": "하세가와 다이스케(SUPA LOVE)"
     },
     "vocals": [
       {
@@ -126,25 +138,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -190,25 +206,29 @@
       "zh-CN": "Imprisoned XII",
       "zh-TW": "Imprisoned XII",
       "ja": "Imprisoned XII",
-      "en": "Imprisoned XII"
+      "en": "Imprisoned XII",
+      "ko": "Imprisoned XII"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "松坂康司(SUPA LOVE)、Diggy-MO’",
       "zh-TW": "松坂康司(SUPA LOVE)、Diggy-MO’",
       "ja": "松坂康司(SUPA LOVE)、Diggy-MO’",
-      "en": "Koji Matsuzaka (SUPA LOVE), Diggy-MO’"
+      "en": "Koji Matsuzaka (SUPA LOVE), Diggy-MO’",
+      "ko": "마츠자카 코지(SUPA LOVE), Diggy-MO’"
     },
     "arranger": {
       "zh-CN": "松坂康司(SUPA LOVE)",
       "zh-TW": "松坂康司(SUPA LOVE)",
       "ja": "松坂康司(SUPA LOVE)",
-      "en": "Koji Matsuzaka (SUPA LOVE)"
+      "en": "Koji Matsuzaka (SUPA LOVE)",
+      "ko": "마츠자카 코지(SUPA LOVE)"
     },
     "vocals": [
       {
@@ -218,25 +238,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -282,25 +306,29 @@
       "zh-CN": "Crucifix X",
       "zh-TW": "Crucifix X",
       "ja": "Crucifix X",
-      "en": "Crucifix X"
+      "en": "Crucifix X",
+      "ko": "Crucifix X"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "o-saka(SUPA LOVE)、Diggy-MO’",
       "zh-TW": "o-saka(SUPA LOVE)、Diggy-MO’",
       "ja": "o-saka(SUPA LOVE)、Diggy-MO’",
-      "en": "o-saka (SUPA LOVE), Diggy-MO’"
+      "en": "o-saka (SUPA LOVE), Diggy-MO’",
+      "ko": "o-saka(SUPA LOVE), Diggy-MO’"
     },
     "arranger": {
       "zh-CN": "o-saka(SUPA LOVE)",
       "zh-TW": "o-saka(SUPA LOVE)",
       "ja": "o-saka(SUPA LOVE)",
-      "en": "o-saka (SUPA LOVE)"
+      "en": "o-saka (SUPA LOVE)",
+      "ko": "o-saka(SUPA LOVE)"
     },
     "vocals": [
       {
@@ -310,25 +338,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -374,25 +406,29 @@
       "zh-CN": "八芒星之舞",
       "zh-TW": "八芒星之舞",
       "ja": "八芒星ダンス",
-      "en": "Octagram Dance"
+      "en": "Octagram Dance",
+      "ko": "팔망성 댄스"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "あらケン(SUPA LOVE)、Diggy-MO’",
       "zh-TW": "あらケン(SUPA LOVE)、Diggy-MO’",
       "ja": "あらケン(SUPA LOVE)、Diggy-MO’",
-      "en": "araken (SUPA LOVE), Diggy-MO’"
+      "en": "araken (SUPA LOVE), Diggy-MO’",
+      "ko": "araken(SUPA LOVE), Diggy-MO’"
     },
     "arranger": {
       "zh-CN": "あらケン(SUPA LOVE)",
       "zh-TW": "あらケン(SUPA LOVE)",
       "ja": "あらケン(SUPA LOVE)",
-      "en": "araken (SUPA LOVE)"
+      "en": "araken (SUPA LOVE)",
+      "ko": "araken(SUPA LOVE)"
     },
     "vocals": [
       {
@@ -402,25 +438,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -466,25 +506,29 @@
       "zh-CN": "颜",
       "zh-TW": "顏",
       "ja": "顔",
-      "en": "Alter Ego"
+      "en": "Alter Ego",
+      "ko": "얼굴"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "木下龍平(SUPA LOVE)、Diggy-MO’",
       "zh-TW": "木下龍平(SUPA LOVE)、Diggy-MO’",
       "ja": "木下龍平(SUPA LOVE)、Diggy-MO’",
-      "en": "Ryuhei Kinoshita (SUPA LOVE), Diggy-MO’"
+      "en": "Ryuhei Kinoshita (SUPA LOVE), Diggy-MO’",
+      "ko": "키노시타 류헤이(SUPA LOVE), Diggy-MO’"
     },
     "arranger": {
       "zh-CN": "木下龍平(SUPA LOVE)",
       "zh-TW": "木下龍平(SUPA LOVE)",
       "ja": "木下龍平(SUPA LOVE)",
-      "en": "Ryuhei Kinoshita (SUPA LOVE)"
+      "en": "Ryuhei Kinoshita (SUPA LOVE)",
+      "ko": "키노시타 류헤이(SUPA LOVE)"
     },
     "vocals": [
       {
@@ -494,25 +538,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -558,25 +606,29 @@
       "zh-CN": "天球的Música",
       "zh-TW": "天球的Música",
       "ja": "天球(そら)のMúsica",
-      "en": "Musica Caelestis"
+      "en": "Musica Caelestis",
+      "ko": "하늘의 Música"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "高橋涼(SUPA LOVE)、Diggy-MO’",
       "zh-TW": "高橋涼(SUPA LOVE)、Diggy-MO’",
       "ja": "高橋涼(SUPA LOVE)、Diggy-MO’",
-      "en": "Ryo Takahashi (SUPA LOVE), Diggy-MO’"
+      "en": "Ryo Takahashi (SUPA LOVE), Diggy-MO’",
+      "ko": "타카하시 료 (SUPA LOVE), Diggy-MO’"
     },
     "arranger": {
       "zh-CN": "高橋涼(SUPA LOVE)",
       "zh-TW": "高橋涼(SUPA LOVE)",
       "ja": "高橋涼(SUPA LOVE)",
-      "en": "Ryo Takahashi (SUPA LOVE)"
+      "en": "Ryo Takahashi (SUPA LOVE)",
+      "ko": "타카하시 료 (SUPA LOVE)"
     },
     "vocals": [
       {
@@ -586,25 +638,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -650,25 +706,29 @@
       "zh-CN": "Symbol I : △",
       "zh-TW": "Symbol I : △",
       "ja": "Symbol I : △",
-      "en": "Symbol I : △"
+      "en": "Symbol I : △",
+      "ko": "Symbol I : △"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "長谷川大介(SUPA LOVE)、Diggy-MO’",
       "zh-TW": "長谷川大介(SUPA LOVE)、Diggy-MO’",
       "ja": "長谷川大介(SUPA LOVE)、Diggy-MO’",
-      "en": "Daisuke Hasegawa (SUPA LOVE), Diggy-MO’"
+      "en": "Daisuke Hasegawa (SUPA LOVE), Diggy-MO’",
+      "ko": "하세가와 다이스케(SUPA LOVE), Diggy-MO’"
     },
     "arranger": {
       "zh-CN": "長谷川大介(SUPA LOVE)",
       "zh-TW": "長谷川大介(SUPA LOVE)",
       "ja": "長谷川大介(SUPA LOVE)",
-      "en": "Daisuke Hasegawa (SUPA LOVE)"
+      "en": "Daisuke Hasegawa (SUPA LOVE)",
+      "ko": "하세가와 다이스케(SUPA LOVE)"
     },
     "vocals": [
       {
@@ -678,25 +738,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -742,25 +806,29 @@
       "zh-CN": "Symbol II : 🜁",
       "zh-TW": "Symbol II : 🜁",
       "ja": "Symbol II : 🜁",
-      "en": "Symbol II : 🜁"
+      "en": "Symbol II : 🜁",
+      "ko": "Symbol II : 🜁"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "高橋涼(SUPA LOVE)",
       "zh-TW": "高橋涼(SUPA LOVE)",
       "ja": "高橋涼(SUPA LOVE)",
-      "en": "Ryo Takahashi (SUPA LOVE)"
+      "en": "Ryo Takahashi (SUPA LOVE)",
+      "ko": "타카하시 료 (SUPA LOVE)"
     },
     "arranger": {
       "zh-CN": "高橋涼(SUPA LOVE)",
       "zh-TW": "高橋涼(SUPA LOVE)",
       "ja": "高橋涼(SUPA LOVE)",
-      "en": "Ryo Takahashi (SUPA LOVE)"
+      "en": "Ryo Takahashi (SUPA LOVE)",
+      "ko": "타카하시 료 (SUPA LOVE)"
     },
     "vocals": [
       {
@@ -770,25 +838,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -834,25 +906,29 @@
       "zh-CN": "Symbol III : ▽",
       "zh-TW": "Symbol III : ▽",
       "ja": "Symbol III : ▽",
-      "en": "Symbol III : ▽"
+      "en": "Symbol III : ▽",
+      "ko": "Symbol III : ▽"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "トミタカズキ(SUPA LOVE)、Diggy-MO'",
       "zh-TW": "トミタカズキ(SUPA LOVE)、Diggy-MO'",
       "ja": "トミタカズキ(SUPA LOVE)、Diggy-MO'",
-      "en": "Kazuki Tomita (SUPA LOVE), Diggy-MO'"
+      "en": "Kazuki Tomita (SUPA LOVE), Diggy-MO'",
+      "ko": "토미타 카즈키 (SUPA LOVE), Diggy-MO'"
     },
     "arranger": {
       "zh-CN": "トミタカズキ(SUPA LOVE)",
       "zh-TW": "トミタカズキ(SUPA LOVE)",
       "ja": "トミタカズキ(SUPA LOVE)",
-      "en": "Kazuki Tomita (SUPA LOVE)"
+      "en": "Kazuki Tomita (SUPA LOVE)",
+      "ko": "토미타 카즈키 (SUPA LOVE)"
     },
     "vocals": [
       {
@@ -862,25 +938,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -926,25 +1006,29 @@
       "zh-CN": "Symbol IV : 🜃",
       "zh-TW": "Symbol IV : 🜃",
       "ja": "Symbol IV : 🜃",
-      "en": "Symbol IV : 🜃"
+      "en": "Symbol IV : 🜃",
+      "ko": "Symbol IV : 🜃"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "長谷川大介(SUPA LOVE)、Diggy-MO’",
       "zh-TW": "長谷川大介(SUPA LOVE)、Diggy-MO’",
       "ja": "長谷川大介(SUPA LOVE)、Diggy-MO’",
-      "en": "Daisuke Hasegawa (SUPA LOVE), Diggy-MO’"
+      "en": "Daisuke Hasegawa (SUPA LOVE), Diggy-MO’",
+      "ko": "하세가와 다이스케(SUPA LOVE), Diggy-MO’"
     },
     "arranger": {
       "zh-CN": "長谷川大介(SUPA LOVE)",
       "zh-TW": "長谷川大介(SUPA LOVE)",
       "ja": "長谷川大介(SUPA LOVE)",
-      "en": "Daisuke Hasegawa (SUPA LOVE)"
+      "en": "Daisuke Hasegawa (SUPA LOVE)",
+      "ko": "하세가와 다이스케(SUPA LOVE)"
     },
     "vocals": [
       {
@@ -954,25 +1038,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -1018,25 +1106,29 @@
       "zh-CN": "Ether",
       "zh-TW": "Ether",
       "ja": "Ether",
-      "en": "Ether"
+      "en": "Ether",
+      "ko": "Ether"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "長谷川大介(SUPA LOVE)、Diggy-MO’",
       "zh-TW": "長谷川大介(SUPA LOVE)、Diggy-MO’",
       "ja": "長谷川大介(SUPA LOVE)、Diggy-MO’",
-      "en": "Daisuke Hasegawa (SUPA LOVE), Diggy-MO’"
+      "en": "Daisuke Hasegawa (SUPA LOVE), Diggy-MO’",
+      "ko": "하세가와 다이스케(SUPA LOVE), Diggy-MO’"
     },
     "arranger": {
       "zh-CN": "長谷川大介(SUPA LOVE)",
       "zh-TW": "長谷川大介(SUPA LOVE)",
       "ja": "長谷川大介(SUPA LOVE)",
-      "en": "Daisuke Hasegawa (SUPA LOVE)"
+      "en": "Daisuke Hasegawa (SUPA LOVE)",
+      "ko": "하세가와 다이스케(SUPA LOVE)"
     },
     "vocals": [
       {
@@ -1046,25 +1138,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -1110,25 +1206,29 @@
       "zh-CN": "黑色生日",
       "zh-TW": "黑色生日",
       "ja": "黒のバースデイ",
-      "en": "Black Birthday"
+      "en": "Black Birthday",
+      "ko": "검은 버스데이"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "賀佐泰洋(SUPA LOVE)",
       "zh-TW": "賀佐泰洋(SUPA LOVE)",
       "ja": "賀佐泰洋 (SUPA LOVE)",
-      "en": "Yasuhiro Gasa (SUPA LOVE)"
+      "en": "Yasuhiro Gasa (SUPA LOVE)",
+      "ko": "가사 야스히로(SUPA LOVE)"
     },
     "arranger": {
       "zh-CN": "賀佐泰洋(SUPA LOVE)",
       "zh-TW": "賀佐泰洋(SUPA LOVE)",
       "ja": "賀佐泰洋 (SUPA LOVE)",
-      "en": "Yasuhiro Gasa (SUPA LOVE)"
+      "en": "Yasuhiro Gasa (SUPA LOVE)",
+      "ko": "가사 야스히로(SUPA LOVE)"
     },
     "vocals": [
       {
@@ -1138,25 +1238,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -1202,25 +1306,29 @@
       "zh-CN": "Choir ‘S’ Choir",
       "zh-TW": "Choir ‘S’ Choir",
       "ja": "Choir ‘S’ Choir",
-      "en": "Choir ‘S’ Choir"
+      "en": "Choir ‘S’ Choir",
+      "ko": "Choir ‘S’ Choir"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "角本麻衣 (SUPA LOVE)",
       "zh-TW": "角本麻衣 (SUPA LOVE)",
       "ja": "角本麻衣 (SUPA LOVE)",
-      "en": "Mai Kakumoto (SUPA LOVE)"
+      "en": "Mai Kakumoto (SUPA LOVE)",
+      "ko": "카쿠모토 마이 (SUPA LOVE)"
     },
     "arranger": {
       "zh-CN": "角本麻衣 (SUPA LOVE)",
       "zh-TW": "角本麻衣 (SUPA LOVE)",
       "ja": "角本麻衣 (SUPA LOVE)",
-      "en": "Mai Kakumoto (SUPA LOVE)"
+      "en": "Mai Kakumoto (SUPA LOVE)",
+      "ko": "카쿠모토 마이 (SUPA LOVE)"
     },
     "vocals": [
       {
@@ -1230,25 +1338,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -1294,25 +1406,29 @@
       "zh-CN": "Mas?uerade Rhapsody Re?uest",
       "zh-TW": "Mas?uerade Rhapsody Re?uest",
       "ja": "Mas?uerade Rhapsody Re?uest",
-      "en": "Mas?uerade Rhapsody Re?uest"
+      "en": "Mas?uerade Rhapsody Re?uest",
+      "ko": "Mas?uerade Rhapsody Re?uest"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "あらケン(SUPA LOVE)",
       "zh-TW": "あらケン(SUPA LOVE)",
       "ja": "あらケン (SUPA LOVE)",
-      "en": "araken (SUPA LOVE)"
+      "en": "araken (SUPA LOVE)",
+      "ko": "araken(SUPA LOVE)"
     },
     "arranger": {
       "zh-CN": "あらケン(SUPA LOVE)",
       "zh-TW": "あらケン(SUPA LOVE)",
       "ja": "あらケン (SUPA LOVE)",
-      "en": "araken (SUPA LOVE)"
+      "en": "araken (SUPA LOVE)",
+      "ko": "araken(SUPA LOVE)"
     },
     "vocals": [
       {
@@ -1322,25 +1438,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -1386,25 +1506,29 @@
       "zh-CN": "in your blue eyes",
       "zh-TW": "in your blue eyes",
       "ja": "碧い瞳の中に",
-      "en": "in your blue eyes"
+      "en": "in your blue eyes",
+      "ko": "in your blue eyes"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "Diggy-MO’、松坂康司(SUPA LOVE)",
       "zh-TW": "Diggy-MO’、松坂康司(SUPA LOVE)",
       "ja": "Diggy-MO’、松坂康司(SUPA LOVE)",
-      "en": "Diggy-MO’, Koji Matsuzaka (SUPA LOVE)"
+      "en": "Diggy-MO’, Koji Matsuzaka (SUPA LOVE)",
+      "ko": "Diggy-MO’, 마츠자카 코지(SUPA LOVE)"
     },
     "arranger": {
       "zh-CN": "Diggy-MO’、松坂康司(SUPA LOVE)",
       "zh-TW": "Diggy-MO’、松坂康司(SUPA LOVE)",
       "ja": "Diggy-MO’、松坂康司(SUPA LOVE)",
-      "en": "Diggy-MO’, Koji Matsuzaka (SUPA LOVE)"
+      "en": "Diggy-MO’, Koji Matsuzaka (SUPA LOVE)",
+      "ko": "Diggy-MO’, 마츠자카 코지(SUPA LOVE)"
     },
     "vocals": [
       {
@@ -1414,25 +1538,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -1478,25 +1606,29 @@
       "zh-CN": "The Whole Blue World",
       "zh-TW": "The Whole Blue World",
       "ja": "The Whole Blue World",
-      "en": "The Whole Blue World"
+      "en": "The Whole Blue World",
+      "ko": "The Whole Blue World"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "Diggy-MO’、植木建象",
       "zh-TW": "Diggy-MO’、植木建象",
       "ja": "Diggy-MO’、植木建象",
-      "en": "Diggy-MO’, KENZO UEKI"
+      "en": "Diggy-MO’, KENZO UEKI",
+      "ko": "Diggy-MO’, 우에키 켄조"
     },
     "arranger": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "vocals": [
       {
@@ -1506,25 +1638,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -1570,25 +1706,29 @@
       "zh-CN": "God's Blood",
       "zh-TW": "God's Blood",
       "ja": "神の名を",
-      "en": "God's Blood"
+      "en": "God's Blood",
+      "ko": "신의 이름을"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "Diggy-MO’, hisakuni(SUPA LOVE)",
       "zh-TW": "Diggy-MO’、hisakuni(SUPA LOVE)",
       "ja": "Diggy-MO’, hisakuni(SUPA LOVE)",
-      "en": "Diggy-MO’, hisakuni (SUPA LOVE)"
+      "en": "Diggy-MO’, hisakuni (SUPA LOVE)",
+      "ko": "Diggy-MO’, hisakuni(SUPA LOVE)"
     },
     "arranger": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "vocals": [
       {
@@ -1598,25 +1738,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -1662,25 +1806,29 @@
       "zh-CN": "双月~Deep Into The Forest~",
       "zh-TW": "雙月~Deep Into The Forest~",
       "ja": "ふたつの月  ~Deep Into The Forest~",
-      "en": "Two Moons"
+      "en": "Two Moons",
+      "ko": "두개의 달 ~Deep Into The Forest~"
     },
     "lyricist": {
       "zh-CN": "Diggy-MO’",
       "zh-TW": "Diggy-MO’",
       "ja": "Diggy-MO’",
-      "en": "Diggy-MO’"
+      "en": "Diggy-MO’",
+      "ko": "Diggy-MO’"
     },
     "composer": {
       "zh-CN": "長谷川大介(SUPA LOVE)",
       "zh-TW": "長谷川大介(SUPA LOVE)",
       "ja": "長谷川大介(SUPA LOVE)",
-      "en": "Daisuke Hasegawa (SUPA LOVE)"
+      "en": "Daisuke Hasegawa (SUPA LOVE)",
+      "ko": "하세가와 다이스케(SUPA LOVE)"
     },
     "arranger": {
       "zh-CN": "長谷川大介(SUPA LOVE)",
       "zh-TW": "長谷川大介(SUPA LOVE)",
       "ja": "長谷川大介(SUPA LOVE)",
-      "en": "Daisuke Hasegawa (SUPA LOVE)"
+      "en": "Daisuke Hasegawa (SUPA LOVE)",
+      "ko": "하세가와 다이스케(SUPA LOVE)"
     },
     "vocals": [
       {
@@ -1690,25 +1838,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -1754,25 +1906,29 @@
       "zh-CN": "残酷な天使のテーゼ",
       "zh-TW": "残酷な天使のテーゼ",
       "ja": "残酷な天使のテーゼ",
-      "en": "A Cruel Angel's Thesis"
+      "en": "A Cruel Angel's Thesis",
+      "ko": "잔혹한 천사의 테제"
     },
     "lyricist": {
       "zh-CN": "及川眠子",
       "zh-TW": "及川眠子",
       "ja": "及川　眠子",
-      "en": "Neko Oikawa"
+      "en": "Neko Oikawa",
+      "ko": "오이카와 네코"
     },
     "composer": {
       "zh-CN": "佐藤英敏",
       "zh-TW": "佐藤英敏",
       "ja": "佐藤　英敏",
-      "en": "Hidetoshi Sato"
+      "en": "Hidetoshi Sato",
+      "ko": "사토 히데토시"
     },
     "arranger": {
       "zh-CN": "植木建象、冬真",
       "zh-TW": "植木建象、冬真",
       "ja": "植木建象、冬真",
-      "en": "KENZO UEKI, TOUMA"
+      "en": "KENZO UEKI, TOUMA",
+      "ko": "우에키 켄조, 토우마"
     },
     "vocals": [
       {
@@ -1782,25 +1938,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -1846,25 +2006,29 @@
       "zh-CN": "堕天",
       "zh-TW": "堕天",
       "ja": "堕天",
-      "en": "DATEN"
+      "en": "DATEN",
+      "ko": "DATEN"
     },
     "lyricist": {
       "zh-CN": "R-指定",
       "zh-TW": "R-指定",
       "ja": "R-指定",
-      "en": "R-Shitei"
+      "en": "R-Shitei",
+      "ko": "R-Shitei"
     },
     "composer": {
       "zh-CN": "DJ松永",
       "zh-TW": "DJ松永",
       "ja": "DJ松永",
-      "en": "DJ Matsunaga"
+      "en": "DJ Matsunaga",
+      "ko": "DJ Matsunaga"
     },
     "arranger": {
       "zh-CN": "UYKADO",
       "zh-TW": "UYKADO",
       "ja": "UYKADO",
-      "en": "UYKADO"
+      "en": "UYKADO",
+      "ko": "UYKADO"
     },
     "vocals": [
       {
@@ -1874,25 +2038,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -1938,25 +2106,29 @@
       "zh-CN": "暗黒天国",
       "zh-TW": "暗黒天国",
       "ja": "暗黒天国",
-      "en": "ANKOKUTENGOKU"
+      "en": "ANKOKUTENGOKU",
+      "ko": "암흑천국"
     },
     "lyricist": {
       "zh-CN": "宝野　アリカ",
       "zh-TW": "宝野　アリカ",
       "ja": "宝野　アリカ",
-      "en": "Arika Takarano"
+      "en": "Arika Takarano",
+      "ko": "타카라노 아리카"
     },
     "composer": {
       "zh-CN": "片倉　三起也",
       "zh-TW": "片倉　三起也",
       "ja": "片倉　三起也",
-      "en": "Mikiya Katakura"
+      "en": "Mikiya Katakura",
+      "ko": "카타쿠라 미키야"
     },
     "arranger": {
       "zh-CN": "UYKADO",
       "zh-TW": "UYKADO",
       "ja": "UYKADO",
-      "en": "UYKADO"
+      "en": "UYKADO",
+      "ko": "UYKADO"
     },
     "vocals": [
       {
@@ -1966,25 +2138,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -2030,25 +2206,29 @@
       "zh-CN": "KINGS",
       "zh-TW": "KINGS",
       "ja": "KINGS",
-      "en": "KINGS"
+      "en": "KINGS",
+      "ko": "KINGS"
     },
     "lyricist": {
       "zh-CN": "atsuko",
       "zh-TW": "atsuko",
       "ja": "atsuko",
-      "en": "atsuko"
+      "en": "atsuko",
+      "ko": "atsuko"
     },
     "composer": {
       "zh-CN": "atsuko/KATSU",
       "zh-TW": "atsuko/KATSU",
       "ja": "atsuko/KATSU",
-      "en": "atsuko/KATSU"
+      "en": "atsuko/KATSU",
+      "ko": "atsuko/KATSU"
     },
     "arranger": {
       "zh-CN": "UYKADO",
       "zh-TW": "UYKADO",
       "ja": "UYKADO",
-      "en": "UYKADO"
+      "en": "UYKADO",
+      "ko": "UYKADO"
     },
     "vocals": [
       {
@@ -2058,25 +2238,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -2122,25 +2306,29 @@
       "zh-CN": "ファタール",
       "zh-TW": "ファタール",
       "ja": "ファタール",
-      "en": "Fatal"
+      "en": "Fatal",
+      "ko": "파탈"
     },
     "lyricist": {
       "zh-CN": "キタニタツヤ",
       "zh-TW": "キタニタツヤ",
       "ja": "キタニタツヤ",
-      "en": "Tatsuya Kitani"
+      "en": "Tatsuya Kitani",
+      "ko": "Tatsuya Kitani"
     },
     "composer": {
       "zh-CN": "キタニタツヤ",
       "zh-TW": "キタニタツヤ",
       "ja": "キタニタツヤ",
-      "en": "Tatsuya Kitani"
+      "en": "Tatsuya Kitani",
+      "ko": "Tatsuya Kitani"
     },
     "arranger": {
       "zh-CN": "植木建象、加藤貴之",
       "zh-TW": "植木建象、加藤貴之",
       "ja": "植木建象、加藤貴之",
-      "en": "KENZO UEKI, Takayuki Kato"
+      "en": "KENZO UEKI, Takayuki Kato",
+      "ko": "우에키 켄조, 카토 타카유키"
     },
     "vocals": [
       {
@@ -2150,25 +2338,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -2214,25 +2406,29 @@
       "zh-CN": "Abracadabra",
       "zh-TW": "Abracadabra",
       "ja": "Abracadabra",
-      "en": "Abracadabra"
+      "en": "Abracadabra",
+      "ko": "Abracadabra"
     },
     "lyricist": {
       "zh-CN": "Lady Gaga, Andrew Watt, Henry Russell Walter, Susan Ballion, Steven Severin, John McGeoch, Peter Edward Clarke",
       "zh-TW": "Lady Gaga, Andrew Watt, Henry Russell Walter, Susan Ballion, Steven Severin, John McGeoch, Peter Edward Clarke",
       "ja": "Lady Gaga, Andrew Watt, Henry Russell Walter, Susan Ballion, Steven Severin, John McGeoch, Peter Edward Clarke",
-      "en": "Lady Gaga, Andrew Watt, Henry Russell Walter, Susan Ballion, Steven Severin, John McGeoch, Peter Edward Clarke"
+      "en": "Lady Gaga, Andrew Watt, Henry Russell Walter, Susan Ballion, Steven Severin, John McGeoch, Peter Edward Clarke",
+      "ko": "Lady Gaga, Andrew Watt, Henry Russell Walter, Susan Ballion, Steven Severin, John McGeoch, Peter Edward Clarke"
     },
     "composer": {
       "zh-CN": "Lady Gaga,Andrew Watt,Henry Russell Walter,Susan Ballion,Steven Severin,John McGeoch,Peter Edward Clarke",
       "zh-TW": "Lady Gaga,Andrew Watt,Henry Russell Walter,Susan Ballion,Steven Severin,John McGeoch,Peter Edward Clarke",
       "ja": "Lady Gaga, Andrew Watt, Henry Russell Walter, Susan Ballion, Steven Severin, John McGeoch, Peter Edward Clarke",
-      "en": "Lady Gaga,Andrew Watt,Henry Russell Walter,Susan Ballion,Steven Severin,John McGeoch,Peter Edward Clarke"
+      "en": "Lady Gaga,Andrew Watt,Henry Russell Walter,Susan Ballion,Steven Severin,John McGeoch,Peter Edward Clarke",
+      "ko": "Lady Gaga,Andrew Watt,Henry Russell Walter,Susan Ballion,Steven Severin,John McGeoch,Peter Edward Clarke"
     },
     "arranger": {
       "zh-CN": "長谷川大介(SUPA LOVE)",
       "zh-TW": "長谷川大介(SUPA LOVE)",
       "ja": "長谷川大介(SUPA LOVE)",
-      "en": "Arranger_Kana"
+      "en": "Arranger_Kana",
+      "ko": "하세가와 다이스케(SUPA LOVE)"
     },
     "vocals": [
       {
@@ -2242,25 +2438,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,
@@ -2306,25 +2506,29 @@
       "zh-CN": "怪物",
       "zh-TW": "怪物",
       "ja": "怪物",
-      "en": "KAIBUTSU"
+      "en": "KAIBUTSU",
+      "ko": "KAIBUTSU"
     },
     "lyricist": {
       "zh-CN": "Ayase",
       "zh-TW": "Ayase",
       "ja": "Ayase",
-      "en": "Ayase"
+      "en": "Ayase",
+      "ko": "Ayase"
     },
     "composer": {
       "zh-CN": "Ayase",
       "zh-TW": "Ayase",
       "ja": "Ayase",
-      "en": "Ayase"
+      "en": "Ayase",
+      "ko": "Ayase"
     },
     "arranger": {
       "zh-CN": "Klas Sylvsky",
       "zh-TW": "Klas Sylvsky",
       "ja": "Klas Sylvsky",
-      "en": "Klas Sylvsky"
+      "en": "Klas Sylvsky",
+      "ko": "Klas Sylvsky"
     },
     "vocals": [
       {
@@ -2334,25 +2538,29 @@
           "zh-CN": "Doloris / 三角初华",
           "zh-TW": "Doloris / 三角初華",
           "ja": "ドロリス / 三角 初華",
-          "en": "Doloris / Uika Misumi"
+          "en": "Doloris / Uika Misumi",
+          "ko": "돌로리스 / 미스미 우이카"
         },
         "shortName": {
           "zh-CN": "初华",
           "zh-TW": "初華",
           "ja": "初華",
-          "en": "Uika"
+          "en": "Uika",
+          "ko": "우이카"
         },
         "voiceActor": {
           "zh-CN": "CV. 佐佐木李子",
           "zh-TW": "CV. 佐佐木李子",
           "ja": "CV. 佐々木 李子",
-          "en": "CV. Rico Sasaki"
+          "en": "CV. Rico Sasaki",
+          "ko": "CV. 사사키 리코"
         },
         "constellation": {
           "zh-CN": "巨蟹座",
           "zh-TW": "巨蟹座",
           "ja": "蟹座",
-          "en": "Cancer"
+          "en": "Cancer",
+          "ko": "게자리"
         },
         "birthday": {
           "month": 6,

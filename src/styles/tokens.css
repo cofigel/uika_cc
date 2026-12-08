@@ -58,13 +58,18 @@
   /* Typography */
   --uika-font-display: 'Cinzel Decorative', 'Cinzel', 'Georgia', serif;
   --uika-font-en: 'Cinzel', 'Cormorant Garamond', 'Georgia', serif;
-  --uika-font-serif: 'Noto Serif JP', 'Noto Serif SC', 'Georgia', serif;
-  --uika-font-body: 'Noto Serif SC', 'Noto Serif JP', -apple-system, BlinkMacSystemFont, serif;
-  --uika-font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans', sans-serif;
+  --uika-font-serif: 'Noto Serif JP', 'Noto Serif SC', 'Noto Serif KR', 'Georgia', serif;
+  --uika-font-body: 'Noto Serif SC', 'Noto Serif JP', 'Noto Serif KR', -apple-system, BlinkMacSystemFont, serif;
+  --uika-font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 
   /* Shape & Motion */
   --uika-radius-sm: 2px;
   --uika-radius-md: 4px;
   --uika-radius-lg: 6px;
   --uika-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root:lang(ko) {
+  --uika-font-serif: 'Noto Serif KR', 'Noto Serif JP', 'Georgia', serif;
+  --uika-font-body: 'Noto Serif KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, serif;
 }

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { formatMessage } from '../../i18n/messages';
 import { moenotesMusic, pickI18n, type SongEntry } from '../../data/moenotes';
 import { useVoicePlayer } from '../../hooks/useVoicePlayer';
 import { IconCheck, IconSearch, IconStop, IconVolume } from '../shared/Icons';
@@ -15,7 +16,8 @@ function makeQuizRound(pool: SongEntry[]): { answer: SongEntry; choices: SongEnt
 }
 
 export const GameChartsQuizPanel: React.FC = () => {
-  const { lang } = useApp();
+  const { lang, t } = useApp();
+  const cq = t.game.chartsQuiz;
   const player = useVoicePlayer();
   const [subTab, setSubTab] = useState<'charts' | 'quiz'>('charts');
   const [query, setQuery] = useState('');
@@ -31,7 +33,7 @@ export const GameChartsQuizPanel: React.FC = () => {
     const q = query.trim().toLowerCase();
     const list = moenotesMusic.filter((s) => {
       if (!q) return true;
-      return [s.title['zh-CN'], s.title['zh-TW'], s.title.ja, s.title.en].join(' ').toLowerCase().includes(q);
+      return [s.title['zh-CN'], s.title['zh-TW'], s.title.ja, s.title.en, s.title.ko || ''].join(' ').toLowerCase().includes(q);
     });
     return [...list].sort((a, b) => {
       if (sortBy === 'expertLevel') return (b.charts.expert?.level ?? 0) - (a.charts.expert?.level ?? 0);
@@ -61,22 +63,8 @@ export const GameChartsQuizPanel: React.FC = () => {
         <div className="flex flex-wrap gap-2">
           {(
             [
-              [
-                'charts',
-                lang === 'ja'
-                  ? `全${moenotesMusic.length}曲 譜面レベル・ノーツ定数表`
-                  : lang === 'en'
-                  ? `Chart Levels & Note Counts (${moenotesMusic.length})`
-                  : `全 ${moenotesMusic.length} 首谱面等级与物量表`,
-              ],
-              [
-                'quiz',
-                lang === 'ja'
-                  ? '原曲サビ イントロ曲当てクイズ'
-                  : lang === 'en'
-                  ? 'Chorus Preview Guess-the-Song Quiz'
-                  : '原声副歌 · 听歌猜曲挑战',
-              ],
+              ['charts', formatMessage(cq.subCharts, { count: moenotesMusic.length })],
+              ['quiz', cq.subQuiz],
             ] as const
           ).map(([k, lbl]) => (
             <button
@@ -106,9 +94,9 @@ export const GameChartsQuizPanel: React.FC = () => {
               ariaLabel="Sort Charts"
               align="right"
               options={[
-                { value: 'expertLevel', label: lang === 'ja' ? 'EX 難易度順' : lang === 'en' ? 'Sort: EX Level' : '按 EX 难度降序' },
-                { value: 'expertNotes', label: lang === 'ja' ? 'EX ノーツ数順' : lang === 'en' ? 'Sort: EX Notes' : '按 EX 物量降序' },
-                { value: 'id', label: lang === 'ja' ? '楽曲ID順' : lang === 'en' ? 'Sort: Song ID' : '按实装编号排序' },
+                { value: 'expertLevel', label: cq.sortExLevel },
+                { value: 'expertNotes', label: cq.sortExNotes },
+                { value: 'id', label: cq.sortSongId },
               ]}
             />
 
@@ -121,7 +109,7 @@ export const GameChartsQuizPanel: React.FC = () => {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={lang === 'ja' ? '曲名で絞り込み...' : lang === 'en' ? 'Filter song...' : '搜索曲名...'}
+                placeholder={cq.filterSongPlaceholder}
                 className="w-36 bg-transparent text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--uika-accent)] sm:text-xs"
                 style={{ color: 'var(--uika-text)' }}
               />
@@ -137,14 +125,14 @@ export const GameChartsQuizPanel: React.FC = () => {
             <thead>
               <tr className="border-b" style={{ borderColor: 'var(--uika-border)', backgroundColor: 'var(--uika-bg-subtle)' }}>
                 <th className="px-4 py-3 font-semibold" style={{ color: 'var(--uika-text-muted)' }}>
-                  {lang === 'ja' ? '楽曲' : lang === 'en' ? 'Track' : '曲目'}
+                  {cq.colTrack}
                 </th>
                 <th className="px-3 py-3 text-center font-mono font-semibold text-sky-400">EASY</th>
                 <th className="px-3 py-3 text-center font-mono font-semibold text-emerald-400">NORMAL</th>
                 <th className="px-3 py-3 text-center font-mono font-semibold text-amber-400">HARD</th>
                 <th className="px-3 py-3 text-center font-mono font-semibold text-rose-400">EXPERT</th>
                 <th className="px-4 py-3 text-right font-semibold" style={{ color: 'var(--uika-text-muted)' }}>
-                  {lang === 'ja' ? '試聴' : lang === 'en' ? 'Preview' : '试听'}
+                  {cq.colPreview}
                 </th>
               </tr>
             </thead>
@@ -221,14 +209,10 @@ export const GameChartsQuizPanel: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-base font-bold" style={{ color: 'var(--uika-text)' }}>
-                {lang === 'ja' ? 'Ave Mujica 楽曲イントロ・サビ当てクイズ' : lang === 'en' ? 'Ave Mujica Audio Guess-the-Song' : 'Ave Mujica 实装曲目听歌猜曲挑战'}
+                {cq.quizTitle}
               </h3>
               <p className="mt-0.5 text-xs" style={{ color: 'var(--uika-text-muted)' }}>
-                {lang === 'ja'
-                  ? '再生ボタンを押して公式プレビュー音源を聴き、4択から正しい楽曲を選んでください。'
-                  : lang === 'en'
-                  ? 'Listen to the official chorus .m4a clip and pick the matching Ave Mujica track.'
-                  : '点击播放试听官方原声 .m4a 片段，从下方四个选项中选出对应曲目。'}
+                {cq.quizDesc}
               </p>
             </div>
             <span
@@ -253,17 +237,7 @@ export const GameChartsQuizPanel: React.FC = () => {
               style={{ backgroundColor: 'var(--uika-accent)', color: '#0c0914' }}
             >
               {player.playingId === `quiz-${round.answer.id}` ? <IconStop size={14} /> : <IconVolume size={15} />}
-              {player.playingId === `quiz-${round.answer.id}`
-                ? lang === 'ja'
-                  ? '再生停止'
-                  : lang === 'en'
-                  ? 'Stop Clip'
-                  : '停止播放'
-                : lang === 'ja'
-                ? '問題音源を再生する (.m4a)'
-                : lang === 'en'
-                ? 'Play Mystery Clip (.m4a)'
-                : '播放题目音频片段 (.m4a)'}
+              {player.playingId === `quiz-${round.answer.id}` ? cq.stopClip : cq.playClip}
             </button>
           </div>
 
@@ -302,12 +276,8 @@ export const GameChartsQuizPanel: React.FC = () => {
             <div className="flex items-center justify-between border-t pt-4" style={{ borderColor: 'var(--uika-border)' }}>
               <span className="text-xs font-semibold" style={{ color: pickedId === round.answer.id ? '#10b981' : '#f43f5e' }}>
                 {pickedId === round.answer.id
-                  ? lang === 'ja'
-                    ? '正解！'
-                    : lang === 'en'
-                    ? 'Correct!'
-                    : '回答正确！'
-                  : `${lang === 'ja' ? '正解は' : lang === 'en' ? 'Answer:' : '正确答案：'} ${pickI18n(round.answer.title, lang)}`}
+                  ? cq.correct
+                  : `${cq.answerPrefix} ${pickI18n(round.answer.title, lang)}`}
               </span>
               <button
                 type="button"
@@ -315,7 +285,7 @@ export const GameChartsQuizPanel: React.FC = () => {
                 className="cursor-pointer rounded-lg border px-4 py-1.5 text-xs font-semibold"
                 style={{ borderColor: 'var(--uika-accent)', backgroundColor: 'var(--uika-accent-soft)', color: 'var(--uika-accent-strong)' }}
               >
-                {lang === 'ja' ? '次の問題へ' : lang === 'en' ? 'Next Song' : '下一题'}
+                {cq.nextSong}
               </button>
             </div>
           )}

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import { formatMessage } from '../i18n/messages';
 import {
   moenotesCards,
   moenotesMusic,
@@ -104,22 +105,22 @@ export const HomePage: React.FC = () => {
 
   const archiveStats = [
     {
-      label: lang === 'ja' ? 'Ave Mujica 収録楽曲' : lang === 'en' ? 'Ave Mujica Tracks' : 'Ave Mujica 实装曲目',
+      label: t.home.stats.tracks,
       val: `${moenotesMusic.length}`,
       to: '/music',
     },
     {
-      label: lang === 'ja' ? '初華 公式ボイス収録' : lang === 'en' ? 'Playable Voices' : '初华原声语音收录',
+      label: t.home.stats.voices,
       val: `${moenotesVoices.length}`,
       to: '/gallery?tab=voices',
     },
     {
-      label: lang === 'ja' ? '初華メンバー・留影' : lang === 'en' ? 'Uika Cards & Snaps' : '初华卡面与留影',
+      label: t.home.stats.cards,
       val: `${moenotesCards.memberCards.length + moenotesCards.supportCards.length}`,
       to: '/game?section=cards',
     },
     {
-      label: lang === 'ja' ? '公式グッズ収蔵' : lang === 'en' ? 'Official Goods' : '官方周边图鉴',
+      label: t.home.stats.goods,
       val: `${goodsDb.length}`,
       to: '/goods',
     },
@@ -127,35 +128,35 @@ export const HomePage: React.FC = () => {
 
   const profileRows = [
     {
-      label: lang === 'ja' ? '氏名 / 舞台名' : lang === 'en' ? 'Name' : '姓名 / 代号',
+      label: t.home.profile.name,
       value: pickI18n(moenotesProfile.name, lang),
     },
     {
-      label: lang === 'ja' ? 'キャスト (CV)' : lang === 'en' ? 'Cast' : '饰演 / 声优',
+      label: t.home.profile.cast,
       value: pickI18n(moenotesProfile.voiceActor, lang),
     },
     {
-      label: lang === 'ja' ? '所属ユニット' : lang === 'en' ? 'Units' : '所属组合',
+      label: t.home.profile.units,
       value: 'Ave Mujica (Gt.&Vo. / 作詞) · sumimi (Gt.&Vo.)',
     },
     {
-      label: lang === 'ja' ? '誕生日・星座' : lang === 'en' ? 'Birthday' : '生日 · 星座',
+      label: t.home.profile.birthday,
       value: `${moenotesProfile.birthday.month}/${moenotesProfile.birthday.day} · ${pickI18n(moenotesProfile.constellation, lang)}`,
     },
     {
-      label: lang === 'ja' ? '身長' : lang === 'en' ? 'Height' : '身高',
+      label: t.home.profile.height,
       value: pickI18n(moenotesProfile.height, lang),
     },
     {
-      label: lang === 'ja' ? '学校・クラス' : lang === 'en' ? 'School' : '学校 · 班级',
+      label: t.home.profile.school,
       value: `${pickI18n(moenotesProfile.school, lang)} ${pickI18n(moenotesProfile.schoolClass, lang)}`,
     },
     {
-      label: lang === 'ja' ? '好きな食べ物' : lang === 'en' ? 'Food' : '喜欢的食物',
+      label: t.home.profile.food,
       value: pickI18n(moenotesProfile.favoriteFood, lang),
     },
     {
-      label: lang === 'ja' ? '趣味' : lang === 'en' ? 'Hobby' : '兴趣爱好',
+      label: t.home.profile.hobby,
       value: pickI18n(moenotesProfile.hobby, lang),
     },
   ];
@@ -219,17 +220,7 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <button type="button" onClick={(e) => togglePersona(e)} className="btn-gothic primary">
               <IconSwap size={14} />
-              {isDoloris
-                ? lang === 'ja'
-                  ? '素顔の初華へ切替'
-                  : lang === 'en'
-                  ? 'UNMASK · DAYLIGHT UIKA'
-                  : '摘下假面 · 初华日常形态'
-                : lang === 'ja'
-                ? '仮面の歌姫へ切替'
-                : lang === 'en'
-                ? 'DON MASK · DOLORIS'
-                : '戴上假面 · 悲叹歌姬形态'}
+              {isDoloris ? t.home.hero.unmaskCta : t.home.hero.donMaskCta}
             </button>
 
             {moenotesProfile.band.bgmAudioUrl && (
@@ -252,13 +243,13 @@ export const HomePage: React.FC = () => {
                 ) : (
                   <IconVolume size={14} />
                 )}
-                {lang === 'ja' ? 'テーマ曲再生' : lang === 'en' ? 'PLAY MOTIF BGM' : '试听剧场主题旋律'}
+                {t.home.hero.playMotifBgm}
               </button>
             )}
 
             <Link to="/chronicle" className="btn-gothic secondary">
               <IconCalendar size={14} />
-              {lang === 'ja' ? 'アニメ・LIVE紀事' : lang === 'en' ? 'CHRONICLE' : '动画与演出纪事'}
+              {t.home.hero.chronicleCta}
             </Link>
           </div>
         </div>
@@ -273,11 +264,11 @@ export const HomePage: React.FC = () => {
             >
               {(
                 [
-                  ['persona', lang === 'ja' ? '連動' : lang === 'en' ? 'Sync' : '随人格'],
-                  ['stage', lang === 'ja' ? '舞台服' : lang === 'en' ? 'Stage' : '舞台服'],
-                  ['casual', lang === 'ja' ? '私服' : lang === 'en' ? 'Casual' : '私服'],
-                  ['card', lang === 'ja' ? '特別絵' : lang === 'en' ? 'Card' : '卡面'],
-                  ['illust', lang === 'ja' ? '象徴絵' : lang === 'en' ? 'Emblem' : '象征插画'],
+                  ['persona', t.home.hero.portraitModes.persona],
+                  ['stage', t.home.hero.portraitModes.stage],
+                  ['casual', t.home.hero.portraitModes.casual],
+                  ['card', t.home.hero.portraitModes.card],
+                  ['illust', t.home.hero.portraitModes.illust],
                 ] as [PortraitViewMode, string][]
               ).map(([m, lbl]) => (
                 <button
@@ -462,42 +453,24 @@ export const HomePage: React.FC = () => {
         <div className="symbolic-ribbon-inner">
           {[
             {
-              lbl: 'PERSONA // 双面身份',
-              val: isDoloris
-                ? lang === 'en'
-                  ? 'Doloris (Mask of Sorrow)'
-                  : 'Doloris（悲叹的假面）'
-                : lang === 'en'
-                ? 'Uika Misumi (sumimi Idol)'
-                : '三角初华（sumimi 白昼偶像）',
+              lbl: 'PERSONA',
+              val: isDoloris ? t.home.strip.identityDoloris : t.home.strip.identityUika,
             },
             {
-              lbl: 'MOTIF // 象征意象',
-              val: isDoloris
-                ? lang === 'en'
-                  ? 'Lacus Doloris · Inverted Moon'
-                  : 'Lacus Doloris · 悲湖与双月'
-                : lang === 'en'
-                ? 'Planetarium · Summer Stars'
-                : '星象馆穹顶 · 海岛夏夜银河',
+              lbl: 'MOTIF',
+              val: isDoloris ? t.home.strip.motifDoloris : t.home.strip.motifUika,
             },
             {
-              lbl: 'INSTRUMENT // 乐器',
+              lbl: 'INSTRUMENT',
               val: isDoloris ? 'SCHECTER 7-String Lead Gt.' : 'SCHECTER / Acoustic & Vocal',
             },
             {
-              lbl: 'CREATIVE // 职责',
-              val: isDoloris
-                ? lang === 'en'
-                  ? 'Ave Mujica Vo. & All Lyrics'
-                  : 'Ave Mujica 主唱 ＆ 全曲作词'
-                : lang === 'en'
-                ? 'sumimi Gt.&Vo. / Songwriting'
-                : 'sumimi 吉他主唱 ＆ 词作创作',
+              lbl: 'CREATIVE',
+              val: isDoloris ? t.home.strip.roleDoloris : t.home.strip.roleUika,
             },
             {
-              lbl: 'AFFILIATION // 星座与所属',
-              val: lang === 'en' ? 'June 26 · Cancer · Class 1-B' : '6月26日 巨蟹座 ／ 花咲川 1-B',
+              lbl: t.home.strip.affiliationLabel,
+              val: t.home.strip.affiliationValue,
             },
           ].map((cell) => (
             <div key={cell.lbl} className="ribbon-cell">
@@ -518,7 +491,7 @@ export const HomePage: React.FC = () => {
           <span className="section-roman">ACT I // CHARACTER DOSSIER</span>
           <h2 className="section-title-en">PERSONA &amp; PROFILE</h2>
           <div className="section-title-jp">
-            {lang === 'ja' ? '公式プロフィール・双面記録・代表台詞' : lang === 'en' ? 'Official Profile, Dual Persona & Voices' : '官方档案 · 双面记录 · 代表原声'}
+            {t.home.profile.sectionTitle}
           </div>
         </div>
 
@@ -562,7 +535,7 @@ export const HomePage: React.FC = () => {
                     <dd>{row.value}</dd>
                   </React.Fragment>
                 ))}
-                <dt>{lang === 'ja' ? 'イメージカラー' : lang === 'en' ? 'Theme Color' : '代表印象色'}</dt>
+                <dt>{t.home.profile.themeColor}</dt>
                 <dd className="flex items-center gap-2">
                   <span
                     className="inline-block h-3.5 w-3.5 rounded-full border"
@@ -646,7 +619,7 @@ export const HomePage: React.FC = () => {
                     className="inline-flex items-center gap-1 text-[11px] font-semibold hover:underline"
                     style={{ color: 'var(--uika-accent-strong)' }}
                   >
-                    {lang === 'ja' ? `全${moenotesVoices.length}ボイス室へ` : lang === 'en' ? `All ${moenotesVoices.length} Voices` : `全部 ${moenotesVoices.length} 条原声`}
+                    {formatMessage(t.home.voices.allVoicesLink, { count: moenotesVoices.length })}
                     <IconArrowRight size={12} />
                   </Link>
                 </div>
@@ -696,7 +669,7 @@ export const HomePage: React.FC = () => {
                       }}
                     >
                       {player.playingId === currentVoice.id ? <IconStop size={12} /> : <IconVolume size={13} />}
-                      {lang === 'ja' ? '原声再生' : lang === 'en' ? 'Play Voice' : '播放原声'}
+                      {t.home.voices.playVoice}
                     </button>
                   </div>
                 </div>
@@ -716,7 +689,7 @@ export const HomePage: React.FC = () => {
           <span className="section-roman">ACT II // BONDS &amp; ENSEMBLE</span>
           <h2 className="section-title-en">MASQUERADE &amp; TIES</h2>
           <div className="section-title-jp">
-            {lang === 'ja' ? 'Ave Mujica 五重奏と主要人物相関' : lang === 'en' ? 'Ave Mujica Ensemble & Key Relationships' : 'Ave Mujica 假面五重奏与人物关系图谱'}
+            {t.home.bonds.sectionTitle}
           </div>
         </div>
 
@@ -795,7 +768,7 @@ export const HomePage: React.FC = () => {
                 className="uika-font-en mt-3 inline-flex items-center gap-1 text-[10.5px] font-semibold tracking-[0.14em] uppercase opacity-75 transition-opacity group-hover:opacity-100"
                 style={{ color: 'var(--uika-accent)' }}
               >
-                {lang === 'ja' ? '絆の詳細・関連へ' : lang === 'en' ? 'Inspect Bond' : '查看羁绊与相关档案'}
+                {t.home.bonds.inspectBond}
                 <IconArrowRight size={11} />
               </div>
             </button>
@@ -875,8 +848,8 @@ export const HomePage: React.FC = () => {
                 <div className="flex gap-1.5">
                   {(
                     [
-                      ['stage', lang === 'ja' ? 'ステージ衣装' : lang === 'en' ? 'Stage' : '舞台服'],
-                      ['casual', lang === 'ja' ? '私服' : lang === 'en' ? 'Casual' : '日常私服'],
+                      ['stage', t.home.bonds.stageOutfit],
+                      ['casual', t.home.bonds.casualOutfit],
                     ] as const
                   ).map(([key, lbl]) => (
                     <button
@@ -960,14 +933,14 @@ export const HomePage: React.FC = () => {
                 onClick={() => setSelectedBond(null)}
                 className="btn-gothic primary text-xs"
               >
-                {lang === 'ja' ? '絆・有声ストーリーを読む' : lang === 'en' ? 'Read Voiced Bond Stories' : '阅读相关有声羁绊剧本'}
+                {t.home.bonds.readBondStories}
               </Link>
               <Link
                 to="/gallery?tab=voices"
                 onClick={() => setSelectedBond(null)}
                 className="btn-gothic secondary text-xs"
               >
-                {lang === 'ja' ? '掛け合いボイスへ' : lang === 'en' ? 'Pair Voice Lines' : '聆听角色互动原声'}
+                {t.home.bonds.pairVoiceLines}
               </Link>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import { formatMessage } from '../i18n/messages';
 import {
   moenotesCards,
   moenotesExtras,
@@ -18,16 +19,16 @@ import { IconSearch, IconStop, IconVolume } from '../components/shared/Icons';
 type GalleryTab = 'artworks' | 'diaries' | 'voices' | 'stamps_scenes';
 type VoiceFilter = 'all' | VoiceEntry['category'];
 
-const VOICE_CATEGORIES: { id: VoiceFilter; label: { 'zh-CN': string; 'zh-TW': string; ja: string; en: string } }[] = [
-  { id: 'all', label: { 'zh-CN': '全部台词', 'zh-TW': '全部台詞', ja: 'すべて', en: 'All Lines' } },
-  { id: 'home_talk', label: { 'zh-CN': '日常问候与生日', 'zh-TW': '日常問候與生日', ja: '日常・季節・誕生日', en: 'Daily & Birthday' } },
-  { id: 'live_pair', label: { 'zh-CN': '成员双人对话', 'zh-TW': '成員雙人對話', ja: 'メンバー掛け合い', en: 'Member Dialogues' } },
-  { id: 'gacha', label: { 'zh-CN': '印象独白', 'zh-TW': '印象獨白', ja: '印象モノローグ', en: 'Key Monologues' } },
-  { id: 'live_start', label: { 'zh-CN': '登台开场', 'zh-TW': '登台開場', ja: 'ステージ開幕', en: 'Stage Entrance' } },
-  { id: 'gekisou', label: { 'zh-CN': '高潮呼喊', 'zh-TW': '高潮呼喊', ja: 'クライマックス', en: 'Stage Climax' } },
-  { id: 'live_skill', label: { 'zh-CN': '舞台演出句', 'zh-TW': '舞台演出句', ja: 'ステージボイス', en: 'Stage Call' } },
-  { id: 'live_combo', label: { 'zh-CN': '现场应答', 'zh-TW': '現場應答', ja: 'コール応答', en: 'Live Call' } },
-  { id: 'system', label: { 'zh-CN': '角色成长语', 'zh-TW': '角色成長語', ja: '成長・挨拶', en: 'Character Lines' } },
+const VOICE_CATEGORY_IDS: VoiceFilter[] = [
+  'all',
+  'home_talk',
+  'live_pair',
+  'gacha',
+  'live_start',
+  'gekisou',
+  'live_skill',
+  'live_combo',
+  'system',
 ];
 
 interface CleanArtwork {
@@ -43,7 +44,8 @@ interface CleanArtwork {
 }
 
 export const GalleryPage: React.FC = () => {
-  const { lang } = useApp();
+  const { lang, t } = useApp();
+  const g = t.gallery;
   const player = useVoicePlayer();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialTab = (searchParams.get('tab') as GalleryTab) || 'artworks';
@@ -56,12 +58,12 @@ export const GalleryPage: React.FC = () => {
     const list: { id: string; label: string; url: string }[] = [
       {
         id: 'uika-casual',
-        label: lang === 'ja' ? '三角初華 · 私服' : lang === 'en' ? 'Uika Misumi · Casual' : '三角初华 · 日常私服',
+        label: g.outfitCasual,
         url: moenotesProfile.images.casualSprite,
       },
       {
         id: 'uika-stage',
-        label: lang === 'ja' ? 'ドロリス · ステージ衣装' : lang === 'en' ? 'Doloris · Stage Outfit' : 'Doloris · 舞台演出服',
+        label: g.outfitStage,
         url: moenotesProfile.images.sprite,
       },
     ];
@@ -75,7 +77,7 @@ export const GalleryPage: React.FC = () => {
       }
     }
     return list;
-  }, [lang]);
+  }, [lang, g.outfitCasual, g.outfitStage]);
 
   const [activeSpriteId, setActiveSpriteId] = useState<string>('uika-casual');
   const [stageBgUrl, setStageBgUrl] = useState<string>(moenotesProfile.band.images.roomBackground);
@@ -106,7 +108,7 @@ export const GalleryPage: React.FC = () => {
       });
     }
     return list;
-  }, [lang]);
+  }, [lang, g.outfitCasual, g.outfitStage]);
 
   const [selectedArt, setSelectedArt] = useState<CleanArtwork | null>(null);
   const [artLayer, setArtLayer] = useState<'full' | 'cutout' | 'bg'>('full');
@@ -128,9 +130,13 @@ export const GalleryPage: React.FC = () => {
         v.text['zh-TW'],
         v.text.ja,
         v.text.en,
+        v.text.ko || '',
         v.subLabel['zh-CN'],
+        v.subLabel.ko || '',
         v.partner?.text['zh-CN'] || '',
+        v.partner?.text.ko || '',
         v.partner?.name['zh-CN'] || '',
+        v.partner?.name.ko || '',
       ]
         .join(' ')
         .toLowerCase()
@@ -150,56 +156,28 @@ export const GalleryPage: React.FC = () => {
       <PageHeader
         roman="HALL III // VISUAL GALLERY · POETIC SNAP DIARIES & VOICE ROOM"
         enTitle="GALLERY"
-        title={
-          lang === 'ja'
-            ? '画廊・ビジュアル原画・詩篇手記・ボイス室'
-            : lang === 'en'
-            ? 'Visual Gallery, Poetic Snap Diaries & Voice Room'
-            : '画廊 · 视觉原画、留影诗篇手记与原声语音室'
-        }
-        subtitle={
-          lang === 'ja'
-            ? `ゲーム数値を排した純粋なイラストギャラリー（${artworks.length}点）＆衣装立ち絵、公式スナップ手記全文（${diaryCards.length}篇・BGM付）、全${moenotesVoices.length}種のボイス試聴室、1コマ漫画・スタンプ・風景画`
-            : lang === 'en'
-            ? `Stat-free illustration gallery (${artworks.length} artworks) & outfit stage, ${diaryCards.length} poetic diaries with BGM, ${moenotesVoices.length}-line voice listening room, comics, stamps & scenes`
-            : `剥离游戏数值干扰的纯净视觉画廊（${artworks.length} 幅高清插画与全身立绘）、${diaryCards.length} 篇留影诗篇手记（附配乐）、${moenotesVoices.length} 条原声语音试听室及一格漫画贴纸场景集`
-        }
+        title={g.title}
+        subtitle={formatMessage(g.subtitle, {
+          artworks: artworks.length,
+          diaries: diaryCards.length,
+          voices: moenotesVoices.length,
+        })}
         tabs={[
           {
             id: 'artworks',
-            label:
-              lang === 'ja'
-                ? `立ち絵・イラスト原画 (${artworks.length})`
-                : lang === 'en'
-                ? `Outfits & Art (${artworks.length})`
-                : `全身立绘与原画 (${artworks.length})`,
+            label: formatMessage(g.tabOutfitsArt, { count: artworks.length }),
           },
           {
             id: 'diaries',
-            label:
-              lang === 'ja'
-                ? `留影手記 (${diaryCards.length}篇)`
-                : lang === 'en'
-                ? `Snap Diaries (${diaryCards.length})`
-                : `留影手记 (${diaryCards.length} 篇)`,
+            label: formatMessage(g.tabDiaries, { count: diaryCards.length }),
           },
           {
             id: 'voices',
-            label:
-              lang === 'ja'
-                ? `ボイス試聴室 (${moenotesVoices.length})`
-                : lang === 'en'
-                ? `Voice Room (${moenotesVoices.length})`
-                : `原声语音室 (${moenotesVoices.length})`,
+            label: formatMessage(g.tabVoices, { count: moenotesVoices.length }),
           },
           {
             id: 'stamps_scenes',
-            label:
-              lang === 'ja'
-                ? '1コマ漫画・スタンプ・風景'
-                : lang === 'en'
-                ? 'Comics, Stamps & Scenes'
-                : '一格漫画 · 贴纸与场景',
+            label: g.tabExtras,
           },
         ]}
         activeTab={tab}
@@ -230,7 +208,7 @@ export const GalleryPage: React.FC = () => {
             <div className="flex flex-col justify-between space-y-4 lg:col-span-6">
               <div>
                 <h3 className="text-sm font-bold" style={{ color: 'var(--uika-text)' }}>
-                  {lang === 'ja' ? '衣装・立ち絵切替' : lang === 'en' ? 'Switch Standing Outfits' : '切换初华 / Doloris 全身立绘造型'}
+                  {g.switchOutfits}
                 </h3>
                 <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {stageSprites.map((sp) => {
@@ -258,12 +236,12 @@ export const GalleryPage: React.FC = () => {
 
               <div className="flex flex-wrap items-center gap-2 border-t pt-3" style={{ borderColor: 'var(--uika-border)' }}>
                 <span className="text-xs font-semibold" style={{ color: 'var(--uika-text-muted)' }}>
-                  {lang === 'ja' ? '背景シーン:' : lang === 'en' ? 'Backdrop:' : '切换背景空间:'}
+                  {g.backdropLabel}
                 </span>
                 {[
-                  [lang === 'ja' ? 'ルーム' : lang === 'en' ? 'Room' : '日常空间', moenotesProfile.band.images.roomBackground],
-                  [lang === 'ja' ? 'ステージ' : lang === 'en' ? 'Stage' : '假面舞台', moenotesProfile.band.images.stageBackground],
-                  [lang === 'ja' ? 'スタジオ' : lang === 'en' ? 'Studio' : '排练录音室', moenotesProfile.band.images.studioBackground],
+                  [g.backdropRoom, moenotesProfile.band.images.roomBackground],
+                  [g.backdropStage, moenotesProfile.band.images.stageBackground],
+                  [g.backdropStudio, moenotesProfile.band.images.studioBackground],
                 ].map(([lbl, url]) => (
                   <button
                     key={lbl}
@@ -369,7 +347,7 @@ export const GalleryPage: React.FC = () => {
                             }}
                           >
                             {isPlaying ? <IconStop size={12} /> : <IconVolume size={13} />}
-                            {lang === 'ja' ? '手記BGMを聴く' : lang === 'en' ? 'Play Diary BGM' : '播放手记配乐'}
+                            {g.playDiaryBgm}
                           </button>
                         )}
                       </div>
@@ -399,24 +377,24 @@ export const GalleryPage: React.FC = () => {
           <div className="uika-surface flex flex-col gap-3 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap gap-1.5">
-                {VOICE_CATEGORIES.map((cat) => {
+                {VOICE_CATEGORY_IDS.map((catId) => {
                   const count =
-                    cat.id === 'all'
+                    catId === 'all'
                       ? moenotesVoices.length
-                      : moenotesVoices.filter((v) => v.category === cat.id).length;
+                      : moenotesVoices.filter((v) => v.category === catId).length;
                   return (
                     <button
-                      key={cat.id}
+                      key={catId}
                       type="button"
-                      onClick={() => setVoiceCat(cat.id)}
+                      onClick={() => setVoiceCat(catId)}
                       className="cursor-pointer rounded-md border px-2.5 py-1 text-xs font-medium transition-colors"
                       style={{
-                        borderColor: voiceCat === cat.id ? 'var(--uika-accent)' : 'var(--uika-border)',
-                        backgroundColor: voiceCat === cat.id ? 'var(--uika-accent-soft)' : 'transparent',
-                        color: voiceCat === cat.id ? 'var(--uika-accent-strong)' : 'var(--uika-text-muted)',
+                        borderColor: voiceCat === catId ? 'var(--uika-accent)' : 'var(--uika-border)',
+                        backgroundColor: voiceCat === catId ? 'var(--uika-accent-soft)' : 'transparent',
+                        color: voiceCat === catId ? 'var(--uika-accent-strong)' : 'var(--uika-text-muted)',
                       }}
                     >
-                      {pickI18n(cat.label, lang)} ({count})
+                      {g.voiceCategories[catId]} ({count})
                     </button>
                   );
                 })}
@@ -431,7 +409,7 @@ export const GalleryPage: React.FC = () => {
                   type="search"
                   value={voiceQuery}
                   onChange={(e) => setVoiceQuery(e.target.value)}
-                  placeholder={lang === 'ja' ? '台詞・会話相手で検索...' : lang === 'en' ? 'Search voice line...' : '搜索台词或对话同伴...'}
+                  placeholder={g.searchVoicePlaceholder}
                   className="w-48 bg-transparent text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--uika-accent)] sm:text-xs"
                   style={{ color: 'var(--uika-text)' }}
                 />
@@ -516,7 +494,7 @@ export const GalleryPage: React.FC = () => {
                           }}
                         >
                           {isPartnerPlaying ? <IconStop size={11} /> : <IconVolume size={12} />}
-                          {lang === 'ja' ? '相手' : lang === 'en' ? 'Partner' : '同伴'}
+                          {g.partnerBtn}
                         </button>
                       )}
                     </div>
@@ -534,7 +512,7 @@ export const GalleryPage: React.FC = () => {
           {moenotesExtras.comics.length > 0 && (
             <section className="uika-surface p-5">
               <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider" style={{ color: 'var(--uika-text-muted)' }}>
-                {lang === 'ja' ? '公式1コマ漫画ギャラリー' : lang === 'en' ? 'Official 1-Panel Comics' : '官方日常一格漫画'}
+                {g.comicsTitle}
               </h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {moenotesExtras.comics.map((cm) => (
@@ -552,7 +530,7 @@ export const GalleryPage: React.FC = () => {
 
           <section className="uika-surface p-5">
             <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider" style={{ color: 'var(--uika-text-muted)' }}>
-              {lang === 'ja' ? '表情スタンプコレクション' : lang === 'en' ? 'Expression Stickers' : '角色表情贴纸集'}
+              {g.stampsTitle}
             </h2>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
               {moenotesExtras.stamps.map((st) => (
@@ -575,7 +553,7 @@ export const GalleryPage: React.FC = () => {
 
           <section className="space-y-3">
             <h2 className="text-sm font-semibold uppercase tracking-wider" style={{ color: 'var(--uika-text-muted)' }}>
-              {lang === 'ja' ? '舞台・街角背景美術ギャラリー' : lang === 'en' ? 'Stage & Street Scenic Art' : '舞台与街角场景美术画廊'}
+              {g.scenesTitle}
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {moenotesExtras.backgrounds.map((bg) => (
@@ -618,9 +596,9 @@ export const GalleryPage: React.FC = () => {
               <div className="flex gap-1.5">
                 {(
                   [
-                    ['full', lang === 'ja' ? 'フル原画' : lang === 'en' ? 'Full Illustration' : '完整原画', selectedArt.fullUrl],
-                    ['cutout', lang === 'ja' ? '人物のみ' : lang === 'en' ? 'Character Cutout' : '人物透明立绘', selectedArt.cutoutUrl],
-                    ['bg', lang === 'ja' ? '背景美術' : lang === 'en' ? 'Pure Background' : '纯背景美术', selectedArt.bgUrl],
+                    ['full', g.layerFull, selectedArt.fullUrl],
+                    ['cutout', g.layerCutout, selectedArt.cutoutUrl],
+                    ['bg', g.layerBg, selectedArt.bgUrl],
                   ] as const
                 )
                   .filter(([, , u]) => Boolean(u))
@@ -654,7 +632,7 @@ export const GalleryPage: React.FC = () => {
                 className="text-xs font-semibold underline"
                 style={{ color: 'var(--uika-accent-strong)' }}
               >
-                {lang === 'ja' ? '原寸画像を開く' : lang === 'en' ? 'Open Full Resolution' : '新窗口查看原尺寸大图'}
+                {g.openFullRes}
               </a>
             </div>
 
@@ -690,7 +668,7 @@ export const GalleryPage: React.FC = () => {
                   style={{ backgroundColor: 'var(--uika-accent)', color: '#0c0914' }}
                 >
                   {player.playingId === `art-voice-${selectedArt.id}` ? <IconStop size={13} /> : <IconVolume size={14} />}
-                  {lang === 'ja' ? '再生' : lang === 'en' ? 'Play' : '试听独白'}
+                  {g.playMonologue}
                 </button>
               </div>
             )}
