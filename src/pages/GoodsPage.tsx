@@ -2,13 +2,119 @@ import React, { useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import goodsDb from '../data/goods.json';
-import type { GoodsItem } from '../data/types';
+import type { GoodsItem, Lang } from '../data/types';
 import { PageHeader } from '../components/shared/PageHeader';
 import { Modal } from '../components/shared/Modal';
 import { GothicSelect } from '../components/shared/GothicSelect';
 import { SafeImage } from '../components/shared/SafeImage';
 import { IconExternal, IconHeart } from '../components/shared/Icons';
 import { WishlistShareModal } from '../components/goods/WishlistShareModal';
+
+const GOODS_UI_I18N: Record<
+  Lang,
+  {
+    itemTypes: [string, string][];
+    allEras: string;
+    series: [string, string][];
+    exportShare: string;
+    importJson: string;
+    showing: string;
+    localCacheNote: string;
+  }
+> = {
+  'zh-CN': {
+    itemTypes: [
+      ['acstand', '立牌'],
+      ['keyholder', '挂件'],
+      ['badge', '徽章'],
+      ['plush_figure', '毛绒 / 手办'],
+      ['apparel_daily', '服饰 / 日用'],
+      ['board_media', 'CD / 乐器 / 周边'],
+    ],
+    allEras: '全部年份',
+    series: [
+      ['all', '全部系列'],
+      ['theater', 'prima aurora'],
+      ['live', 'LIVE / 巡演'],
+      ['store', '通贩 / 联动'],
+      ['memorial', '生日 / 动画'],
+      ['collector', '模型 / 影音盘'],
+    ],
+    exportShare: '导出收藏单 / 分享图',
+    importJson: '导入',
+    showing: '显示',
+    localCacheNote: '收藏单与配置仅存于当前浏览器本地缓存，多用户互不影响',
+  },
+  'zh-TW': {
+    itemTypes: [
+      ['acstand', '立牌'],
+      ['keyholder', '吊飾 / 掛件'],
+      ['badge', '徽章'],
+      ['plush_figure', '絨毛 / 模型'],
+      ['apparel_daily', '服飾 / 日用'],
+      ['board_media', 'CD / 樂器 / 周邊'],
+    ],
+    allEras: '全部年份',
+    series: [
+      ['all', '全部系列'],
+      ['theater', 'prima aurora'],
+      ['live', 'LIVE / 巡演'],
+      ['store', '通販 / 聯動'],
+      ['memorial', '生日 / 動畫'],
+      ['collector', '模型 / 影音盤'],
+    ],
+    exportShare: '匯出收藏單 / 分享圖',
+    importJson: '匯入',
+    showing: '顯示',
+    localCacheNote: '收藏單與設定僅存於目前瀏覽器本機快取，多用戶互不影響',
+  },
+  ja: {
+    itemTypes: [
+      ['acstand', 'アクリルスタンド'],
+      ['keyholder', 'キーホルダー'],
+      ['badge', '缶バッジ'],
+      ['plush_figure', 'ぬいぐるみ・フィギュア'],
+      ['apparel_daily', 'アパレル・雑貨'],
+      ['board_media', 'CD・BD・機材'],
+    ],
+    allEras: '全年代',
+    series: [
+      ['all', '全シリーズ'],
+      ['theater', 'prima aurora'],
+      ['live', 'LIVE・ツアー'],
+      ['store', 'ストア・コラボ'],
+      ['memorial', 'バースデー・アニメ'],
+      ['collector', 'フィギュア・円盤'],
+    ],
+    exportShare: '共有画像・出力',
+    importJson: '読込',
+    showing: '表示中',
+    localCacheNote: '※ お気に入りはブラウザごとに個別保存されます',
+  },
+  en: {
+    itemTypes: [
+      ['acstand', 'Acrylic Stand'],
+      ['keyholder', 'Keyholder'],
+      ['badge', 'Can Badge'],
+      ['plush_figure', 'Plush & Figure'],
+      ['apparel_daily', 'Apparel & Daily'],
+      ['board_media', 'CD / BD & Gear'],
+    ],
+    allEras: 'All Eras',
+    series: [
+      ['all', 'All Series'],
+      ['theater', 'prima aurora'],
+      ['live', 'LIVE / Tour'],
+      ['store', 'Store / Collab'],
+      ['memorial', 'Birthday / Anime'],
+      ['collector', 'Figure / Disc'],
+    ],
+    exportShare: 'Export Share Card',
+    importJson: 'Import',
+    showing: 'Showing',
+    localCacheNote: 'Wishlist is stored locally in your browser (per-user isolated)',
+  },
+};
 
 export const GoodsPage: React.FC = () => {
   const { t, lang, wishlist, toggleWishlist, importWishlist } = useApp();
@@ -24,6 +130,7 @@ export const GoodsPage: React.FC = () => {
   const [onlyWishlist, setOnlyWishlist] = useState(false);
   const [selectedItem, setSelectedItem] = useState<GoodsItem | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
+  const ui = GOODS_UI_I18N[lang];
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -130,15 +237,7 @@ export const GoodsPage: React.FC = () => {
       <section className="ornate-card mb-6 space-y-3.5 p-4 sm:mb-8 sm:space-y-4 sm:p-6">
         {/* Item Types */}
         <div className="flex flex-wrap items-center gap-2.5">
-          {[
-            ['all', t.common.all],
-            ['acstand', '立牌 / Acrylic Stand'],
-            ['keyholder', '挂件 / Keyholder'],
-            ['badge', '徽章 / Can Badge'],
-            ['plush_figure', '毛绒 / Figure'],
-            ['apparel_daily', '服饰 / Daily'],
-            ['board_media', 'CD / 乐器 / 周边'],
-          ].map(([id, label]) => (
+          {([['all', t.common.all], ...ui.itemTypes] as [string, string][]).map(([id, label]) => (
             <button
               key={id}
               type="button"
@@ -158,7 +257,7 @@ export const GoodsPage: React.FC = () => {
         {/* Series & Era Row */}
         <div className="flex flex-wrap items-center gap-2.5 border-t pt-4" style={{ borderColor: 'var(--uika-border-subtle)' }}>
           {[
-            ['all', 'All Eras'],
+            ['all', ui.allEras],
             ['2026', '2026'],
             ['2025', '2025'],
             ['2023-2024', '2023–2024'],
@@ -182,14 +281,7 @@ export const GoodsPage: React.FC = () => {
             |
           </span>
 
-          {[
-            ['all', 'All Series'],
-            ['theater', 'prima aurora'],
-            ['live', 'LIVE / Tour'],
-            ['store', 'Store / Collab'],
-            ['memorial', 'Birthday / Anime'],
-            ['collector', 'Figure / Gear'],
-          ].map(([id, label]) => (
+          {ui.series.map(([id, label]) => (
             <button
               key={id}
               type="button"
@@ -259,11 +351,7 @@ export const GoodsPage: React.FC = () => {
               }}
               title="Generate Wishlist Share Image & Manage Local Storage"
             >
-              {lang === 'ja'
-                ? '共有画像・出力'
-                : lang === 'en'
-                  ? 'Export Share Card'
-                  : '导出收藏单 / 分享图'}
+              {ui.exportShare}
             </button>
 
             <button
@@ -273,7 +361,7 @@ export const GoodsPage: React.FC = () => {
               style={{ borderColor: 'var(--uika-border-subtle)', color: 'var(--uika-text-soft)' }}
               title="Import Wishlist JSON"
             >
-              {lang === 'ja' ? '読込' : lang === 'en' ? 'Import' : '导入'}
+              {ui.importJson}
             </button>
             <input
               ref={fileInputRef}
@@ -288,17 +376,11 @@ export const GoodsPage: React.FC = () => {
 
       {/* Result Count & Per-Browser Cache Note */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2 text-xs" style={{ color: 'var(--uika-text-muted)' }}>
-        <span>
-          Showing <strong style={{ color: 'var(--uika-accent-strong)' }}>{filtered.length}</strong> / {goods.length}{' '}
+        <span className="tabular-nums">
+          {ui.showing} <strong style={{ color: 'var(--uika-accent-strong)' }}>{filtered.length}</strong> / {goods.length}{' '}
           {t.common.itemsUnit}
         </span>
-        <span className="text-[11px]">
-          {lang === 'ja'
-            ? '※ お気に入りはブラウザごとに個別保存されます'
-            : lang === 'en'
-              ? 'Wishlist is stored locally in your browser (per-user isolated)'
-              : '收藏单与配置仅存于当前浏览器本地缓存，多用户互不影响'}
-        </span>
+        <span className="text-[11px]">{ui.localCacheNote}</span>
       </div>
 
       {/* Goods Grid */}

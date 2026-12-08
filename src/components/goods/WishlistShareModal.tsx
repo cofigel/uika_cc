@@ -118,13 +118,17 @@ export const WishlistShareModal: React.FC<WishlistShareModalProps> = ({
               ? 'ブラウザ個別保存：'
               : lang === 'en'
                 ? 'Per-Browser Isolation: '
-                : '本地浏览器独立缓存：'}
+                : lang === 'zh-TW'
+                  ? '本機瀏覽器獨立快取：'
+                  : '本地浏览器独立缓存：'}
           </span>
           {lang === 'ja'
             ? 'お気に入り・署名・テーマ設定はすべてご利用中のブラウザ（localStorage）にのみ保存され、他の閲覧者には一切影響しません。'
             : lang === 'en'
               ? 'Your wishlist, collector signature, and theme settings are stored strictly in your own browser localStorage and never affect other visitors.'
-              : '所有收藏清单、署名与昼夜主题配置均仅保存在您当前浏览器的本地缓存（localStorage）中，多用户同时访问互不影响。'}
+              : lang === 'zh-TW'
+                ? '所有收藏清單、署名與晝夜主題設定均僅儲存在您目前瀏覽器的本機快取（localStorage）中，多用戶同時造訪互不影響。'
+                : '所有收藏清单、署名与昼夜主题配置均仅保存在您当前浏览器的本地缓存（localStorage）中，多用户同时访问互不影响。'}
         </div>
 
         {/* Controls Panel */}
@@ -132,7 +136,13 @@ export const WishlistShareModal: React.FC<WishlistShareModalProps> = ({
           {/* Theme selector */}
           <div className="md:col-span-5">
             <div className="mb-1.5 text-[11px] font-semibold tracking-wider uppercase" style={{ color: 'var(--uika-text-muted)' }}>
-              {lang === 'ja' ? 'カード装丁テーマ' : lang === 'en' ? 'Card Theme Preset' : '分享图预设风格'}
+              {lang === 'ja'
+                ? 'カード装丁テーマ'
+                : lang === 'en'
+                  ? 'Card Theme Preset'
+                  : lang === 'zh-TW'
+                    ? '分享圖預設風格'
+                    : '分享图预设风格'}
             </div>
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -145,7 +155,7 @@ export const WishlistShareModal: React.FC<WishlistShareModalProps> = ({
                   borderColor: cardTheme === 'doloris' ? '#dfb368' : 'var(--uika-border-subtle)',
                 }}
               >
-                {lang === 'en' ? 'Doloris · Night' : '黑夜假面 · Doloris'}
+                {lang === 'en' ? 'Doloris · Night' : lang === 'zh-TW' ? '黑夜假面 · Doloris' : '黑夜假面 · Doloris'}
               </button>
               <button
                 type="button"
@@ -157,7 +167,7 @@ export const WishlistShareModal: React.FC<WishlistShareModalProps> = ({
                   borderColor: cardTheme === 'uika' ? '#a87a24' : 'var(--uika-border-subtle)',
                 }}
               >
-                {lang === 'en' ? 'Uika · Daylight' : '白昼星光 · Uika'}
+                {lang === 'en' ? 'Uika · Daylight' : lang === 'zh-TW' ? '白晝星光 · Uika' : '白昼星光 · Uika'}
               </button>
             </div>
           </div>
@@ -169,7 +179,13 @@ export const WishlistShareModal: React.FC<WishlistShareModalProps> = ({
               className="mb-1.5 block text-[11px] font-semibold tracking-wider uppercase"
               style={{ color: 'var(--uika-text-muted)' }}
             >
-              {lang === 'ja' ? 'コレクター署名（任意）' : lang === 'en' ? 'Collector Signature' : '收藏家署名（可选）'}
+              {lang === 'ja'
+                ? 'コレクター署名（任意）'
+                : lang === 'en'
+                  ? 'Collector Signature'
+                  : lang === 'zh-TW'
+                    ? '收藏家署名（選填）'
+                    : '收藏家署名（可选）'}
             </label>
             <input
               id="uika-collector-name"
@@ -177,7 +193,15 @@ export const WishlistShareModal: React.FC<WishlistShareModalProps> = ({
               maxLength={32}
               value={collectorName}
               onChange={(e) => setCollectorName(e.target.value)}
-              placeholder={lang === 'en' ? 'e.g. Uika Fan' : '例如：初华推 / 你的昵称'}
+              placeholder={
+                lang === 'en'
+                  ? 'e.g. Uika Fan'
+                  : lang === 'ja'
+                    ? '例：初華推し / ニックネーム'
+                    : lang === 'zh-TW'
+                      ? '例如：初華推 / 你的暱稱'
+                      : '例如：初华推 / 你的昵称'
+              }
               className="w-full border px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--uika-accent)] sm:text-xs"
               style={{
                 backgroundColor: 'var(--uika-bg-subtle)',
@@ -202,10 +226,18 @@ export const WishlistShareModal: React.FC<WishlistShareModalProps> = ({
               {showPrice
                 ? lang === 'en'
                   ? 'Budget & Price: ON'
-                  : '显示参考价格：开'
+                  : lang === 'ja'
+                    ? '参考価格表示：ON'
+                    : lang === 'zh-TW'
+                      ? '顯示參考價格：開'
+                      : '显示参考价格：开'
                 : lang === 'en'
                   ? 'Budget & Price: OFF'
-                  : '显示参考价格：关'}
+                  : lang === 'ja'
+                    ? '参考価格表示：OFF'
+                    : lang === 'zh-TW'
+                      ? '顯示參考價格：關'
+                      : '显示参考价格：关'}
             </button>
           </div>
         </div>
@@ -287,7 +319,13 @@ export const WishlistShareModal: React.FC<WishlistShareModalProps> = ({
               className="cursor-pointer border px-3 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45"
               style={{ borderColor: 'var(--uika-border-subtle)', color: 'var(--uika-text-soft)' }}
             >
-              {lang === 'ja' ? 'JSONバックアップ書出' : lang === 'en' ? 'Export JSON Backup' : '导出 JSON 备份'}
+              {lang === 'ja'
+                ? 'JSONバックアップ書出'
+                : lang === 'en'
+                  ? 'Export JSON Backup'
+                  : lang === 'zh-TW'
+                    ? '匯出 JSON 備份'
+                    : '导出 JSON 备份'}
             </button>
             <button
               type="button"
@@ -295,7 +333,13 @@ export const WishlistShareModal: React.FC<WishlistShareModalProps> = ({
               className="cursor-pointer border px-3 py-1.5 text-xs font-medium transition-colors hover:border-[var(--uika-accent)]"
               style={{ borderColor: 'var(--uika-border-subtle)', color: 'var(--uika-text-soft)' }}
             >
-              {lang === 'ja' ? 'JSONから復元' : lang === 'en' ? 'Import JSON' : '导入 JSON 恢复'}
+              {lang === 'ja'
+                ? 'JSONから復元'
+                : lang === 'en'
+                  ? 'Import JSON'
+                  : lang === 'zh-TW'
+                    ? '匯入 JSON 還原'
+                    : '导入 JSON 恢复'}
             </button>
             {items.length > 0 &&
               (!confirmClear ? (
@@ -305,7 +349,13 @@ export const WishlistShareModal: React.FC<WishlistShareModalProps> = ({
                   className="cursor-pointer border px-3 py-1.5 text-xs font-medium transition-colors"
                   style={{ borderColor: 'var(--uika-border-subtle)', color: 'var(--uika-text-muted)' }}
                 >
-                  {lang === 'en' ? 'Clear Local List' : '清空本地收藏'}
+                  {lang === 'en'
+                    ? 'Clear Local List'
+                    : lang === 'ja'
+                      ? 'リストを空にする'
+                      : lang === 'zh-TW'
+                        ? '清空本機收藏'
+                        : '清空本地收藏'}
                 </button>
               ) : (
                 <button
@@ -317,7 +367,7 @@ export const WishlistShareModal: React.FC<WishlistShareModalProps> = ({
                   className="cursor-pointer border px-3 py-1.5 text-xs font-semibold transition-colors"
                   style={{ borderColor: '#d45d6a', color: '#e87c88', backgroundColor: 'rgba(212, 93, 106, 0.12)' }}
                 >
-                  {lang === 'en' ? 'Confirm Clear?' : '确认清空？'}
+                  {lang === 'en' ? 'Confirm Clear?' : lang === 'ja' ? '本当に削除？' : lang === 'zh-TW' ? '確認清空？' : '确认清空？'}
                 </button>
               ))}
           </div>
@@ -337,7 +387,9 @@ export const WishlistShareModal: React.FC<WishlistShareModalProps> = ({
               ? '共有PNG画像を保存'
               : lang === 'en'
                 ? 'Download Share Image (PNG)'
-                : '下载高清分享图 (PNG)'}
+                : lang === 'zh-TW'
+                  ? '下載高畫質分享圖 (PNG)'
+                  : '下载高清分享图 (PNG)'}
           </button>
         </div>
       </div>
