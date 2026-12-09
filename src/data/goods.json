@@ -1,5 +1,45 @@
 [
   {
+    "id": "bd-exitus-taipei-2027",
+    "era": "2026",
+    "category": "collector",
+    "itemType": "board_media",
+    "itemTypeLabel": "Blu-ray",
+    "badge": "2027.03 台北追加公演 BD",
+    "charTag": "Ave Mujica 初海外単独公演 2DAYS",
+    "title": "【Blu-ray】Ave Mujica LIVE TOUR 2026「Exitus」台北追加公演 Blu-ray",
+    "priceText": "11,000円(税込)",
+    "priceNum": 11000,
+    "types": "Blu-ray（品番：BRMM-11142）",
+    "size": "2026.08.08–09 台北・林口體育館 2DAYS 全編収録",
+    "releaseDate": "2027/03/10 発売予定",
+    "officialUrl": "https://bushiroad-store.com/products/2000336467421",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujicaLIVETOUR2026_Exitus_Blu-ray_BRMM-11142.jpg",
+    "illustType": "disc",
+    "desc": "Ave Mujica 初の海外単独公演となった LIVE TOUR 2026「Exitus」台北追加公演 2DAYS を余すことなく収録した公式 Blu-ray。",
+    "sortOrder": 1
+  },
+  {
+    "id": "cd-4th-single-2027",
+    "era": "2026",
+    "category": "collector",
+    "itemType": "board_media",
+    "itemTypeLabel": "CD Single",
+    "badge": "2027.01 続編アニメ OP",
+    "charTag": "Ave Mujica 4th Single",
+    "title": "Ave Mujica 4th Single「タイトル未定」",
+    "priceText": "1,100円(税込)",
+    "priceNum": 1100,
+    "types": "CD（品番：BRMM-11139 / 初回封入「Anima Incorrupta」抽選申込券）",
+    "size": "全2曲収録（表題曲＋instrumental）",
+    "releaseDate": "2027/01/27 発売予定",
+    "officialUrl": "https://bushiroad-store.com/products/2000333008511",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/NOIMAGE_93231021-06b0-46fc-b8fe-1ee2f42a9614.jpg",
+    "illustType": "disc",
+    "desc": "TVアニメ「BanG Dream! MyGO!!!!! // Ave Mujica」オープニングテーマを収録した 4th Single。初回生産分にはリリース記念ライブ「Anima Incorrupta」抽選申込券を封入。",
+    "sortOrder": 2
+  },
+  {
     "id": "gsc-nendoroid-doloris",
     "era": "2026",
     "category": "collector",
@@ -17,7 +57,7 @@
     "imageUrl": "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1138601/8CWp5kvtDamYZxRPJUiMTG1e3gN02KuS.jpg",
     "illustType": "figure",
     "desc": "グッドスマイルカンパニー公式ねんどろいど。表情パーツ「舞台顔」「歌唱顔」「笑顔」に加え、「仮面」「手持ち仮面」「ギター＆ピック」が付属しステージと素顔の両方を再現可能。",
-    "sortOrder": 1
+    "sortOrder": 3
   },
   {
     "id": "yumenui-avemujica-doloris",
@@ -37,7 +77,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/4570194503893_box_c36fff10-bc09-48fd-b39b-1f555c92611b.jpg?v=1788942579",
     "illustType": "figure",
     "desc": "夢見るまなざしが特徴のコレクタブルぬいぐるみシリーズ『ゆめぬい』Ave Mujica編。",
-    "sortOrder": 2
+    "sortOrder": 4
   },
   {
     "id": "movie-prima-aurora-bluray",
@@ -57,7 +97,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BanGDream_AveMujicaprimaaurora_Blu-ray_BRMM-11117.jpg?v=1792565053",
     "illustType": "clearfile",
     "desc": "2026年10月16日公開の完全新作映画『BanG Dream! Ave Mujica prima aurora』公式Blu-ray。映画本編に加え、Ave Mujicaマナー講座劇場や特別舞台挨拶映像を収録。",
-    "sortOrder": 3
+    "sortOrder": 5
   },
   {
     "id": "suyarin-minichara-acstand-2026",
@@ -77,7 +117,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/4570194503114_1_pack.jpg?v=1788942621",
     "illustType": "acstand-store",
     "desc": "居眠り姿が愛らしい「すやりんver.」描き起こしミニキャラアクリルスタンド。",
-    "sortOrder": 4
+    "sortOrder": 6
   },
   {
     "id": "curtain-time-artboard-2026",
@@ -97,7 +137,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/bilibili_AKboard_02_ari.jpg?v=1792745646",
     "illustType": "clearfile",
     "desc": "「Tea Time & Curtain Time」企画より、幕間の優雅な装いを描いたAve Mujica公式アクリルアートボード。",
-    "sortOrder": 5
+    "sortOrder": 7
   },
   {
     "id": "curtain-time-canbadge-2026",
@@ -117,7 +157,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/bilibili_AveMujica_canbadge_ari.jpg?v=1792745813",
     "illustType": "holocan",
     "desc": "「Curtain Time ver.」描き下ろしイラストを使用したAve Mujicaトレーディング缶バッジ。",
-    "sortOrder": 6
+    "sortOrder": 8
   },
   {
     "id": "suyarin-rubber-strap-avemujica",
@@ -137,7 +177,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/4570194489968_1_pack.jpg?v=1783908869",
     "illustType": "ackey-store",
     "desc": "すやすや眠るデフォルメ姿を描いたAve Mujica公式ラバーストラップ。",
-    "sortOrder": 7
+    "sortOrder": 9
   },
   {
     "id": "movie-rubbermat-vol2161",
@@ -157,7 +197,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_playmat01_cut_sample.jpg?v=1787640920",
     "illustType": "clearfile",
     "desc": "映画『BanG Dream! Ave Mujica prima aurora』キービジュアルを大判サイズであしらった公式デスク＆プレイマット。",
-    "sortOrder": 8
+    "sortOrder": 10
   },
   {
     "id": "minialbum-kami-no-na-wo-special",
@@ -177,7 +217,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BRMM-11071__AveMujica_Album_5_000.jpg?v=1785224922",
     "illustType": "clearfile",
     "desc": "映画『BanG Dream! Ave Mujica prima aurora』挿入歌を収録したミニアルバム。初華（ドロリス）が紡ぐ詞世界と重厚な7弦サウンドを結集。",
-    "sortOrder": 9
+    "sortOrder": 11
   },
   {
     "id": "live-7th-virtus-big-acstand",
@@ -197,7 +237,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/am_virtus_big_acst_1_3_ari.jpg?v=1792128153",
     "illustType": "virtus",
     "desc": "7th LIVE「Virtus」描き下ろしドロリスを圧倒的な存在感で飾れる特大サイズアクリルスタンド。",
-    "sortOrder": 10
+    "sortOrder": 12
   },
   {
     "id": "live-7th-virtus-masquerade-mask",
@@ -217,7 +257,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/am_masquerade_mask_vol3_ari.jpg?v=1789369657",
     "illustType": "cap",
     "desc": "Ave Mujicaの象徴である仮面舞踏会モチーフを再現した7th LIVE「Virtus」記念マスカレードマスク第3弾。",
-    "sortOrder": 11
+    "sortOrder": 13
   },
   {
     "id": "ganso-bandorichan-yurayura-doloris",
@@ -237,7 +277,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/1_BD_YURAacst_sample_17_ari.jpg?v=1788760431",
     "illustType": "acstand-store",
     "desc": "ミニアニメ『元祖！バンドリちゃん』より、ゆらゆら揺れるドロリスのアクリルスタンド＆三角初華アクリルバッジ。",
-    "sortOrder": 12
+    "sortOrder": 14
   },
   {
     "id": "ournotes-atre-live-acstand-doloris",
@@ -257,7 +297,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/11_BD_ON_Acst_AM_sample_1_ari.jpg?v=1789462454",
     "illustType": "acstand-kv",
     "desc": "BanG Dream! × アトレ秋葉原 POP UP STORE 2026にて登場した『Our Notes』ライブ衣装姿のドロリスアクリルスタンド＆オーロラキーホルダー。",
-    "sortOrder": 13
+    "sortOrder": 15
   },
   {
     "id": "ournotes-casual-uika-acstand",
@@ -277,11 +317,11 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BD_ournotes_acst_2_1_ari_35727e1b-4e8a-42c8-9351-6827f62632fc.jpg?v=1785385841",
     "illustType": "acstand-store",
     "desc": "ステージを降りた優しい日常私服姿の三角初華を描いたアクリルスタンド＆お名前アクリルバッジ。",
-    "sortOrder": 14
+    "sortOrder": 16
   },
   {
     "id": "movie-acstand-kv",
-    "sortOrder": 15,
+    "sortOrder": 17,
     "era": "2026",
     "category": "theater",
     "itemType": "acstand",
@@ -301,7 +341,7 @@
   },
   {
     "id": "store-acstand-general",
-    "sortOrder": 16,
+    "sortOrder": 18,
     "era": "2026",
     "category": "theater",
     "itemType": "acstand",
@@ -321,7 +361,7 @@
   },
   {
     "id": "movie-brooch-keyholder",
-    "sortOrder": 17,
+    "sortOrder": 19,
     "era": "2026",
     "category": "theater",
     "itemType": "keyholder",
@@ -341,7 +381,7 @@
   },
   {
     "id": "movie-costume-keyholder",
-    "sortOrder": 18,
+    "sortOrder": 20,
     "era": "2026",
     "category": "theater",
     "itemType": "keyholder",
@@ -361,7 +401,7 @@
   },
   {
     "id": "store-ackey-general",
-    "sortOrder": 19,
+    "sortOrder": 21,
     "era": "2026",
     "category": "theater",
     "itemType": "keyholder",
@@ -381,7 +421,7 @@
   },
   {
     "id": "movie-holocan-set",
-    "sortOrder": 20,
+    "sortOrder": 22,
     "era": "2026",
     "category": "theater",
     "itemType": "badge",
@@ -401,7 +441,7 @@
   },
   {
     "id": "movie-trading-block",
-    "sortOrder": 21,
+    "sortOrder": 23,
     "era": "2026",
     "category": "theater",
     "itemType": "board_media",
@@ -421,7 +461,7 @@
   },
   {
     "id": "movie-clearfile-set",
-    "sortOrder": 22,
+    "sortOrder": 24,
     "era": "2026",
     "category": "theater",
     "itemType": "board_media",
@@ -441,7 +481,7 @@
   },
   {
     "id": "live-7th-virtus-stand",
-    "sortOrder": 23,
+    "sortOrder": 25,
     "era": "2026",
     "category": "live",
     "itemType": "acstand",
@@ -461,7 +501,7 @@
   },
   {
     "id": "our-notes-c108-acstand",
-    "sortOrder": 24,
+    "sortOrder": 26,
     "era": "2026",
     "category": "store",
     "itemType": "acstand",
@@ -481,7 +521,7 @@
   },
   {
     "id": "our-notes-c108-namebadge",
-    "sortOrder": 25,
+    "sortOrder": 27,
     "era": "2026",
     "category": "store",
     "itemType": "badge",
@@ -501,7 +541,7 @@
   },
   {
     "id": "yuukyuu-no-shirabe-acstand",
-    "sortOrder": 26,
+    "sortOrder": 28,
     "era": "2026",
     "category": "store",
     "itemType": "acstand",
@@ -521,7 +561,7 @@
   },
   {
     "id": "chamrii-mini-senbitouryou",
-    "sortOrder": 27,
+    "sortOrder": 29,
     "era": "2026",
     "category": "collector",
     "itemType": "plush_figure",
@@ -541,7 +581,7 @@
   },
   {
     "id": "summer-travel-2026-acstand",
-    "sortOrder": 28,
+    "sortOrder": 30,
     "era": "2026",
     "category": "store",
     "itemType": "acstand",
@@ -561,7 +601,7 @@
   },
   {
     "id": "birthday-vol2-acstand",
-    "sortOrder": 29,
+    "sortOrder": 31,
     "era": "2026",
     "category": "memorial",
     "itemType": "acstand",
@@ -581,7 +621,7 @@
   },
   {
     "id": "gonin-no-soiree-actor",
-    "sortOrder": 30,
+    "sortOrder": 32,
     "era": "2026",
     "category": "store",
     "itemType": "apparel_daily",
@@ -601,7 +641,7 @@
   },
   {
     "id": "live-tour-2026-exitus",
-    "sortOrder": 31,
+    "sortOrder": 33,
     "era": "2026",
     "category": "live",
     "itemType": "acstand",
@@ -621,7 +661,7 @@
   },
   {
     "id": "twoman-moment-memory-acstand",
-    "sortOrder": 32,
+    "sortOrder": 34,
     "era": "2026",
     "category": "live",
     "itemType": "acstand",
@@ -641,7 +681,7 @@
   },
   {
     "id": "twoman-moment-memory-carabiner",
-    "sortOrder": 33,
+    "sortOrder": 35,
     "era": "2026",
     "category": "live",
     "itemType": "keyholder",
@@ -661,7 +701,7 @@
   },
   {
     "id": "yahonui-doloris-plush",
-    "sortOrder": 34,
+    "sortOrder": 36,
     "era": "2026",
     "category": "collector",
     "itemType": "plush_figure",
@@ -681,7 +721,7 @@
   },
   {
     "id": "masquerade-acstand",
-    "sortOrder": 35,
+    "sortOrder": 37,
     "era": "2026",
     "category": "store",
     "itemType": "acstand",
@@ -701,7 +741,7 @@
   },
   {
     "id": "live-10th-in-the-name-of-bd",
-    "sortOrder": 36,
+    "sortOrder": 38,
     "era": "2026",
     "category": "live",
     "itemType": "acstand",
@@ -721,7 +761,7 @@
   },
   {
     "id": "palverse-pale-doloris-fig",
-    "sortOrder": 37,
+    "sortOrder": 39,
     "era": "2026",
     "category": "collector",
     "itemType": "plush_figure",
@@ -741,7 +781,7 @@
   },
   {
     "id": "figure-uniform-ver",
-    "sortOrder": 38,
+    "sortOrder": 40,
     "era": "2026",
     "category": "collector",
     "itemType": "plush_figure",
@@ -777,7 +817,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_movie_can_ACstand_1_ari.jpg?v=1790574258",
     "illustType": "acstand-store",
     "desc": "映画『BanG Dream! Ave Mujica prima aurora』劇場販売公式アクリルスタンド（三角初華）。",
-    "sortOrder": 39
+    "sortOrder": 41
   },
   {
     "id": "prima-aurora-keyholder-uika",
@@ -797,7 +837,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_acky_1_ari.jpg?v=1790309692",
     "illustType": "keyholder",
     "desc": "映画『BanG Dream! Ave Mujica prima aurora』劇場販売公式アクリルキーホルダー（三角初華）。",
-    "sortOrder": 40
+    "sortOrder": 42
   },
   {
     "id": "prima-aurora-costume-keyholder-doloris",
@@ -817,7 +857,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_isyouAC_hanshita_1_ari.jpg?v=1790311259",
     "illustType": "keyholder",
     "desc": "映画『BanG Dream! Ave Mujica prima aurora』より、ドロリスのステージ衣装を象った公式アクリルキーホルダー。",
-    "sortOrder": 41
+    "sortOrder": 43
   },
   {
     "id": "ournotes-live-keyholder-doloris",
@@ -837,7 +877,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/12_BD_ON_AuroraAckey_AM_sample_1_ari.jpg?v=1789463041",
     "illustType": "keyholder",
     "desc": "新作アプリ『BanG Dream! Our Notes』ライブ衣装ver.イラストを使用したドロリス公式アクリルキーホルダー。",
-    "sortOrder": 42
+    "sortOrder": 44
   },
   {
     "id": "ournotes-keyholder-doloris",
@@ -857,7 +897,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BDP_ON_Bilibili_AK_02_ari.jpg?v=1785394930",
     "illustType": "keyholder",
     "desc": "『BanG Dream! Our Notes』公式ビジュアルを使用したドロリス・アクリルキーホルダー。",
-    "sortOrder": 43
+    "sortOrder": 45
   },
   {
     "id": "ournotes-namebadge-uika",
@@ -877,7 +917,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/bd_on_acb_2_1_ari.jpg?v=1785383879",
     "illustType": "holocan",
     "desc": "『BanG Dream! Our Notes』私服ver.の三角初華をデザインしたお名前アクリルバッジ。",
-    "sortOrder": 44
+    "sortOrder": 46
   },
   {
     "id": "soiree-acstand-doloris",
@@ -897,7 +937,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/Ave-Mujica-MM_acstand_01_ari.jpg?v=1779239948",
     "illustType": "acstand-store",
     "desc": "「五人のソワレver.」描き下ろし企画より、アクター（ドロリス）の公式アクリルスタンド。",
-    "sortOrder": 45
+    "sortOrder": 47
   },
   {
     "id": "soiree-coaster-doloris",
@@ -917,7 +957,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/Ave-Mujica-MM_coaster_01_ari.jpg?v=1779239787",
     "illustType": "clearfile",
     "desc": "飾って楽しめるスタンド付き仕様。「五人のソワレver.」アクター（ドロリス）公式アクリルコースター。",
-    "sortOrder": 46
+    "sortOrder": 48
   },
   {
     "id": "soiree-ballpen-doloris",
@@ -937,7 +977,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_MM_ballpen_01_ari_f54170e4-c9cd-40fd-accd-b79170f4301e.jpg?v=1779687376",
     "illustType": "keyholder",
     "desc": "「五人のソワレver.」アクター（ドロリス）のアクリルチャームが揺れる公式ボールペン。",
-    "sortOrder": 47
+    "sortOrder": 49
   },
   {
     "id": "prima-aurora-pamphlet",
@@ -957,7 +997,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujicaprimaaurora__fix.jpg?v=1785384300",
     "illustType": "clearfile",
     "desc": "映画『BanG Dream! Ave Mujica prima aurora』公式劇場パンフレット。作品解説やキャストインタビュー等を収録。",
-    "sortOrder": 48
+    "sortOrder": 50
   },
   {
     "id": "virtus-7th-tshirt-l",
@@ -977,7 +1017,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AM_7th_Tshirts_ari_2db3f7fb-cc75-4ccc-946c-e7bb91b06b6a.jpg?v=1789368855",
     "illustType": "clearfile",
     "desc": "Ave Mujica 7th LIVE「Virtus」（2026年10月24・25日開催）公式ライブTシャツ。",
-    "sortOrder": 49
+    "sortOrder": 51
   },
   {
     "id": "exitus-tour-tshirt-tokyo",
@@ -997,7 +1037,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_live_Exitus_T-shirt_ari_767e9c4e-8449-4264-a95d-91d7bbc3e0dd.jpg?v=1780296530",
     "illustType": "clearfile",
     "desc": "Ave Mujica LIVE TOUR 2026「Exitus」東京公演モチーフ公式ツアーTシャツ。",
-    "sortOrder": 50
+    "sortOrder": 52
   },
   {
     "id": "moment-memory-bd-limited",
@@ -1017,7 +1057,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BRMM-11079.jpg?v=1782870451",
     "illustType": "clearfile",
     "desc": "MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」Blu-ray【5,000枚限定生産特装版】。",
-    "sortOrder": 51
+    "sortOrder": 53
   },
   {
     "id": "moment-memory-rubbermat",
@@ -1037,7 +1077,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/EVENT_BanGDream_TCGFes__playmat01_sample.png?v=1778745294",
     "illustType": "clearfile",
     "desc": "ブシロード ラバーマットコレクション V2 エクストラVol.214『BanG Dream! Ave Mujica』moment / memory ver.。",
-    "sortOrder": 52
+    "sortOrder": 54
   },
   {
     "id": "best-album-ave-musica-limited",
@@ -1057,7 +1097,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/CD_BRMM-11046.jpg?v=1775118367",
     "illustType": "clearfile",
     "desc": "Ave Mujica Best Album『Ave Música』数量限定生産特装盤。代表曲と新録・映像特典を網羅した決定版。",
-    "sortOrder": 53
+    "sortOrder": 55
   },
   {
     "id": "comic-canbadge-2026",
@@ -1077,7 +1117,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/ea23b58e42764219c738ecadda99d60a.jpg?v=1772778491",
     "illustType": "holocan",
     "desc": "コミカライズイラストを使用した『BanG Dream!』MyGO!!!!!・Ave Mujica公式トレーディング缶バッジ。",
-    "sortOrder": 54
+    "sortOrder": 56
   },
   {
     "id": "10th-anniv-towel-avemujica",
@@ -1097,7 +1137,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BD_towl_9_ari.jpg?v=1769044379",
     "illustType": "clearfile",
     "desc": "BanG Dream! 10th Anniversary LIVE「In the name of BanG Dream!」Ave Mujica公式マフラータオル。",
-    "sortOrder": 55
+    "sortOrder": 57
   },
   {
     "id": "moment-memory-holo-badge",
@@ -1117,11 +1157,11 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/mm_live_trcan_ari.jpg?v=1768885144",
     "illustType": "holocan",
     "desc": "MyGO!!!!!×Ave Mujica ツーマンライブ「moment / memory」公式トレーディングホログラム缶バッジ。",
-    "sortOrder": 56
+    "sortOrder": 58
   },
   {
     "id": "nishikihanayume-slide-key",
-    "sortOrder": 57,
+    "sortOrder": 59,
     "era": "2025",
     "category": "store",
     "itemType": "keyholder",
@@ -1157,11 +1197,11 @@
     "imageUrl": "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1137873/be877903e09c7d58fb66c75bd86b1875.jpg",
     "illustType": "figure",
     "desc": "花咲川女子学園の冬制服姿の三角初華を再現したグッドスマイルカンパニー公式ぬいぐるみ。ドロリス衣装版と並べて飾れる定番アイテム。",
-    "sortOrder": 58
+    "sortOrder": 60
   },
   {
     "id": "symphony-ver-2025-acstand",
-    "sortOrder": 59,
+    "sortOrder": 61,
     "era": "2025",
     "category": "store",
     "itemType": "acstand",
@@ -1181,7 +1221,7 @@
   },
   {
     "id": "symphony-ver-2025-snskey",
-    "sortOrder": 60,
+    "sortOrder": 62,
     "era": "2025",
     "category": "store",
     "itemType": "keyholder",
@@ -1201,7 +1241,7 @@
   },
   {
     "id": "live-6th-ulterius-acstand",
-    "sortOrder": 61,
+    "sortOrder": 63,
     "era": "2025",
     "category": "live",
     "itemType": "acstand",
@@ -1221,7 +1261,7 @@
   },
   {
     "id": "live-6th-ulterius-passcase",
-    "sortOrder": 62,
+    "sortOrder": 64,
     "era": "2025",
     "category": "live",
     "itemType": "apparel_daily",
@@ -1241,7 +1281,7 @@
   },
   {
     "id": "palverse-kirarin-acstand",
-    "sortOrder": 63,
+    "sortOrder": 65,
     "era": "2025",
     "category": "store",
     "itemType": "acstand",
@@ -1261,7 +1301,7 @@
   },
   {
     "id": "anisama-2025-symbol-air-key",
-    "sortOrder": 64,
+    "sortOrder": 66,
     "era": "2025",
     "category": "store",
     "itemType": "keyholder",
@@ -1281,7 +1321,7 @@
   },
   {
     "id": "anisama-2025-symbol-air",
-    "sortOrder": 65,
+    "sortOrder": 67,
     "era": "2025",
     "category": "live",
     "itemType": "keyholder",
@@ -1301,7 +1341,7 @@
   },
   {
     "id": "nobusawa-exhibition-vol1-panel",
-    "sortOrder": 66,
+    "sortOrder": 68,
     "era": "2025",
     "category": "store",
     "itemType": "board_media",
@@ -1321,7 +1361,7 @@
   },
   {
     "id": "live-5th-nova-historia-acstand",
-    "sortOrder": 67,
+    "sortOrder": 69,
     "era": "2025",
     "category": "live",
     "itemType": "acstand",
@@ -1341,7 +1381,7 @@
   },
   {
     "id": "nishikihanayume-diorama-acstand",
-    "sortOrder": 68,
+    "sortOrder": 70,
     "era": "2025",
     "category": "store",
     "itemType": "acstand",
@@ -1361,7 +1401,7 @@
   },
   {
     "id": "nishikihanayume-oval-canbadge",
-    "sortOrder": 69,
+    "sortOrder": 71,
     "era": "2025",
     "category": "store",
     "itemType": "badge",
@@ -1381,7 +1421,7 @@
   },
   {
     "id": "gsc-plush-doloris-2025",
-    "sortOrder": 70,
+    "sortOrder": 72,
     "era": "2025",
     "category": "collector",
     "itemType": "plush_figure",
@@ -1401,7 +1441,7 @@
   },
   {
     "id": "birthday-vol1-2025-acstand",
-    "sortOrder": 71,
+    "sortOrder": 73,
     "era": "2025",
     "category": "memorial",
     "itemType": "acstand",
@@ -1421,7 +1461,7 @@
   },
   {
     "id": "bd-10th-anniv-doloris-acstand",
-    "sortOrder": 72,
+    "sortOrder": 74,
     "era": "2025",
     "category": "store",
     "itemType": "acstand",
@@ -1441,7 +1481,7 @@
   },
   {
     "id": "gigo-night-owl-2025",
-    "sortOrder": 73,
+    "sortOrder": 75,
     "era": "2025",
     "category": "store",
     "itemType": "keyholder",
@@ -1461,7 +1501,7 @@
   },
   {
     "id": "joint-live-wakaremichi-acstand",
-    "sortOrder": 74,
+    "sortOrder": 76,
     "era": "2025",
     "category": "live",
     "itemType": "acstand",
@@ -1481,7 +1521,7 @@
   },
   {
     "id": "joint-live-wakaremichi-cube-key",
-    "sortOrder": 75,
+    "sortOrder": 77,
     "era": "2025",
     "category": "live",
     "itemType": "keyholder",
@@ -1501,7 +1541,7 @@
   },
   {
     "id": "artist-acstand-sasaki-riko",
-    "sortOrder": 76,
+    "sortOrder": 78,
     "era": "2025",
     "category": "live",
     "itemType": "acstand",
@@ -1521,7 +1561,7 @@
   },
   {
     "id": "memorial-velour-cap",
-    "sortOrder": 77,
+    "sortOrder": 79,
     "era": "2025",
     "category": "memorial",
     "itemType": "apparel_daily",
@@ -1541,7 +1581,7 @@
   },
   {
     "id": "popup-2025-diorama-acstand",
-    "sortOrder": 78,
+    "sortOrder": 80,
     "era": "2025",
     "category": "store",
     "itemType": "acstand",
@@ -1561,7 +1601,7 @@
   },
   {
     "id": "memorial-vol1-2ren-keyholder",
-    "sortOrder": 79,
+    "sortOrder": 81,
     "era": "2025",
     "category": "memorial",
     "itemType": "keyholder",
@@ -1581,7 +1621,7 @@
   },
   {
     "id": "memorial-vol1-canbadge",
-    "sortOrder": 80,
+    "sortOrder": 82,
     "era": "2025",
     "category": "memorial",
     "itemType": "badge",
@@ -1617,7 +1657,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AVe-Mujica_BigSilhouette_vol2_ari.jpg?v=1762929472",
     "illustType": "clearfile",
     "desc": "Ave Mujica 6th LIVE「Ulterius Procedere」公式ライブタオル。",
-    "sortOrder": 81
+    "sortOrder": 83
   },
   {
     "id": "palverse-heart-badge",
@@ -1637,7 +1677,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BDP_PV_canbadge_B_ari.jpg?v=1760496111",
     "illustType": "holocan",
     "desc": "PalVerse『BanG Dream! Ave Mujica』デフォルメイラスト使用のトレーディングハート型缶バッジ。",
-    "sortOrder": 82
+    "sortOrder": 84
   },
   {
     "id": "single-3rd-sophie-cd",
@@ -1657,7 +1697,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BRMM-11001_AveMujica.jpg?v=1755766891",
     "illustType": "clearfile",
     "desc": "Ave Mujica 3rd Single『'S/' The Way / Sophie』公式CD。ドロリスの劇的な歌唱が際立つ両A面シングル。",
-    "sortOrder": 83
+    "sortOrder": 85
   },
   {
     "id": "nova-historia-5th-badge",
@@ -1677,7 +1717,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_NovaHistoria_badge_ari.jpg?v=1750306802",
     "illustType": "holocan",
     "desc": "Ave Mujica 5th LIVE「Nova Historia」公式トレーディング缶バッジ。",
-    "sortOrder": 84
+    "sortOrder": 86
   },
   {
     "id": "nightowl-canbadge",
@@ -1697,7 +1737,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_GiGO_tsuika_badge_ari.jpg?v=1743399860",
     "illustType": "holocan",
     "desc": "「Night Owl ver.」side Ave Mujica公式トレーディング缶バッジ。",
-    "sortOrder": 85
+    "sortOrder": 87
   },
   {
     "id": "waterproof-bag-avemujica",
@@ -1717,7 +1757,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BDP_MygoAve_GiGO_bag2_ari.jpg?v=1743400327",
     "illustType": "clearfile",
     "desc": "雨天のライブ遠征や普段使いにも活躍するAve Mujica公式防水バッグ。",
-    "sortOrder": 86
+    "sortOrder": 88
   },
   {
     "id": "album-1st-completeness",
@@ -1737,7 +1777,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/RMM-10917_Ave-Mujica-1st-Album.jpg?v=1739419750",
     "illustType": "clearfile",
     "desc": "TVアニメ『BanG Dream! Ave Mujica』劇中歌・OP/EDを完全収録した1st Album『Completeness』。",
-    "sortOrder": 87
+    "sortOrder": 89
   },
   {
     "id": "tv-anime-bd-vol1",
@@ -1757,7 +1797,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BRMM-10924_Ave-Mujica.jpg?v=1741325980",
     "illustType": "clearfile",
     "desc": "TVアニメ『BanG Dream! Ave Mujica』公式Blu-ray上巻。ドロリス／三角初華の物語の幕開けを収録。",
-    "sortOrder": 88
+    "sortOrder": 90
   },
   {
     "id": "ed-foil-canbadge-2025",
@@ -1777,7 +1817,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_Memorial_kan_ED_ari.jpg?v=1736216730",
     "illustType": "holocan",
     "desc": "TVアニメEDビジュアルを使用した豪華箔押し仕様の公式トレーディング缶バッジ。",
-    "sortOrder": 89
+    "sortOrder": 91
   },
   {
     "id": "dualitas-square-badge",
@@ -1797,7 +1837,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BDP_AveMujica_shikakuican_ari_set.jpg?v=1736384654",
     "illustType": "holocan",
     "desc": "二面性をテーマにした「Dualitas ver.」公式トレーディングしかくい缶バッジ。",
-    "sortOrder": 90
+    "sortOrder": 92
   },
   {
     "id": "single-2nd-killkiss-bd",
@@ -1817,7 +1857,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BRMM-10886_Ave-Mujica-2ndSG.jpg?v=1729064381",
     "illustType": "clearfile",
     "desc": "TVアニメOPテーマ『KiLLKiSS』＆EDテーマ『Georgette Me, Georgette You』収録の2nd Single生産限定盤。",
-    "sortOrder": 91
+    "sortOrder": 93
   },
   {
     "id": "palverse-acbadge-doloris",
@@ -1837,7 +1877,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/MG_AM_popup_namebadge_B_1_ari.jpg?v=1760495124",
     "illustType": "holocan",
     "desc": "デフォルメシリーズ『PalVerse』のドロリス描き起こしイラストを使用した公式アクリルバッジ。",
-    "sortOrder": 92
+    "sortOrder": 94
   },
   {
     "id": "knight-sns-keyholder-doloris",
@@ -1857,7 +1897,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/1_ari_48365f18-f19c-4344-be13-b45e839162bd.jpg?v=1761786936",
     "illustType": "keyholder",
     "desc": "騎士モチーフの「knight ver.」描き下ろしを使用したドロリス公式SNS風アクリルキーホルダー。",
-    "sortOrder": 93
+    "sortOrder": 95
   },
   {
     "id": "nightowl-keyholder-doloris",
@@ -1877,7 +1917,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BDP_MygoAve_GiGO_ackey_sample_06_ari.jpg?v=1743400068",
     "illustType": "keyholder",
     "desc": "夜の装いをテーマにした「Night Owl ver.」のドロリス公式アクリルキーホルダー。",
-    "sortOrder": 94
+    "sortOrder": 96
   },
   {
     "id": "poncho-blanket-avemujica",
@@ -1897,7 +1937,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AVe-Mujica_PC_1_ari.jpg?v=1762929265",
     "illustType": "clearfile",
     "desc": "Ave Mujicaのゴシックな世界観を纏える公式フード付きポンチョブランケット。",
-    "sortOrder": 95
+    "sortOrder": 97
   },
   {
     "id": "ulterius-6th-canbadge",
@@ -1917,11 +1957,11 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica6th_CanBadge_ari.jpg?v=1762928677",
     "illustType": "holocan",
     "desc": "Ave Mujica 6th LIVE「Ulterius Procedere」（東京・大阪公演）公式トレーディング缶バッジ。",
-    "sortOrder": 96
+    "sortOrder": 98
   },
   {
     "id": "schecter-doloris-7string",
-    "sortOrder": 97,
+    "sortOrder": 99,
     "era": "2023-2024",
     "category": "collector",
     "itemType": "board_media",
@@ -1941,7 +1981,7 @@
   },
   {
     "id": "deck-holder-v3-vol1013-doloris",
-    "sortOrder": 98,
+    "sortOrder": 100,
     "era": "2023-2024",
     "category": "collector",
     "itemType": "apparel_daily",
@@ -1961,7 +2001,7 @@
   },
   {
     "id": "live-4th-adventus-acstand",
-    "sortOrder": 99,
+    "sortOrder": 101,
     "era": "2023-2024",
     "category": "live",
     "itemType": "acstand",
@@ -1981,7 +2021,7 @@
   },
   {
     "id": "live-3rd-veritas-acstand",
-    "sortOrder": 100,
+    "sortOrder": 102,
     "era": "2023-2024",
     "category": "live",
     "itemType": "acstand",
@@ -2001,7 +2041,7 @@
   },
   {
     "id": "live-1st-perdere-omnia-acstand",
-    "sortOrder": 101,
+    "sortOrder": 103,
     "era": "2023-2024",
     "category": "live",
     "itemType": "acstand",
@@ -2021,7 +2061,7 @@
   },
   {
     "id": "debut-2023-alea-jacta-est-bd",
-    "sortOrder": 102,
+    "sortOrder": 104,
     "era": "2023-2024",
     "category": "collector",
     "itemType": "board_media",
@@ -2057,7 +2097,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BRMM-10836_Ave-Mujica.jpg?v=1724029923",
     "illustType": "clearfile",
     "desc": "1st LIVE「Perdere Omnia」映像を収録したAve MujicaミニAlbum『ELEMENTS』Blu-ray付生産限定盤。",
-    "sortOrder": 103
+    "sortOrder": 105
   },
   {
     "id": "single-1st-subarashiki",
@@ -2077,6 +2117,6 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BRMM-10786_Ave-Mujica-1st.jpg?v=1706162748",
     "illustType": "clearfile",
     "desc": "Ave Mujica記念すべき1st Single『素晴らしき世界 でも どこにもない場所』。",
-    "sortOrder": 104
+    "sortOrder": 106
   }
 ]

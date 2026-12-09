@@ -44,14 +44,14 @@ export const zhCN: UiMessages = {
       {
         path: '/chronicle',
         code: 'HALL 01',
-        badge: '2023–2027 年表 · 动画全季 · 7th LIVE',
+        badge: '2023–2027 年表 · 动画全季 · 8th LIVE',
         title: '纪事 · 动画与现场',
-        desc: '串联《It\'s MyGO!!!!!》《Ave Mujica》TV 动画分集弧光、剧场版《prima aurora》与 0th–7th LIVE 现实公演历程。',
+        desc: '串联《It\'s MyGO!!!!!》《Ave Mujica》TV 动画分集弧光、剧场版《prima aurora》、续篇动画与 0th–8th LIVE 现实公演历程。',
       },
       {
         path: '/music',
         code: 'HALL 02',
-        badge: '10 部影音盘 · sumimi · 词作意象 · 7弦琴',
+        badge: '12 部影音盘 · sumimi · 词作意象 · 7弦琴',
         title: '音乐 · 词作与器材',
         desc: '汇总 Ave Mujica 与偶像组合 sumimi 唱片全集、初华四大词作美学意象、26 首实装原曲试听及 SCHECTER 七弦签名琴。',
       },
@@ -65,9 +65,9 @@ export const zhCN: UiMessages = {
       {
         path: '/goods',
         code: 'HALL 04',
-        badge: '104 件官方周边 · 黏土人 · 分享图导出',
+        badge: '106 件官方周边 · 黏土人 · 分享图导出',
         title: '典藏 · 官方周边',
-        desc: '收录 2023 出道至 GSC 黏土人、剧场版《prima aurora》、7th LIVE《Virtus》及全套影音盘等 104 件官方周边，支持本地收藏与双主题分享图导出。',
+        desc: '收录 2023 出道至 GSC 黏土人、剧场版《prima aurora》、7th LIVE《Virtus》及全套影音盘等 106 件官方周边，支持本地收藏与双主题分享图导出。',
       },
       {
         path: '/game',
@@ -207,7 +207,7 @@ export const zhCN: UiMessages = {
   },
   goods: {
     title: '典藏 · 官方周边全图鉴',
-    desc: '2023 出道至剧场版《prima aurora》、7th LIVE《Virtus》、全套 CD/BD 与 GSC 黏土人共 104 件官方周边档案，支持多维筛选、本地浏览器缓存收藏单与双主题分享图导出。',
+    desc: '2023 出道至剧场版《prima aurora》、7th LIVE《Virtus》、2027 新碟与 GSC 黏土人共 106 件官方周边档案，支持多维筛选、本地浏览器缓存收藏单与双主题分享图导出。',
     searchPlaceholder: '搜索周边名称、编号或规格（如：黏土人、立牌、徽章、Virtus）...',
     sortNewest: '最新发售优先',
     sortOldest: '出道时间优先',

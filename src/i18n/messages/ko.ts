@@ -44,9 +44,9 @@ export const ko: UiMessages = {
       {
         path: '/chronicle',
         code: 'HALL 01',
-        badge: '2023–2027 연표 · 애니 전편 · 7th LIVE',
+        badge: '2023–2027 연표 · 애니 전편 · 8th LIVE',
         title: '연대기 · 애니메이션과 라이브',
-        desc: '《It\'s MyGO!!!!!》《Ave Mujica》 TV 애니 전 13화, 극장판 《prima aurora》와 0th–7th LIVE 현실 공연의 발자취를 잇습니다.',
+        desc: '《It\'s MyGO!!!!!》《Ave Mujica》 TV 애니 전 13화, 극장판 《prima aurora》, 속편 애니와 0th–8th LIVE 현실 공연의 발자취를 잇습니다.',
       },
       {
         path: '/music',
@@ -65,9 +65,9 @@ export const ko: UiMessages = {
       {
         path: '/goods',
         code: 'HALL 04',
-        badge: '공식 굿즈 104종 · 넨도로이드 · 공유 카드',
+        badge: '공식 굿즈 106종 · 넨도로이드 · 공유 카드',
         title: '컬렉션 · 공식 굿즈 도감',
-        desc: '2023년 데뷔부터 넨도로이드, 극장판 《prima aurora》, 7th LIVE 《Virtus》, CD/BD까지 104종 공식 굿즈와 공유 이미지 출력.',
+        desc: '2023년 데뷔부터 넨도로이드, 극장판 《prima aurora》, 7th LIVE 《Virtus》, 2027년 신보 CD/BD까지 106종 공식 굿즈와 공유 이미지 출력.',
       },
       {
         path: '/game',
@@ -207,7 +207,7 @@ export const ko: UiMessages = {
   },
   goods: {
     title: '컬렉션 · 공식 굿즈 도감',
-    desc: '2023년 데뷔부터 극장판 《prima aurora》, 7th LIVE 《Virtus》, CD/BD 전집 및 GSC 넨도로이드까지 104종 공식 굿즈 아카이브. 브라우저별 로컬 저장 및 공유 이미지 출력 지원.',
+    desc: '2023년 데뷔부터 극장판 《prima aurora》, 7th LIVE 《Virtus》, 2027년 신보 CD/BD 및 GSC 넨도로이드까지 106종 공식 굿즈 아카이브. 브라우저별 로컬 저장 및 공유 이미지 출력 지원.',
     searchPlaceholder: '굿즈명, 사양 또는 시리즈 검색 (예: 넨도로이드, 아크릴, Virtus)...',
     sortNewest: '최신 발매순',
     sortOldest: '발매일 오래된순',

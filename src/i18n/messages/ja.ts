@@ -44,9 +44,9 @@ export const ja: UiMessages = {
       {
         path: '/chronicle',
         code: 'HALL 01',
-        badge: '2023–2027年表 · アニメ全話 · 7th LIVE',
+        badge: '2023–2027年表 · アニメ全話 · 8th LIVE',
         title: 'クロニクル・アニメ軌跡・リアルライブ',
-        desc: '『It\'s MyGO!!!!!』『Ave Mujica』TVアニメ全13話・映画『prima aurora』の軌跡と、0th〜7th LIVEまでの公演史。',
+        desc: '『It\'s MyGO!!!!!』『Ave Mujica』TVアニメ全13話・映画『prima aurora』・続編アニメの軌跡と、0th〜8th LIVEまでの公演史。',
       },
       {
         path: '/music',
@@ -65,9 +65,9 @@ export const ja: UiMessages = {
       {
         path: '/goods',
         code: 'HALL 04',
-        badge: '全104種 · ねんどろいど · 共有画像出力',
+        badge: '全106種 · ねんどろいど · 共有画像出力',
         title: '公式グッズ・コレクション図鑑',
-        desc: '2023年デビューから劇場版・7th LIVE・CD/BD・ねんどろいどまで全104種の公式グッズを多軸検索＆共有画像書き出し。',
+        desc: '2023年デビューから劇場版・7th LIVE・2027年最新CD/BD・ねんどろいどまで全106種の公式グッズを多軸検索＆共有画像書き出し。',
       },
       {
         path: '/game',
@@ -207,7 +207,7 @@ export const ja: UiMessages = {
   },
   goods: {
     title: '公式グッズ・コレクション図鑑',
-    desc: '2023年デビュー〜2026/2027年最新（ねんどろいど・劇場版・CD/BD・Virtus）まで全104種の公式グッズ。ブラウザ個別保存＆共有画像書き出し対応。',
+    desc: '2023年デビュー〜2026/2027年最新（ねんどろいど・劇場版・CD/BD・Virtus）まで全106種の公式グッズ。ブラウザ個別保存＆共有画像書き出し対応。',
     searchPlaceholder: 'グッズ名・仕様で検索（例：ねんどろいど、アクスタ、Virtus）...',
     sortNewest: '新しい順',
     sortOldest: '古い順',

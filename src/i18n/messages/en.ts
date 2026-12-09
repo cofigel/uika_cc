@@ -44,9 +44,9 @@ export const en: UiMessages = {
       {
         path: '/chronicle',
         code: 'HALL 01',
-        badge: '2023–2027 Timeline · Anime Arc · 7th LIVE',
+        badge: '2023–2027 Timeline · Anime Arc · 8th LIVE',
         title: 'Chronicle, Anime & Real-World Lives',
-        desc: 'Trace Uika\'s journey across "It\'s MyGO!!!!!", "Ave Mujica" Ep.1–13, theatrical film "prima aurora", and 0th–7th LIVE stages.',
+        desc: 'Trace Uika\'s journey across "It\'s MyGO!!!!!", "Ave Mujica" Ep.1–13, theatrical film "prima aurora", sequel TV anime, and 0th–8th LIVE stages.',
       },
       {
         path: '/music',
@@ -65,9 +65,9 @@ export const en: UiMessages = {
       {
         path: '/goods',
         code: 'HALL 04',
-        badge: '104 Official Goods · Share Card Export',
+        badge: '106 Official Goods · Share Card Export',
         title: 'Official Goods Compendium',
-        desc: 'Filter 104 official items from 2023 debut to Nendoroid Doloris, prima aurora & discography, with local wishlist & themed share image export.',
+        desc: 'Filter 106 official items from 2023 debut to Nendoroid Doloris, prima aurora & 2027 discography, with local wishlist & themed share image export.',
       },
       {
         path: '/game',
@@ -207,7 +207,7 @@ export const en: UiMessages = {
   },
   goods: {
     title: 'Official Goods Compendium',
-    desc: '104 verified official merchandise releases from 2023 to 2026/2027, with browser-local wishlist storage and themed share card export.',
+    desc: '106 verified official merchandise releases from 2023 to 2026/2027, with browser-local wishlist storage and themed share card export.',
     searchPlaceholder: 'Search item name, specs, or series (e.g. Nendoroid, Acrylic, Virtus)...',
     sortNewest: 'Newest First',
     sortOldest: 'Oldest First',
