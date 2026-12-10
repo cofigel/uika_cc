@@ -14,6 +14,7 @@ import {
   MULTIMEDIA_CHRONICLE,
   UIKA_BONDS,
 } from '../../data/extra';
+import { COLLABORATIONS_ARCHIVE } from '../../data/collaborations';
 import goodsDb from '../../data/goods.json';
 import type { GoodsItem } from '../../data/types';
 import { Modal } from '../shared/Modal';
@@ -65,7 +66,17 @@ export const GlobalSearchModal: React.FC = () => {
         category: t.nav.chronicle,
         title: `${ep.epCode} · ${ep.latinTitle}`,
         sub: `${pickI18n(ep.meaning, lang)} — ${pickI18n(ep.summary, lang)}`,
-        to: '/chronicle',
+        to: '/chronicle?tab=anime',
+      });
+    });
+
+    COLLABORATIONS_ARCHIVE.forEach((col) => {
+      list.push({
+        id: `collab-${col.id}`,
+        category: t.nav.chronicle,
+        title: `[${col.partner}] ${pickI18n(col.title, lang)}`,
+        sub: `${col.periodDisplay} · ${pickI18n(col.venue, lang)} · ${pickI18n(col.uikaHighlights, lang)}`,
+        to: '/chronicle?tab=collabs',
       });
     });
 

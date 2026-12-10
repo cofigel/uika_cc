@@ -105,12 +105,34 @@ export interface UiMessages {
     subtitle: string;
     tabTimeline: string;
     tabAnime: string;
+    tabCollabs: string;
     allEras: string;
     viewEraGoods: string;
     exploreDiscography: string;
     uikaCoreFocus: string;
     gameStoriesHint: string;
     openScriptReader: string;
+    collabs: {
+      catAll: string;
+      catCafeKtv: string;
+      catArcadeCvs: string;
+      catPopup: string;
+      catFigureGear: string;
+      statusAll: string;
+      statusUpcoming: string;
+      statusOngoing: string;
+      statusArchived: string;
+      regionAll: string;
+      regionJp: string;
+      regionCn: string;
+      regionGlobal: string;
+      highlightLabel: string;
+      relatedArchive: string;
+      officialSource: string;
+      archiveEphemeralNote: string;
+      archivePermanentNote: string;
+      archiveBanner: string;
+    };
   };
   music: {
     title: string;
