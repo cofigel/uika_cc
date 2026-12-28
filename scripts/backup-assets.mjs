@@ -31,6 +31,7 @@ const OUT_DIR = outIdx !== -1 && args[outIdx + 1]
 
 const DATA_FILES = [
   'src/data/extra.ts',
+  'src/data/collaborations.ts',
   'src/data/goods.json',
   'src/data/moenotes-profile.json',
   'src/data/moenotes-cards.json',

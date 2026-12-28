@@ -575,15 +575,15 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
     },
     desc: {
       'zh-CN':
-        '9 月 24 日在新作游戏《BanG Dream! Our Notes》正式实装登场；10 月 16 日完全新作电影《BanG Dream! Ave Mujica prima aurora》日本全国公映；10 月 21 日发行收录电影插曲的迷你专辑《神の名を》；10 月 24–25 日于京王アリーナ TOKYO 举办 7th LIVE「Virtus」；12 月 23 日发售剧场版 Blu-ray。',
+        '9 月 24 日在新作游戏《BanG Dream! Our Notes》正式实装登场；10 月 16 日完全新作电影《BanG Dream! Ave Mujica prima aurora》日本全国公映；10 月 21 日发行收录电影插曲的迷你专辑《神の名を》；10 月 24–25 日于京王アリーナ TOKYO 举办 7th LIVE「Virtus」；12 月上旬担任「EVANESCENCE 2026 JAPAN」东京/大阪公演暖场嘉宾；12 月 23 日发售剧场版 Blu-ray。',
       'zh-TW':
-        '9 月 24 日於《Our Notes》正式登場；10 月 16 日新作電影《prima aurora》上映；10 月 21 日發行迷你專輯《神の名を》；10 月 24–25 日舉辦 7th LIVE「Virtus」；12 月 23 日發售劇場版 BD。',
+        '9 月 24 日於《Our Notes》正式登場；10 月 16 日新作電影《prima aurora》上映；10 月 21 日發行迷你專輯《神の名を》；10 月 24–25 日舉辦 7th LIVE「Virtus」；12 月上旬擔任「EVANESCENCE 2026 JAPAN」東京/大阪公演暖場嘉賓；12 月 23 日發售劇場版 BD。',
       ja:
-        '9月24日の新作ゲーム『Our Notes』配信開始に続き、10月16日に新作映画『prima aurora』公開、10月21日にミニアルバム『神の名を』発売、10月24・25日に京王アリーナ TOKYOにて7th LIVE「Virtus」開催、12月23日に劇場版Blu-ray発売。',
+        '9月24日の新作ゲーム『Our Notes』配信開始に続き、10月16日に新作映画『prima aurora』公開、10月21日にミニアルバム『神の名を』発売、10月24・25日に京王アリーナ TOKYOにて7th LIVE「Virtus」開催。12月上旬には「EVANESCENCE 2026 JAPAN」東京・大阪公演にサポートアクト出演し、12月23日に劇場版Blu-rayを発売。',
       en:
-        'Launched in "Our Notes" (Sept 24), followed by theatrical film "prima aurora" (Oct 16), Mini Album "Kami no Na wo" (Oct 21), 7th LIVE "Virtus" at Keio Arena Tokyo (Oct 24–25), and Movie Blu-ray (Dec 23).',
+        'Launched in "Our Notes" (Sept 24), followed by theatrical film "prima aurora" (Oct 16), Mini Album "Kami no Na wo" (Oct 21), 7th LIVE "Virtus" at Keio Arena Tokyo (Oct 24–25), supporting Evanescence\'s 2026 Japan tour in Tokyo & Osaka (early Dec), and Movie Blu-ray (Dec 23).',
       ko:
-        '9월 24일 신작 게임 『BanG Dream! Our Notes』 서비스 개시에 이어, 10월 16일 완전 신작 극장판 『BanG Dream! Ave Mujica prima aurora』가 일본 전국에서 개봉했다. 10월 21일 극장판 삽입곡을 담은 미니 앨범 『神の名を』 발매, 10월 24~25일 게이오 아레나 TOKYO에서의 7th LIVE 「Virtus」 개최, 12월 23일 극장판 Blu-ray 발매로 이어졌다.',
+        '9월 24일 신작 게임 『BanG Dream! Our Notes』 서비스 개시에 이어, 10월 16일 극장판 『prima aurora』 개봉, 10월 21일 미니 앨범 『神の名を』 발매, 10월 24~25일 7th LIVE 「Virtus」 개최. 12월 초에는 「EVANESCENCE 2026 JAPAN」 도쿄·오사카 공연 서포트 액트로 출연했으며 12월 23일 극장판 Blu-ray가 발매되었다.',
     },
     goodsEra: '2026',
   },
@@ -600,23 +600,23 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
       ko: '속편 TV 애니 · duo MUSIC EXCHANGE · K-아레나 요코하마',
     },
     title: {
-      'zh-CN': '续篇动画《MyGO!!!!! // Ave Mujica》、4th Single、「Anima Incorrupta」、台北公演 BD 与 8th LIVE「Discrimen Fati」',
-      'zh-TW': '續篇動畫《MyGO!!!!! // Ave Mujica》、4th Single、「Anima Incorrupta」、台北公演 BD 與 8th LIVE「Discrimen Fati」',
-      ja: '続編アニメ『MyGO!!!!! // Ave Mujica』・4th Single・「Anima Incorrupta」・台北公演BD・8th LIVE「Discrimen Fati」',
-      en: 'Sequel Anime "MyGO!!!!! // Ave Mujica", 4th Single, "Anima Incorrupta", Taipei BD & 8th LIVE "Discrimen Fati"',
-      ko: '속편 애니 『MyGO!!!!! // Ave Mujica』, 4th Single, 「Anima Incorrupta」, 타이베이 BD & 8th LIVE 「Discrimen Fati」',
+      'zh-CN': '续篇动画《MyGO!!!!! // Ave Mujica》、4th Single《Vertigo》、「Anima Incorrupta」、台北公演 BD 与 8th LIVE「Discrimen Fati」',
+      'zh-TW': '續篇動畫《MyGO!!!!! // Ave Mujica》、4th Single《Vertigo》、「Anima Incorrupta」、台北公演 BD 與 8th LIVE「Discrimen Fati」',
+      ja: '続編アニメ『MyGO!!!!! // Ave Mujica』・4th Single『Vertigo』・「Anima Incorrupta」・台北公演BD・8th LIVE「Discrimen Fati」',
+      en: 'Sequel Anime "MyGO!!!!! // Ave Mujica", 4th Single "Vertigo", "Anima Incorrupta", Taipei BDs & 8th LIVE "Discrimen Fati"',
+      ko: '속편 애니 『MyGO!!!!! // Ave Mujica』, 4th Single 『Vertigo』, 「Anima Incorrupta」, 타이베이 BD & 8th LIVE 「Discrimen Fati」',
     },
     desc: {
       'zh-CN':
-        '2027 年 1 月 27 日发售收录续篇 TV 动画《BanG Dream! MyGO!!!!! // Ave Mujica》OP 主题曲的 4th Single（BRMM-11139）；2 月 27 日于 duo MUSIC EXCHANGE 举办发售纪念 LIVE「Anima Incorrupta」；3 月 10 日发售《Exitus》台北追加公演 2DAYS Blu-ray（BRMM-11142）；5 月 29–30 日将登陆 K-Arena 横滨举办 8th LIVE「Discrimen Fati」。',
+        '2027 年 1 月 27 日同日发售收录续篇 TV 动画《BanG Dream! MyGO!!!!! // Ave Mujica》OP 的 4th Single《Vertigo》（BRMM-11139）与「“moment / memory”」台北追加公演 BD；2 月 27 日于 duo MUSIC EXCHANGE 举办发售纪念 LIVE「Anima Incorrupta」；3 月 10 日发售《Exitus》台北追加公演 2DAYS Blu-ray（BRMM-11142）；5 月 29–30 日登陆 K-Arena 横滨举办 8th LIVE「Discrimen Fati」。',
       'zh-TW':
-        '2027 年 1 月 27 日發售收錄續篇 TV 動畫《BanG Dream! MyGO!!!!! // Ave Mujica》OP 主題曲的 4th Single（BRMM-11139）；2 月 27 日於 duo MUSIC EXCHANGE 舉辦發售紀念 LIVE「Anima Incorrupta」；3 月 10 日發售《Exitus》台北追加公演 2DAYS Blu-ray（BRMM-11142）；5 月 29–30 日於 K-Arena 橫濱舉辦 8th LIVE「Discrimen Fati」。',
+        '2027 年 1 月 27 日同日發售收錄續篇 TV 動畫《BanG Dream! MyGO!!!!! // Ave Mujica》OP 的 4th Single《Vertigo》（BRMM-11139）與「“moment / memory”」台北追加公演 BD；2 月 27 日於 duo MUSIC EXCHANGE 舉辦發售紀念 LIVE「Anima Incorrupta」；3 月 10 日發售《Exitus》台北追加公演 2DAYS Blu-ray（BRMM-11142）；5 月 29–30 日於 K-Arena 橫濱舉辦 8th LIVE「Discrimen Fati」。',
       ja:
-        '2027年1月27日に続編TVアニメ『BanG Dream! MyGO!!!!! // Ave Mujica』OP主題歌収録の4th Single（BRMM-11139）を発売。2月27日にduo MUSIC EXCHANGEでリリース記念ライブ「Anima Incorrupta」、3月10日に『Exitus』台北追加公演Blu-ray（BRMM-11142）発売、5月29・30日にはKアリーナ横浜にて8th LIVE「Discrimen Fati」を開催予定。',
+        '2027年1月27日に続編TVアニメOP収録の4th Single『Vertigo』（BRMM-11139）と「“moment / memory”」台北追加公演BDを同時発売。2月27日にduo MUSIC EXCHANGEでリリース記念ライブ「Anima Incorrupta」、3月10日に『Exitus』台北追加公演Blu-ray（BRMM-11142）発売、5月29・30日にはKアリーナ横浜にて8th LIVE「Discrimen Fati」を開催予定。',
       en:
-        '4th Single (BRMM-11139, OP for sequel TV anime "BanG Dream! MyGO!!!!! // Ave Mujica") releases Jan 27, 2027, followed by Release Live "Anima Incorrupta" at duo MUSIC EXCHANGE (Feb 27), "Exitus" Taipei 2DAYS Blu-ray (Mar 10), and 8th LIVE "Discrimen Fati" at K-Arena Yokohama (May 29–30).',
+        '4th Single "Vertigo" (BRMM-11139, OP for sequel TV anime "BanG Dream! MyGO!!!!! // Ave Mujica") and "moment / memory" Taipei BD release Jan 27, 2027, followed by Release Live "Anima Incorrupta" at duo MUSIC EXCHANGE (Feb 27), "Exitus" Taipei 2DAYS Blu-ray (Mar 10), and 8th LIVE "Discrimen Fati" at K-Arena Yokohama (May 29–30).',
       ko:
-        '2027년 1월 27일 속편 TV 애니메이션 『BanG Dream! MyGO!!!!! // Ave Mujica』 오프닝 테마를 수록한 4th Single(BRMM-11139)이 발매된다. 2월 27일 duo MUSIC EXCHANGE 발매 기념 라이브 「Anima Incorrupta」, 3월 10일 『Exitus』 타이베이 추가 공연 2DAYS Blu-ray(BRMM-11142) 발매에 이어, 5월 29~30일 K-아레나 요코하마에서 8th LIVE 「Discrimen Fati」가 개최될 예정이다.',
+        '2027년 1월 27일 속편 TV 애니 OP를 수록한 4th Single 『Vertigo』(BRMM-11139)와 「“moment / memory”」 타이베이 추가 공연 BD가 동시 발매된다. 2월 27일 duo MUSIC EXCHANGE 발매 기념 라이브 「Anima Incorrupta」, 3월 10일 『Exitus』 타이베이 2DAYS Blu-ray(BRMM-11142) 발매에 이어 5월 29~30일 K-아레나 요코하마에서 8th LIVE 「Discrimen Fati」가 개최된다.',
     },
     goodsEra: '2026',
   },
@@ -910,11 +910,11 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
         '『It\'s MyGO!!!!!』와 『Ave Mujica』 두 밴드가 교차하는 속편 TV 애니메이션. Ave Mujica 4th Single(2027년 1월 27일 발매)이 오프닝 테마로 결정되어 극장판 『prima aurora』 이후의 새로운 이야기를 이어간다.',
     },
     keyMoment: {
-      'zh-CN': 'Ave Mujica 4th Single（BRMM-11139）确认为本作 OP 主题曲，2027/01/27 发售。',
-      'zh-TW': 'Ave Mujica 4th Single（BRMM-11139）確認為本作 OP 主題曲，2027/01/27 發售。',
-      ja: 'Ave Mujica 4th Single（BRMM-11139）がオープニングテーマに決定（2027年1月27日発売）。',
-      en: 'Ave Mujica 4th Single (BRMM-11139) announced as the Opening Theme (Jan 27, 2027).',
-      ko: 'Ave Mujica 4th Single(BRMM-11139)이 오프닝 테마로 확정 (2027.01.27 발매).',
+      'zh-CN': 'Ave Mujica 4th Single《Vertigo》（BRMM-11139）确认为本作 OP 主题曲，2027/01/27 发售。',
+      'zh-TW': 'Ave Mujica 4th Single《Vertigo》（BRMM-11139）確認為本作 OP 主題曲，2027/01/27 發售。',
+      ja: 'Ave Mujica 4th Single『Vertigo』（BRMM-11139）がオープニングテーマに決定（2027年1月27日発売）。',
+      en: 'Ave Mujica 4th Single "Vertigo" (BRMM-11139) announced as the Opening Theme (Jan 27, 2027).',
+      ko: 'Ave Mujica 4th Single 『Vertigo』(BRMM-11139)가 오프닝 테마로 확정 (2027.01.27 발매).',
     },
   },
 ];
@@ -944,16 +944,16 @@ export const DISCOGRAPHY_RELEASES: DiscographyRecord[] = [
     kind: 'Single',
     releaseDate: '2027/01/27',
     catalogNo: 'BRMM-11139',
-    title: 'Ave Mujica 4th Single「タイトル未定」',
-    coverUrl: 'https://cdn.shopify.com/s/files/1/0557/9761/2751/files/NOIMAGE_93231021-06b0-46fc-b8fe-1ee2f42a9614.jpg',
+    title: 'Ave Mujica 4th Single「Vertigo」',
+    coverUrl: 'https://cdn.shopify.com/s/files/1/0557/9761/2751/files/Ave-Mujica-4th-Single_Vertigo_BRMM-11139.jpg',
     officialUrl: 'https://bushiroad-store.com/products/2000333008511',
-    tracks: ['タイトル未定（TVアニメ「BanG Dream! MyGO!!!!! // Ave Mujica」OP）', 'タイトル未定 -instrumental-'],
+    tracks: ['Vertigo（TVアニメ「BanG Dream! MyGO!!!!! // Ave Mujica」OP）', 'Vertigo -instrumental-'],
     note: {
-      'zh-CN': '续篇 TV 动画《BanG Dream! MyGO!!!!! // Ave Mujica》OP 主题曲单曲，初回封入发售纪念 LIVE「Anima Incorrupta」抽选申请券。',
-      'zh-TW': '續篇 TV 動畫《BanG Dream! MyGO!!!!! // Ave Mujica》OP 主題曲單曲，初回封入發售紀念 LIVE「Anima Incorrupta」抽選申請券。',
-      ja: 'TVアニメ「BanG Dream! MyGO!!!!! // Ave Mujica」オープニングテーマ。初回生産分にはリリース記念ライブ「Anima Incorrupta」抽選申込券を封入。',
-      en: 'Opening theme single for sequel TV anime "BanG Dream! MyGO!!!!! // Ave Mujica". First press includes lottery code for Release Live "Anima Incorrupta".',
-      ko: 'TV 애니메이션 『BanG Dream! MyGO!!!!! // Ave Mujica』 오프닝 테마 싱글. 초회 생산분에 발매 기념 라이브 「Anima Incorrupta」 추첨 응모권 봉입.',
+      'zh-CN': '续篇 TV 动画《BanG Dream! MyGO!!!!! // Ave Mujica》OP 主题曲《Vertigo》，以陌生而令人眩晕的诡谲旋律展现 Ave Mujica 独有的翻弄美学；初回封入发售纪念 LIVE「Anima Incorrupta」抽选券。',
+      'zh-TW': '續篇 TV 動畫《BanG Dream! MyGO!!!!! // Ave Mujica》OP 主題曲《Vertigo》，以陌生而令人眩暈的詭譎旋律展現 Ave Mujica 獨有的翻弄美學；初回封入發售紀念 LIVE「Anima Incorrupta」抽選券。',
+      ja: 'TVアニメ「BanG Dream! MyGO!!!!! // Ave Mujica」オープニングテーマ『Vertigo』。聞き馴染みのない不思議なメロディで衝撃と困惑を与える1曲。初回生産分にはリリース記念ライブ「Anima Incorrupta」抽選申込券を封入。',
+      en: 'Opening theme single "Vertigo" for sequel TV anime "BanG Dream! MyGO!!!!! // Ave Mujica", crafted around an uncanny, disorienting melody. First press includes lottery code for Release Live "Anima Incorrupta".',
+      ko: 'TV 애니메이션 『BanG Dream! MyGO!!!!! // Ave Mujica』 오프닝 테마 『Vertigo』. 낯설고 기묘한 멜로디로 충격과 현기증을 안기는 한 곡. 초회 생산분에 발매 기념 라이브 「Anima Incorrupta」 추첨 응모권 봉입.',
     },
   },
   {

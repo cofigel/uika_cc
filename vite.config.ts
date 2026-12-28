@@ -5,11 +5,14 @@ import tailwindcss from '@tailwindcss/vite';
 const ALLOWED_IMAGE_HOSTS = new Set([
   'cdn.shopify.com',
   'bushiroad-store.com',
+  'bushiroad-creative.com',
   'www.goodsmile.com',
   'prize.bushiroad-creative.com',
   'schecter.co.jp',
   'bang-dream.com',
   'assets.bdon.moe',
+  'amnibus.com',
+  'www.sweets-paradise.jp',
 ]);
 
 function sameOriginImageProxyPlugin(): Plugin {
