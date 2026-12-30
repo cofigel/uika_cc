@@ -26,10 +26,12 @@ export const GoodsPage: React.FC = () => {
   const [shareOpen, setShareOpen] = useState(false);
   const ui = t.goods;
 
+  const wishlistSet = useMemo(() => new Set(wishlist), [wishlist]);
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     const base = goods.filter((g) => {
-      if (onlyWishlist && !wishlist.includes(g.id)) return false;
+      if (onlyWishlist && !wishlistSet.has(g.id)) return false;
       if (itemType !== 'all' && g.itemType !== itemType) return false;
       if (category !== 'all' && g.category !== category) return false;
       if (era !== 'all' && g.era !== era) return false;
@@ -48,11 +50,11 @@ export const GoodsPage: React.FC = () => {
       if (sortBy === 'price-asc') return a.priceNum - b.priceNum;
       return b.priceNum - a.priceNum;
     });
-  }, [goods, onlyWishlist, wishlist, itemType, category, era, search, sortBy]);
+  }, [goods, onlyWishlist, wishlistSet, itemType, category, era, search, sortBy]);
 
   const wishlistItems = useMemo(() => {
-    return goods.filter((g) => wishlist.includes(g.id));
-  }, [goods, wishlist]);
+    return goods.filter((g) => wishlistSet.has(g.id));
+  }, [goods, wishlistSet]);
 
   const wishlistTotal = useMemo(() => {
     return wishlistItems.reduce((sum, g) => sum + (g.priceNum || 0), 0);
@@ -286,9 +288,9 @@ export const GoodsPage: React.FC = () => {
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 2xl:grid-cols-4">
           {filtered.map((item) => {
-            const wished = wishlist.includes(item.id);
+            const wished = wishlistSet.has(item.id);
             return (
-              <article key={item.id} className="uika-card uika-card-interactive flex flex-col overflow-hidden">
+              <article key={item.id} className="uika-card uika-card-interactive goods-card-item flex flex-col overflow-hidden">
                 <div
                   className="relative flex h-56 cursor-pointer items-center justify-center p-5"
                   style={{ background: 'var(--uika-stage-bg)' }}
@@ -430,15 +432,17 @@ export const GoodsPage: React.FC = () => {
         )}
       </Modal>
 
-      {/* Wishlist Share Image & Local Storage Modal */}
-      <WishlistShareModal
-        open={shareOpen}
-        onClose={() => setShareOpen(false)}
-        items={wishlistItems}
-        totalCatalogCount={goods.length}
-        onExportJson={handleExportWishlist}
-        onTriggerImportJson={() => fileInputRef.current?.click()}
-      />
+      {/* Wishlist Share Image & Local Storage Modal (mounted only when open) */}
+      {shareOpen && (
+        <WishlistShareModal
+          open={shareOpen}
+          onClose={() => setShareOpen(false)}
+          items={wishlistItems}
+          totalCatalogCount={goods.length}
+          onExportJson={handleExportWishlist}
+          onTriggerImportJson={() => fileInputRef.current?.click()}
+        />
+      )}
     </div>
   );
 };

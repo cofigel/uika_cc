@@ -1,5 +1,5 @@
 import React from 'react';
-import { useApp } from '../../context/AppContext';
+import { usePersona } from '../../context/AppContext';
 import { GothicDivider } from '../shared/GothicDivider';
 import { IconCrest, IconExternal } from '../shared/Icons';
 
@@ -12,7 +12,7 @@ const OFFICIAL_LINKS = [
 ];
 
 export const Footer: React.FC = () => {
-  const { persona } = useApp();
+  const { persona } = usePersona();
   return (
     <footer
       className="mt-14 border-t py-10 text-center text-xs sm:mt-20 sm:py-12"

@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { AppProvider, useApp } from './context/AppContext';
+import { AppProvider, useApp, usePersona } from './context/AppContext';
 import { AmbientStage, FloatingControls } from './components/layout/AmbientStage';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
@@ -18,7 +18,8 @@ const HALL_ROUTES = ['/', '/chronicle', '/music', '/gallery', '/goods', '/game']
 
 const DocumentHeadSync: React.FC = () => {
   const { pathname } = useLocation();
-  const { t, persona } = useApp();
+  const { t } = useApp();
+  const { persona } = usePersona();
 
   useEffect(() => {
     const pageTitleMap: Record<string, string> = {

@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useApp } from '../context/AppContext';
+import { useApp, usePersona } from '../context/AppContext';
 import { formatMessage } from '../i18n/messages';
 import {
   moenotesCards,
@@ -45,38 +45,83 @@ const HALL_ROMANS: Record<string, string> = {
 
 type PortraitViewMode = 'persona' | 'stage' | 'casual' | 'card' | 'illust';
 
+// Keep decoded hero sprite & backdrop images pinned in memory across route/persona switches
+const decodedHeroImageCache = new Map<string, HTMLImageElement>();
+
 export const HomePage: React.FC = () => {
-  const { persona, togglePersona, lang, t } = useApp();
+  const { lang, t } = useApp();
+  const { persona, togglePersona } = usePersona();
   const player = useVoicePlayer();
   const [portraitMode, setPortraitMode] = useState<PortraitViewMode>('persona');
-  const [portraitTilt, setPortraitTilt] = useState<{ rx: number; ry: number; sx: number; sy: number }>({
-    rx: 0,
-    ry: 0,
-    sx: 50,
-    sy: 35,
-  });
+  const portraitStageRef = useRef<HTMLDivElement | null>(null);
+  const portraitSpotlightRef = useRef<HTMLDivElement | null>(null);
+  const tiltRafRef = useRef<number>(0);
   const [activeVoiceIdx, setActiveVoiceIdx] = useState<number>(0);
   const [selectedMember, setSelectedMember] = useState<CharacterSummary | null>(null);
   const [selectedBond, setSelectedBond] = useState<BondRelation | null>(null);
   const [memberOutfit, setMemberOutfit] = useState<'stage' | 'casual'>('stage');
 
+  const isDoloris = persona === 'doloris';
+
+  // Preload & decode both persona sprites + stage backgrounds so switching never stutters or flickers
+  useEffect(() => {
+    const urls = [
+      moenotesProfile.images.sprite,
+      moenotesProfile.images.casualSprite,
+      moenotesProfile.band.images.stageBackground,
+      moenotesProfile.band.images.roomBackground,
+    ].filter((u): u is string => Boolean(u));
+
+    urls.forEach((url) => {
+      if (decodedHeroImageCache.has(url)) return;
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = url;
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
+      decodedHeroImageCache.set(url, img);
+    });
+
+    return () => {
+      if (tiltRafRef.current) window.cancelAnimationFrame(tiltRafRef.current);
+    };
+  }, []);
+
   const handlePortraitMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
+    const stage = portraitStageRef.current;
+    if (!stage) return;
+    const rect = stage.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    setPortraitTilt({
-      rx: (0.5 - py) * 9,
-      ry: (px - 0.5) * 11,
-      sx: Math.round(px * 100),
-      sy: Math.round(py * 100),
+    const rx = (0.5 - py) * 9;
+    const ry = (px - 0.5) * 11;
+    const sx = Math.round(px * 100);
+    const sy = Math.round(py * 100);
+    const glow = isDoloris ? 'rgba(212, 175, 106, 0.24)' : 'rgba(255, 240, 200, 0.42)';
+
+    if (tiltRafRef.current) window.cancelAnimationFrame(tiltRafRef.current);
+    tiltRafRef.current = window.requestAnimationFrame(() => {
+      tiltRafRef.current = 0;
+      if (portraitStageRef.current) {
+        portraitStageRef.current.style.transform = `perspective(920px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      }
+      if (portraitSpotlightRef.current) {
+        portraitSpotlightRef.current.style.background = `radial-gradient(circle at ${sx}% ${sy}%, ${glow} 0%, transparent 56%)`;
+      }
     });
   };
 
   const resetPortraitTilt = () => {
-    setPortraitTilt({ rx: 0, ry: 0, sx: 50, sy: 35 });
+    if (tiltRafRef.current) {
+      window.cancelAnimationFrame(tiltRafRef.current);
+      tiltRafRef.current = 0;
+    }
+    if (portraitStageRef.current) {
+      portraitStageRef.current.style.transform = 'perspective(920px) rotateX(0deg) rotateY(0deg)';
+    }
   };
 
-  const isDoloris = persona === 'doloris';
   const activeDossier = isDoloris ? DUAL_PERSONA_DOSSIER.doloris : DUAL_PERSONA_DOSSIER.uika;
 
   const featuredVoices = useMemo(() => {
@@ -298,17 +343,16 @@ export const HomePage: React.FC = () => {
 
           {/* Double-Bordered Portrait Stage with 3D Tilt & Specular Spotlight */}
           <div
+            ref={portraitStageRef}
             className="portrait-stage"
             onMouseMove={handlePortraitMove}
             onMouseLeave={resetPortraitTilt}
-            style={{
-              transform: `perspective(920px) rotateX(${portraitTilt.rx.toFixed(2)}deg) rotateY(${portraitTilt.ry.toFixed(2)}deg)`,
-            }}
           >
             <div
+              ref={portraitSpotlightRef}
               className="portrait-spotlight"
               style={{
-                background: `radial-gradient(circle at ${portraitTilt.sx}% ${portraitTilt.sy}%, ${
+                background: `radial-gradient(circle at 50% 35%, ${
                   isDoloris ? 'rgba(212, 175, 106, 0.24)' : 'rgba(255, 240, 200, 0.42)'
                 } 0%, transparent 56%)`,
               }}
@@ -416,8 +460,9 @@ export const HomePage: React.FC = () => {
                   <img
                     src={heroSprite}
                     alt={pickI18n(moenotesProfile.name, lang)}
-                    className="l2d-float-breath max-h-full max-w-full object-contain object-bottom drop-shadow-2xl transition-all duration-300"
+                    className="l2d-float-breath max-h-full max-w-full object-contain object-bottom drop-shadow-2xl transition-opacity duration-300"
                     loading="eager"
+                    decoding="async"
                   />
                 </div>
               )}
@@ -684,7 +729,7 @@ export const HomePage: React.FC = () => {
       {/* =====================================================================
           ACT II — AVE MUJICA ENSEMBLE & CHARACTER BONDS
          ===================================================================== */}
-      <section>
+      <section className="below-fold-section">
         <div className="section-header">
           <span className="section-roman">ACT II // BONDS &amp; ENSEMBLE</span>
           <h2 className="section-title-en">MASQUERADE &amp; TIES</h2>
@@ -781,7 +826,7 @@ export const HomePage: React.FC = () => {
       {/* =====================================================================
           ACT III — 5 EXHIBITION HALL PORTALS
          ===================================================================== */}
-      <section>
+      <section className="below-fold-section">
         <div className="section-header">
           <span className="section-roman">ACT III // EXHIBITION HALLS</span>
           <h2 className="section-title-en">ARCHIVE GALLERIES</h2>

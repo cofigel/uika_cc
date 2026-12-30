@@ -1,12 +1,33 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { useApp } from '../../context/AppContext';
+import { useApp, usePersona, usePersonaUi } from '../../context/AppContext';
 import { LANG_OPTIONS } from '../../i18n/messages';
 import { IconClose, IconCrest, IconGlobe, IconMenu, IconMoon, IconSearch, IconSun } from '../shared/Icons';
 import { GothicSelect } from '../shared/GothicSelect';
 
+const PREFETCH_ROUTES: Record<string, () => Promise<unknown>> = {
+  '/': () => import('../../pages/HomePage'),
+  '/chronicle': () => import('../../pages/ChroniclePage'),
+  '/music': () => import('../../pages/MusicPage'),
+  '/gallery': () => import('../../pages/GalleryPage'),
+  '/goods': () => import('../../pages/GoodsPage'),
+  '/game': () => import('../../pages/GamePage'),
+};
+
+const prefetched = new Set<string>();
+function prefetchRoute(path: string): void {
+  if (prefetched.has(path)) return;
+  const loader = PREFETCH_ROUTES[path];
+  if (loader) {
+    prefetched.add(path);
+    void loader();
+  }
+}
+
 export const Header: React.FC = () => {
-  const { t, lang, setLang, persona, uiPersona, togglePersona, setSearchOpen } = useApp();
+  const { t, lang, setLang, setSearchOpen } = useApp();
+  const { persona } = usePersona();
+  const { uiPersona, togglePersona } = usePersonaUi();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -59,6 +80,8 @@ export const Header: React.FC = () => {
               key={item.to}
               to={item.to}
               end={item.end}
+              onMouseEnter={() => prefetchRoute(item.to)}
+              onFocus={() => prefetchRoute(item.to)}
               className={({ isActive }) =>
                 `nav-link-gothic whitespace-nowrap px-3.5 py-2 text-xs font-medium tracking-[0.12em] transition-colors ${isActive ? 'active' : ''}`
               }

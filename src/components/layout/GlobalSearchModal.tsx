@@ -30,6 +30,12 @@ interface SearchHit {
 }
 
 export const GlobalSearchModal: React.FC = () => {
+  const { searchOpen } = useApp();
+  if (!searchOpen) return null;
+  return <GlobalSearchModalContent />;
+};
+
+const GlobalSearchModalContent: React.FC = () => {
   const { searchOpen, setSearchOpen, t, lang } = useApp();
   const [query, setQuery] = useState('');
   const navigate = useNavigate();

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useApp } from '../../context/AppContext';
+import { useApp, usePersona } from '../../context/AppContext';
 import type { GoodsItem, PersonaMode } from '../../data/types';
 import { Modal } from '../shared/Modal';
 import { renderWishlistShareImage, type WishlistShareResult } from '../../utils/wishlistCardCanvas';
@@ -21,7 +21,8 @@ export const WishlistShareModal: React.FC<WishlistShareModalProps> = ({
   onExportJson,
   onTriggerImportJson,
 }) => {
-  const { persona, lang, t, collectorName, setCollectorName, clearWishlist } = useApp();
+  const { lang, t, collectorName, setCollectorName, clearWishlist } = useApp();
+  const { persona } = usePersona();
   const m = t.wishlistModal;
   const [cardTheme, setCardTheme] = useState<PersonaMode>(persona);
   const [showPrice, setShowPrice] = useState(true);

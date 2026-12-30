@@ -1,28 +1,87 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useApp } from '../../context/AppContext';
+import { subscribePersonaVeil, useApp, usePersona, usePersonaUi } from '../../context/AppContext';
+
+function createBokehSprite(isDoloris: boolean): HTMLCanvasElement {
+  const size = 64;
+  const off = document.createElement('canvas');
+  off.width = size;
+  off.height = size;
+  const octx = off.getContext('2d');
+  if (!octx) return off;
+  const half = size / 2;
+  const g = octx.createRadialGradient(half, half, 0, half, half, half);
+  if (isDoloris) {
+    g.addColorStop(0, 'rgba(243, 220, 153, 1)');
+    g.addColorStop(0.5, 'rgba(212, 175, 106, 0.35)');
+    g.addColorStop(1, 'rgba(212, 175, 106, 0)');
+  } else {
+    g.addColorStop(0, 'rgba(245, 206, 120, 1)');
+    g.addColorStop(0.55, 'rgba(181, 127, 42, 0.3)');
+    g.addColorStop(1, 'rgba(181, 127, 42, 0)');
+  }
+  octx.fillStyle = g;
+  octx.fillRect(0, 0, size, size);
+  return off;
+}
 
 export const AmbientStage: React.FC = () => {
-  const { persona, veilState } = useApp();
+  const { persona } = usePersona();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const cursorAuraRef = useRef<HTMLDivElement | null>(null);
+  const scrollBarRef = useRef<HTMLDivElement | null>(null);
+  const veilRef = useRef<HTMLDivElement | null>(null);
+  const captionEnRef = useRef<HTMLSpanElement | null>(null);
+  const captionSubRef = useRef<HTMLSpanElement | null>(null);
   const personaRef = useRef(persona);
   personaRef.current = persona;
 
-  const [scrollPct, setScrollPct] = useState(0);
-
-  // Scroll progress bar
+  // Imperative veil controller — drives 4 transition phases with ZERO React re-renders
   useEffect(() => {
-    const onScroll = () => {
+    return subscribePersonaVeil((state) => {
+      const el = veilRef.current;
+      if (!el) return;
+      el.dataset.veilPhase = state.phase;
+      el.dataset.veilTarget = state.target;
+      el.style.setProperty('--switch-x', state.x);
+      el.style.setProperty('--switch-y', state.y);
+      if (captionEnRef.current) {
+        captionEnRef.current.textContent =
+          state.target === 'doloris' ? 'DOLORIS · AVE MUJICA' : 'MISUMI UIKA · SUMIMI';
+      }
+      if (captionSubRef.current) {
+        captionSubRef.current.textContent =
+          state.target === 'doloris' ? '☾ MASQUERADE OF THE OBLIVIOUS' : '☀ STARGAZER IN DAYLIGHT';
+      }
+    });
+  }, []);
+
+  // GPU-composited scroll progress bar (zero React re-renders, zero layout thrash)
+  useEffect(() => {
+    const bar = scrollBarRef.current;
+    if (!bar) return;
+    let scheduled = false;
+
+    const update = () => {
+      scheduled = false;
       const y = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollPct(docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0);
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+      bar.style.transform = `scale3d(${ratio}, 1, 1)`;
     };
-    onScroll();
+
+    const onScroll = () => {
+      if (!scheduled) {
+        scheduled = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Smooth GPU-composited cursor lantern glow (desktop pointer-fine devices only)
+  // On-demand GPU-composited cursor lantern glow (sleeps automatically when mouse is idle)
   useEffect(() => {
     const aura = cursorAuraRef.current;
     if (!aura) return;
@@ -41,39 +100,56 @@ export const AmbientStage: React.FC = () => {
     let active = false;
     let rafId = 0;
 
+    const tick = () => {
+      rafId = 0;
+      const dx = targetX - curX;
+      const dy = targetY - curY;
+      curX += dx * 0.14;
+      curY += dy * 0.14;
+      aura.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) translate3d(-50%, -50%, 0)`;
+      if (Math.abs(dx) > 0.35 || Math.abs(dy) > 0.35) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const ensureLoop = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
     const onMove = (e: MouseEvent) => {
       targetX = e.clientX;
       targetY = e.clientY;
       if (!active) {
         active = true;
+        curX = targetX;
+        curY = targetY;
         aura.style.opacity = '1';
       }
+      ensureLoop();
     };
 
     const onLeave = () => {
       active = false;
       aura.style.opacity = '0';
-    };
-
-    const tick = () => {
-      curX += (targetX - curX) * 0.11;
-      curY += (targetY - curY) * 0.11;
-      aura.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) translate3d(-50%, -50%, 0)`;
-      rafId = window.requestAnimationFrame(tick);
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
     };
 
     window.addEventListener('mousemove', onMove, { passive: true });
     document.addEventListener('mouseleave', onLeave);
-    rafId = window.requestAnimationFrame(tick);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseleave', onLeave);
     };
   }, []);
 
-  // Moonlight stardust & soft bokeh light-orb canvas (with upward breeze during persona switch)
+  // Moonlight stardust & cached bokeh light-orb canvas (pauses when tab hidden)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -83,6 +159,9 @@ export const AmbientStage: React.FC = () => {
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+
+    const dolorisBokeh = createBokehSprite(true);
+    const uikaBokeh = createBokehSprite(false);
 
     let rafId = 0;
     let width = (canvas.width = window.innerWidth);
@@ -94,7 +173,7 @@ export const AmbientStage: React.FC = () => {
     };
     window.addEventListener('resize', handleResize);
 
-    const particleCount = Math.min(54, Math.max(26, Math.floor(width / 28)));
+    const particleCount = Math.min(48, Math.max(24, Math.floor(width / 32)));
     const particles = Array.from({ length: particleCount }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -108,8 +187,14 @@ export const AmbientStage: React.FC = () => {
     }));
 
     const draw = () => {
+      if (document.hidden) {
+        rafId = 0;
+        return;
+      }
+
       ctx.clearRect(0, 0, width, height);
       const isDoloris = personaRef.current === 'doloris';
+      const bokehSprite = isDoloris ? dolorisBokeh : uikaBokeh;
       let boost = window.__particleTransitionBoost || 0;
       if (boost > 0.01) {
         boost *= 0.965;
@@ -117,6 +202,9 @@ export const AmbientStage: React.FC = () => {
       } else {
         boost = 0;
       }
+
+      const baseFill = isDoloris ? 'rgb(232, 198, 128)' : 'rgb(185, 132, 46)';
+      const glintStroke = isDoloris ? 'rgb(255, 244, 214)' : 'rgb(214, 158, 56)';
 
       for (const p of particles) {
         p.x += p.vx;
@@ -134,26 +222,13 @@ export const AmbientStage: React.FC = () => {
         const a = Math.min(0.96, p.alpha * twinkle * (1 + boost * 0.65));
 
         if (p.bokeh) {
-          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-          if (isDoloris) {
-            g.addColorStop(0, `rgba(243, 220, 153, ${a.toFixed(3)})`);
-            g.addColorStop(0.5, `rgba(212, 175, 106, ${(a * 0.35).toFixed(3)})`);
-            g.addColorStop(1, 'rgba(212, 175, 106, 0)');
-          } else {
-            g.addColorStop(0, `rgba(245, 206, 120, ${(a * 1.15).toFixed(3)})`);
-            g.addColorStop(0.55, `rgba(181, 127, 42, ${(a * 0.3).toFixed(3)})`);
-            g.addColorStop(1, 'rgba(181, 127, 42, 0)');
-          }
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.globalAlpha = isDoloris ? a : Math.min(1, a * 1.15);
+          ctx.drawImage(bokehSprite, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
           continue;
         }
 
-        ctx.fillStyle = isDoloris
-          ? `rgba(232, 198, 128, ${a.toFixed(3)})`
-          : `rgba(185, 132, 46, ${(a * 0.88).toFixed(3)})`;
+        ctx.globalAlpha = isDoloris ? a : a * 0.88;
+        ctx.fillStyle = baseFill;
 
         if (p.diamond) {
           const s = p.r * 2.25;
@@ -165,11 +240,9 @@ export const AmbientStage: React.FC = () => {
           ctx.closePath();
           ctx.fill();
 
-          // Delicate cross-glint at peak twinkle
           if (twinkle > 0.88) {
-            ctx.strokeStyle = isDoloris
-              ? `rgba(255, 244, 214, ${(a * 0.55).toFixed(3)})`
-              : `rgba(214, 158, 56, ${(a * 0.45).toFixed(3)})`;
+            ctx.globalAlpha = a * (isDoloris ? 0.55 : 0.45);
+            ctx.strokeStyle = glintStroke;
             ctx.lineWidth = 0.7;
             const flare = s * 1.65;
             ctx.beginPath();
@@ -186,13 +259,22 @@ export const AmbientStage: React.FC = () => {
         }
       }
 
+      ctx.globalAlpha = 1;
       rafId = window.requestAnimationFrame(draw);
     };
 
+    const onVisibility = () => {
+      if (!document.hidden && !rafId) {
+        rafId = window.requestAnimationFrame(draw);
+      }
+    };
+
+    document.addEventListener('visibilitychange', onVisibility);
     rafId = window.requestAnimationFrame(draw);
     return () => {
-      window.cancelAnimationFrame(rafId);
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
 
@@ -200,7 +282,7 @@ export const AmbientStage: React.FC = () => {
     <>
       {/* Top Reading Scroll Progress Bar */}
       <div className="scroll-progress-track" aria-hidden="true">
-        <div className="scroll-progress-bar" style={{ width: `${scrollPct}%` }} />
+        <div ref={scrollBarRef} className="scroll-progress-bar" />
       </div>
 
       <div className="ambient-backdrop night-layer" aria-hidden="true" />
@@ -212,18 +294,13 @@ export const AmbientStage: React.FC = () => {
       <div ref={cursorAuraRef} className="cursor-light-aura" aria-hidden="true" />
       <canvas ref={canvasRef} id="moonlight-canvas" aria-hidden="true" />
 
-      {/* 4-Layer Optical Frosted Lens, Aura Bloom, Click-Origin Light Ring & Celestial Astrolabe Veil */}
+      {/* 4-Layer Pure-GPU Optical Silk Veil, Aura Bloom, Click-Origin Light Ring & Celestial Astrolabe */}
       <div
+        ref={veilRef}
         id="persona-transition-veil"
         className="persona-transition-veil"
-        data-veil-phase={veilState.phase}
-        data-veil-target={veilState.target}
-        style={
-          {
-            '--switch-x': veilState.x,
-            '--switch-y': veilState.y,
-          } as React.CSSProperties
-        }
+        data-veil-phase="idle"
+        data-veil-target={persona}
         aria-hidden="true"
       >
         <div className="veil-frost-backdrop" />
@@ -254,13 +331,11 @@ export const AmbientStage: React.FC = () => {
             </svg>
           </div>
           <div className="veil-persona-caption">
-            <span className="veil-caption-en">
-              {veilState.target === 'doloris' ? 'DOLORIS · AVE MUJICA' : 'MISUMI UIKA · SUMIMI'}
+            <span ref={captionEnRef} className="veil-caption-en">
+              {persona === 'doloris' ? 'DOLORIS · AVE MUJICA' : 'MISUMI UIKA · SUMIMI'}
             </span>
-            <span className="veil-caption-sub">
-              {veilState.target === 'doloris'
-                ? '☾ MASQUERADE OF THE OBLIVIOUS'
-                : '☀ STARGAZER IN DAYLIGHT'}
+            <span ref={captionSubRef} className="veil-caption-sub">
+              {persona === 'doloris' ? '☾ MASQUERADE OF THE OBLIVIOUS' : '☀ STARGAZER IN DAYLIGHT'}
             </span>
           </div>
         </div>
@@ -270,7 +345,8 @@ export const AmbientStage: React.FC = () => {
 };
 
 export const FloatingControls: React.FC = () => {
-  const { uiPersona, togglePersona, t } = useApp();
+  const { t } = useApp();
+  const { uiPersona, togglePersona } = usePersonaUi();
   const [showTopBtn, setShowTopBtn] = useState(false);
 
   useEffect(() => {

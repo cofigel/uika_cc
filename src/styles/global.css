@@ -18,7 +18,6 @@
     background-color: var(--uika-bg);
     color: var(--uika-text);
     line-height: 1.72;
-    transition: background-color 0.38s var(--uika-ease), color 0.32s var(--uika-ease);
     overflow-x: hidden;
   }
 
@@ -34,6 +33,43 @@
     outline: 2px solid var(--uika-accent);
     outline-offset: 2px;
   }
+}
+
+/* Native GPU View Transitions for zero-flash click-origin persona circular reveal */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* Atomic 0ms theme commit during View Transition snapshot capture (zero stray transitions, zero flash) */
+html.persona-swapping,
+html.persona-swapping *,
+html.persona-swapping *::before,
+html.persona-swapping *::after {
+  transition: none !important;
+}
+
+/* Keep opaque fallback curtain animated when used on browsers without View Transitions API */
+html.persona-swapping-fallback main,
+html.persona-swapping-fallback main *,
+html.persona-swapping-fallback main *::before,
+html.persona-swapping-fallback main *::after,
+html.persona-swapping-fallback footer,
+html.persona-swapping-fallback footer *,
+html.persona-swapping-fallback header,
+html.persona-swapping-fallback header *,
+html.persona-swapping-fallback .ambient-backdrop {
+  transition: none !important;
 }
 
 /* ==========================================================================
@@ -92,24 +128,23 @@ html[data-persona='uika'] .ambient-backdrop.day-layer {
 .ambient-beam {
   position: absolute;
   top: -22%;
-  width: 48vw;
-  min-width: 360px;
+  width: 56vw;
+  min-width: 420px;
   height: 120vh;
-  filter: blur(42px);
   will-change: transform, opacity;
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
 .ambient-beam.beam-left {
-  left: -10%;
-  background: linear-gradient(155deg, var(--uika-beam-primary) 0%, transparent 68%);
+  left: -14%;
+  background: radial-gradient(ellipse 56% 68% at 32% 18%, var(--uika-beam-primary) 0%, transparent 72%);
   transform-origin: top left;
   animation: beamSwayLeft 15s ease-in-out infinite alternate;
 }
 
 .ambient-beam.beam-right {
-  right: -12%;
-  background: linear-gradient(205deg, var(--uika-beam-secondary) 0%, transparent 66%);
+  right: -16%;
+  background: radial-gradient(ellipse 56% 68% at 68% 18%, var(--uika-beam-secondary) 0%, transparent 70%);
   transform-origin: top right;
   animation: beamSwayRight 19s ease-in-out infinite alternate;
 }
@@ -256,17 +291,18 @@ button.uika-surface:hover {
   position: absolute;
   left: 50%;
   bottom: 0;
-  width: 0;
+  width: 82%;
   height: 1.5px;
   background: var(--uika-accent);
   box-shadow: 0 0 8px var(--uika-gold-glow);
-  transform: translateX(-50%);
-  transition: width 0.28s var(--uika-ease);
+  transform-origin: center;
+  transform: translate3d(-50%, 0, 0) scaleX(0);
+  transition: transform 0.28s var(--uika-ease);
 }
 
 .nav-link-gothic:hover::after,
 .nav-link-gothic.active::after {
-  width: 82%;
+  transform: translate3d(-50%, 0, 0) scaleX(1);
 }
 
 /* Top Reading Scroll Progress Bar */
@@ -283,10 +319,23 @@ button.uika-surface:hover {
 
 .scroll-progress-bar {
   height: 100%;
-  width: 0%;
+  width: 100%;
+  transform: scale3d(0, 1, 1);
+  transform-origin: left center;
+  will-change: transform;
   background: linear-gradient(90deg, var(--uika-secondary), var(--uika-accent), var(--uika-accent-strong));
   box-shadow: 0 0 10px var(--uika-gold-glow);
-  transition: width 0.08s linear;
+}
+
+/* Offscreen layout/paint skipping for large grids & below-fold exhibition sections */
+.goods-card-item {
+  content-visibility: auto;
+  contain-intrinsic-size: 280px 390px;
+}
+
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
 }
 
 /* Custom Antique Gold Scrollbar */
@@ -576,7 +625,9 @@ button.uika-surface:hover {
 .eq-bar {
   width: 2px;
   background: currentColor;
-  height: 3px;
+  height: 11px;
+  transform-origin: bottom;
+  transform: scaleY(0.28);
   animation: eqBounce 0.72s infinite ease-in-out alternate;
 }
 
@@ -594,10 +645,10 @@ button.uika-surface:hover {
 
 @keyframes eqBounce {
   0% {
-    height: 3px;
+    transform: scaleY(0.28);
   }
   100% {
-    height: 11px;
+    transform: scaleY(1);
   }
 }
 
@@ -678,12 +729,11 @@ button.uika-surface:hover {
 
 /* Choreographed Stage Breathing & Staggered Persona Cascade (60fps GPU-Only) */
 .persona-stage-item {
-  will-change: opacity, transform;
   opacity: 1;
   transform: translate3d(0, 0, 0);
   transition:
-    opacity 0.44s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.46s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .persona-stage-delay-1 {
@@ -714,7 +764,7 @@ body.stage-entering-prep .persona-stage-item {
   transition-delay: 0ms;
 }
 
-/* 4-Layer Optical Frosted Lens, Aura Bloom, Click-Origin Light Ring & Celestial Astrolabe Veil */
+/* 4-Layer Pure-GPU Optical Silk Veil, Aura Bloom, Click-Origin Light Ring & Celestial Astrolabe */
 .persona-transition-veil {
   position: fixed;
   inset: 0;
@@ -724,24 +774,52 @@ body.stage-entering-prep .persona-stage-item {
   display: flex;
   align-items: center;
   justify-content: center;
+  contain: strict;
 }
 
-/* Layer 1: Ultra-Light Translucent Optical Frost (Airy Mist, Zero Muddy Wash) */
+.persona-transition-veil[data-veil-phase='idle'] {
+  visibility: hidden;
+}
+
+.persona-transition-veil[data-veil-phase='in'] .veil-frost-backdrop,
+.persona-transition-veil[data-veil-phase='out'] .veil-frost-backdrop {
+  will-change: opacity;
+}
+
+.persona-transition-veil[data-veil-phase='in'] .veil-aura-layer,
+.persona-transition-veil[data-veil-phase='out'] .veil-aura-layer,
+.persona-transition-veil[data-veil-phase='in'] .veil-ripple-wave,
+.persona-transition-veil[data-veil-phase='out'] .veil-ripple-wave,
+.persona-transition-veil[data-veil-phase='in'] .veil-ring-outer,
+.persona-transition-veil[data-veil-phase='out'] .veil-ring-outer,
+.persona-transition-veil[data-veil-phase='in'] .veil-ring-inner,
+.persona-transition-veil[data-veil-phase='out'] .veil-ring-inner {
+  will-change: opacity, transform;
+}
+
+/* Layer 1: Opaque Silk Veil Fallback (for browsers without View Transitions API; alpha = 1 eliminates ΔL flash) */
 .veil-frost-backdrop {
   position: absolute;
   inset: 0;
   opacity: 0;
-  backdrop-filter: blur(6px) saturate(1.1);
-  -webkit-backdrop-filter: blur(6px) saturate(1.1);
-  will-change: opacity;
 }
 
 .persona-transition-veil[data-veil-target='uika'] .veil-frost-backdrop {
-  background-color: rgba(247, 244, 236, 0.18);
+  background: radial-gradient(
+    ellipse 90% 82% at var(--switch-x, 50%) var(--switch-y, 50%),
+    #fffaf0 0%,
+    #f7f4ec 58%,
+    #ece7da 100%
+  );
 }
 
 .persona-transition-veil[data-veil-target='doloris'] .veil-frost-backdrop {
-  background-color: rgba(12, 9, 22, 0.2);
+  background: radial-gradient(
+    ellipse 90% 82% at var(--switch-x, 50%) var(--switch-y, 50%),
+    #191126 0%,
+    #0b0813 58%,
+    #07050a 100%
+  );
 }
 
 .persona-transition-veil[data-veil-phase='idle'] .veil-frost-backdrop {
@@ -751,12 +829,12 @@ body.stage-entering-prep .persona-stage-item {
 
 .persona-transition-veil[data-veil-phase='in'] .veil-frost-backdrop {
   opacity: 1;
-  transition: opacity 0.24s cubic-bezier(0.37, 0, 0.63, 1);
+  transition: opacity 0.2s cubic-bezier(0.37, 0, 0.63, 1);
 }
 
 .persona-transition-veil[data-veil-phase='out'] .veil-frost-backdrop {
   opacity: 0;
-  transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Layer 2: Soft Atmospheric Radial Bloom */
@@ -766,7 +844,6 @@ body.stage-entering-prep .persona-stage-item {
   pointer-events: none;
   opacity: 0;
   transform: scale3d(0.72, 0.72, 1);
-  will-change: opacity, transform;
   background: radial-gradient(
     circle 460px at var(--switch-x, 50%) var(--switch-y, 50%),
     rgba(243, 220, 153, 0.26) 0%,
@@ -794,16 +871,16 @@ body.stage-entering-prep .persona-stage-item {
   opacity: 1;
   transform: scale3d(1.02, 1.02, 1);
   transition:
-    opacity 0.24s cubic-bezier(0.37, 0, 0.63, 1),
-    transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+    opacity 0.2s cubic-bezier(0.37, 0, 0.63, 1),
+    transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .persona-transition-veil[data-veil-phase='out'] .veil-aura-layer {
   opacity: 0;
   transform: scale3d(1.24, 1.24, 1);
   transition:
-    opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Layer 3: Click-Origin Expanding Luminous Ripple Halo (Crisp Double Golden Light Ring) */
@@ -822,7 +899,6 @@ body.stage-entering-prep .persona-stage-item {
     inset 0 0 32px rgba(243, 220, 153, 0.22);
   opacity: 0;
   transform: translate3d(-50%, -50%, 0) scale3d(0.08, 0.08, 1);
-  will-change: transform, opacity;
 }
 
 .veil-ripple-wave::after {

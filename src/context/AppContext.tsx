@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { detectBrowserLang, type Lang, type PersonaMode, type ServerRegion } from '../data/types';
 import { UI_MESSAGES, type UiMessages } from '../i18n/messages';
 
@@ -9,13 +10,43 @@ export interface PersonaVeilState {
   y: string;
 }
 
+type VeilListener = (state: PersonaVeilState) => void;
+
+interface ViewTransitionLike {
+  ready: Promise<void>;
+  finished: Promise<void>;
+  skipTransition?: () => void;
+}
+
+type DocumentWithViewTransition = Document & {
+  startViewTransition?: (updateCallback: () => void | Promise<void>) => ViewTransitionLike;
+};
+
+const veilListeners = new Set<VeilListener>();
+let currentVeilState: PersonaVeilState = {
+  phase: 'idle',
+  target: 'doloris',
+  x: '50%',
+  y: '42%',
+};
+
+function emitVeilState(next: PersonaVeilState): void {
+  currentVeilState = next;
+  veilListeners.forEach((listener) => listener(next));
+}
+
+export function subscribePersonaVeil(listener: VeilListener): () => void {
+  veilListeners.add(listener);
+  listener(currentVeilState);
+  return () => {
+    veilListeners.delete(listener);
+  };
+}
+
 interface AppContextValue {
   lang: Lang;
   setLang: (lang: Lang) => void;
   t: UiMessages;
-  persona: PersonaMode;
-  uiPersona: PersonaMode;
-  veilState: PersonaVeilState;
   setPersona: (mode: PersonaMode, originEvent?: React.MouseEvent | MouseEvent | null) => void;
   togglePersona: (originEvent?: React.MouseEvent | MouseEvent | null) => void;
   server: ServerRegion;
@@ -31,7 +62,21 @@ interface AppContextValue {
   playChime: (freqs?: number[]) => void;
 }
 
+interface PersonaContextValue {
+  persona: PersonaMode;
+  setPersona: (mode: PersonaMode, originEvent?: React.MouseEvent | MouseEvent | null) => void;
+  togglePersona: (originEvent?: React.MouseEvent | MouseEvent | null) => void;
+}
+
+interface PersonaUiContextValue {
+  uiPersona: PersonaMode;
+  setPersona: (mode: PersonaMode, originEvent?: React.MouseEvent | MouseEvent | null) => void;
+  togglePersona: (originEvent?: React.MouseEvent | MouseEvent | null) => void;
+}
+
 const AppContext = createContext<AppContextValue | null>(null);
+const PersonaContext = createContext<PersonaContextValue | null>(null);
+const PersonaUiContext = createContext<PersonaUiContextValue | null>(null);
 
 const STORAGE_KEYS = {
   lang: 'uika_archive_lang',
@@ -71,20 +116,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
 
   const [persona, setPersonaState] = useState<PersonaMode>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.persona);
+    const saved = safeReadStorage(STORAGE_KEYS.persona);
     return saved === 'uika' ? 'uika' : 'doloris';
   });
 
   const [uiPersona, setUiPersona] = useState<PersonaMode>(persona);
-  const [veilState, setVeilState] = useState<PersonaVeilState>({
-    phase: 'idle',
-    target: persona,
-    x: '50%',
-    y: '42%',
-  });
+  const uiPersonaRef = useRef<PersonaMode>(persona);
+  uiPersonaRef.current = uiPersona;
 
   const [server, setServerState] = useState<ServerRegion>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.server) as ServerRegion | null;
+    const saved = safeReadStorage(STORAGE_KEYS.server) as ServerRegion | null;
     return saved && ['TW', 'JP', 'KR', 'EN'].includes(saved) ? saved : 'TW';
   });
 
@@ -104,10 +145,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [searchOpen, setSearchOpen] = useState(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const timersRef = useRef<number[]>([]);
+  const rafsRef = useRef<number[]>([]);
+  const activeViewTransitionRef = useRef<ViewTransitionLike | null>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-persona', persona);
-    localStorage.setItem(STORAGE_KEYS.persona, persona);
+    safeWriteStorage(STORAGE_KEYS.persona, persona);
   }, [persona]);
 
   useEffect(() => {
@@ -116,11 +159,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   useEffect(() => {
     document.documentElement.setAttribute('lang', lang);
-    localStorage.setItem(STORAGE_KEYS.lang, lang);
+    safeWriteStorage(STORAGE_KEYS.lang, lang);
   }, [lang]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.server, server);
+    safeWriteStorage(STORAGE_KEYS.server, server);
   }, [server]);
 
   useEffect(() => {
@@ -142,101 +185,190 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const clearTransitionTimers = () => {
+  const clearTransitionHandles = useCallback(() => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
     timersRef.current = [];
-  };
-
-  useEffect(() => () => clearTransitionTimers(), []);
-
-  const setLang = (next: Lang) => setLangState(next);
-
-  const setPersona = (targetMode: PersonaMode, originEvent?: React.MouseEvent | MouseEvent | null) => {
-    if (targetMode === uiPersona && veilState.phase === 'idle') return;
-
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    clearTransitionTimers();
-    setUiPersona(targetMode);
-
-    if (prefersReduced) {
-      setPersonaState(targetMode);
-      return;
+    rafsRef.current.forEach((id) => window.cancelAnimationFrame(id));
+    rafsRef.current = [];
+    if (activeViewTransitionRef.current) {
+      try {
+        activeViewTransitionRef.current.skipTransition?.();
+      } catch {
+        // Ignore already-finished view transition
+      }
+      activeViewTransitionRef.current = null;
     }
+    document.documentElement.classList.remove('persona-swapping', 'persona-swapping-fallback');
+    document.body.classList.remove('stage-leaving', 'stage-entering-prep');
+  }, []);
 
-    const x =
-      originEvent && typeof originEvent.clientX === 'number' && originEvent.clientX > 0
-        ? `${originEvent.clientX}px`
-        : '50%';
-    const y =
-      originEvent && typeof originEvent.clientY === 'number' && originEvent.clientY > 0
-        ? `${originEvent.clientY}px`
-        : '42%';
+  useEffect(() => () => clearTransitionHandles(), [clearTransitionHandles]);
 
-    // Boost moonlight/starlight canvas particles upward during metamorphosis
-    window.__particleTransitionBoost = 1.0;
+  const setLang = useCallback((next: Lang) => setLangState(next), []);
 
-    // Phase 1 (0ms -> 220ms): Commit idle origin on frame 1, then trigger expanding light-ring & frost on frame 2
-    document.body.classList.remove('stage-entering-prep');
-    document.body.classList.add('stage-leaving');
-    setVeilState({ phase: 'idle', target: targetMode, x, y });
+  const setPersona = useCallback(
+    (targetMode: PersonaMode, originEvent?: React.MouseEvent | MouseEvent | null) => {
+      if (targetMode === uiPersonaRef.current && currentVeilState.phase === 'idle') return;
 
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        setVeilState({ phase: 'in', target: targetMode, x, y });
+      const prefersReduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      clearTransitionHandles();
+      uiPersonaRef.current = targetMode;
+
+      if (prefersReduced) {
+        document.documentElement.classList.add('persona-swapping');
+        document.documentElement.setAttribute('data-switch-ui', targetMode);
+        document.documentElement.setAttribute('data-persona', targetMode);
+        setUiPersona(targetMode);
+        setPersonaState(targetMode);
+        const r = window.requestAnimationFrame(() => {
+          document.documentElement.classList.remove('persona-swapping');
+        });
+        rafsRef.current.push(r);
+        return;
+      }
+
+      const cx =
+        originEvent && typeof originEvent.clientX === 'number' && originEvent.clientX > 0
+          ? originEvent.clientX
+          : window.innerWidth * 0.5;
+      const cy =
+        originEvent && typeof originEvent.clientY === 'number' && originEvent.clientY > 0
+          ? originEvent.clientY
+          : window.innerHeight * 0.42;
+
+      // Boost moonlight/starlight canvas particles gently upward during metamorphosis
+      window.__particleTransitionBoost = 0.85;
+
+      // Primary path: Native GPU View Transition circular reveal from exact click origin.
+      // Old theme stays frozen in ::view-transition-old(root) while new theme expands cleanly
+      // in ::view-transition-new(root) via GPU clip-path — zero brightness jump, zero flash, 60fps.
+      const doc = document as DocumentWithViewTransition;
+      if (typeof doc.startViewTransition === 'function') {
+        const endRadius = Math.hypot(
+          Math.max(cx, window.innerWidth - cx),
+          Math.max(cy, window.innerHeight - cy)
+        );
+
+        const transition = doc.startViewTransition(() => {
+          document.documentElement.classList.add('persona-swapping');
+          document.documentElement.setAttribute('data-switch-ui', targetMode);
+          document.documentElement.setAttribute('data-persona', targetMode);
+          flushSync(() => {
+            setUiPersona(targetMode);
+            setPersonaState(targetMode);
+          });
+        });
+
+        activeViewTransitionRef.current = transition;
+
+        transition.ready
+          .then(() => {
+            if (activeViewTransitionRef.current !== transition) return;
+            document.documentElement.animate(
+              {
+                clipPath: [
+                  `circle(0px at ${cx}px ${cy}px)`,
+                  `circle(${endRadius}px at ${cx}px ${cy}px)`,
+                ],
+              },
+              {
+                duration: 420,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                pseudoElement: '::view-transition-new(root)',
+              }
+            );
+          })
+          .catch(() => {
+            // Transition skipped or unsupported pseudo-element — state is already applied
+          });
+
+        transition.finished
+          .finally(() => {
+            if (activeViewTransitionRef.current === transition) {
+              activeViewTransitionRef.current = null;
+            }
+            document.documentElement.classList.remove('persona-swapping');
+          })
+          .catch(() => {});
+
+        return;
+      }
+
+      // Fallback for older browsers without View Transitions API:
+      // 100%-opaque silk curtain covers the swap instant so ΔL = 0 (mathematically zero flash).
+      document.documentElement.setAttribute('data-switch-ui', targetMode);
+      setUiPersona(targetMode);
+      const x = `${cx}px`;
+      const y = `${cy}px`;
+      emitVeilState({ phase: 'idle', target: targetMode, x, y });
+
+      const r1 = window.requestAnimationFrame(() => {
+        const r2 = window.requestAnimationFrame(() => {
+          emitVeilState({ phase: 'in', target: targetMode, x, y });
+        });
+        rafsRef.current.push(r2);
       });
-    });
+      rafsRef.current.push(r1);
 
-    // Phase 2 (220ms): Swap theme & copy invisibly at peak frost opacity, then cascade upward
-    const tSwap = window.setTimeout(() => {
-      setPersonaState(targetMode);
-      document.body.classList.remove('stage-leaving');
-      document.body.classList.add('stage-entering-prep');
-      void document.body.offsetHeight;
-      document.body.classList.remove('stage-entering-prep');
+      const tSwap = window.setTimeout(() => {
+        const rSwap = window.requestAnimationFrame(() => {
+          document.documentElement.classList.add('persona-swapping-fallback');
+          document.documentElement.setAttribute('data-persona', targetMode);
+          flushSync(() => {
+            setPersonaState(targetMode);
+          });
 
-      // Phase 3 (280ms -> 700ms): Part the optical frost lens & expand halo ring outward
-      const tOut = window.setTimeout(() => {
-        setVeilState((prev) => ({ ...prev, phase: 'out' }));
-        const tIdle = window.setTimeout(() => {
-          setVeilState((prev) => ({ ...prev, phase: 'idle' }));
-        }, 440);
-        timersRef.current.push(tIdle);
-      }, 60);
-      timersRef.current.push(tOut);
-    }, 220);
+          const rRelease = window.requestAnimationFrame(() => {
+            document.documentElement.classList.remove('persona-swapping-fallback');
+            emitVeilState({ phase: 'out', target: targetMode, x, y });
 
-    timersRef.current.push(tSwap);
-  };
+            const tIdle = window.setTimeout(() => {
+              emitVeilState({ phase: 'idle', target: targetMode, x, y });
+            }, 380);
+            timersRef.current.push(tIdle);
+          });
+          rafsRef.current.push(rRelease);
+        });
+        rafsRef.current.push(rSwap);
+      }, 220);
 
-  const togglePersona = (originEvent?: React.MouseEvent | MouseEvent | null) => {
-    const next: PersonaMode = uiPersona === 'doloris' ? 'uika' : 'doloris';
-    setPersona(next, originEvent);
-  };
+      timersRef.current.push(tSwap);
+    },
+    [clearTransitionHandles]
+  );
 
-  const setServer = (next: ServerRegion) => setServerState(next);
+  const togglePersona = useCallback(
+    (originEvent?: React.MouseEvent | MouseEvent | null) => {
+      const next: PersonaMode = uiPersonaRef.current === 'doloris' ? 'uika' : 'doloris';
+      setPersona(next, originEvent);
+    },
+    [setPersona]
+  );
 
-  const toggleWishlist = (id: string) => {
+  const setServer = useCallback((next: ServerRegion) => setServerState(next), []);
+
+  const toggleWishlist = useCallback((id: string) => {
     setWishlist((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
-  };
+  }, []);
 
-  const importWishlist = (ids: string[]) => {
+  const importWishlist = useCallback((ids: string[]) => {
     const clean = Array.from(new Set(ids.filter((x) => typeof x === 'string' && x.trim().length > 0)));
     setWishlist(clean);
-  };
+  }, []);
 
-  const clearWishlist = () => {
+  const clearWishlist = useCallback(() => {
     setWishlist([]);
-  };
+  }, []);
 
-  const setCollectorName = (name: string) => {
+  const setCollectorName = useCallback((name: string) => {
     setCollectorNameState(name.slice(0, 32));
-  };
+  }, []);
 
-  const playChime = (freqs = [440, 523.25, 659.25]) => {
+  const playChime = useCallback((freqs = [440, 523.25, 659.25]) => {
     try {
       if (!audioCtxRef.current) {
         const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -259,33 +391,60 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch {
       // Audio playback blocked or unavailable
     }
-  };
+  }, []);
+
+  const appValue = useMemo<AppContextValue>(
+    () => ({
+      lang,
+      setLang,
+      t: UI_MESSAGES[lang],
+      setPersona,
+      togglePersona,
+      server,
+      setServer,
+      wishlist,
+      toggleWishlist,
+      importWishlist,
+      clearWishlist,
+      collectorName,
+      setCollectorName,
+      searchOpen,
+      setSearchOpen,
+      playChime,
+    }),
+    [
+      lang,
+      setLang,
+      setPersona,
+      togglePersona,
+      server,
+      setServer,
+      wishlist,
+      toggleWishlist,
+      importWishlist,
+      clearWishlist,
+      collectorName,
+      setCollectorName,
+      searchOpen,
+      playChime,
+    ]
+  );
+
+  const personaValue = useMemo<PersonaContextValue>(
+    () => ({ persona, setPersona, togglePersona }),
+    [persona, setPersona, togglePersona]
+  );
+
+  const personaUiValue = useMemo<PersonaUiContextValue>(
+    () => ({ uiPersona, setPersona, togglePersona }),
+    [uiPersona, setPersona, togglePersona]
+  );
 
   return (
-    <AppContext.Provider
-      value={{
-        lang,
-        setLang,
-        t: UI_MESSAGES[lang],
-        persona,
-        uiPersona,
-        veilState,
-        setPersona,
-        togglePersona,
-        server,
-        setServer,
-        wishlist,
-        toggleWishlist,
-        importWishlist,
-        clearWishlist,
-        collectorName,
-        setCollectorName,
-        searchOpen,
-        setSearchOpen,
-        playChime,
-      }}
-    >
-      {children}
+    <AppContext.Provider value={appValue}>
+      <PersonaContext.Provider value={personaValue}>
+        <PersonaUiContext.Provider value={personaUiValue}>{children}</PersonaUiContext.Provider>
+      </PersonaContext.Provider>
     </AppContext.Provider>
   );
 };
@@ -293,5 +452,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 export function useApp(): AppContextValue {
   const ctx = useContext(AppContext);
   if (!ctx) throw new Error('useApp must be used inside AppProvider');
+  return ctx;
+}
+
+export function usePersona(): PersonaContextValue {
+  const ctx = useContext(PersonaContext);
+  if (!ctx) throw new Error('usePersona must be used inside AppProvider');
+  return ctx;
+}
+
+export function usePersonaUi(): PersonaUiContextValue {
+  const ctx = useContext(PersonaUiContext);
+  if (!ctx) throw new Error('usePersonaUi must be used inside AppProvider');
   return ctx;
 }
