@@ -8,13 +8,14 @@ import { GlobalSearchModal } from './components/layout/GlobalSearchModal';
 import { ErrorBoundary } from './components/shared/ErrorBoundary';
 
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
-const ChroniclePage = lazy(() => import('./pages/ChroniclePage').then((m) => ({ default: m.ChroniclePage })));
-const MusicPage = lazy(() => import('./pages/MusicPage').then((m) => ({ default: m.MusicPage })));
-const GalleryPage = lazy(() => import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage })));
+const ProfilePage = lazy(() => import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage })));
 const GoodsPage = lazy(() => import('./pages/GoodsPage').then((m) => ({ default: m.GoodsPage })));
+const MusicPage = lazy(() => import('./pages/MusicPage').then((m) => ({ default: m.MusicPage })));
+const ChroniclePage = lazy(() => import('./pages/ChroniclePage').then((m) => ({ default: m.ChroniclePage })));
+const GalleryPage = lazy(() => import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage })));
 const GamePage = lazy(() => import('./pages/GamePage').then((m) => ({ default: m.GamePage })));
 
-const HALL_ROUTES = ['/', '/chronicle', '/music', '/gallery', '/goods', '/game'];
+const HALL_ROUTES = ['/', '/profile', '/goods', '/music', '/chronicle', '/gallery', '/game'];
 
 const DocumentHeadSync: React.FC = () => {
   const { pathname } = useLocation();
@@ -24,10 +25,11 @@ const DocumentHeadSync: React.FC = () => {
   useEffect(() => {
     const pageTitleMap: Record<string, string> = {
       '/': t.nav.home,
-      '/chronicle': t.nav.chronicle,
-      '/music': t.nav.music,
-      '/gallery': t.nav.gallery,
+      '/profile': t.nav.profile,
       '/goods': t.nav.goods,
+      '/music': t.nav.music,
+      '/chronicle': t.nav.chronicle,
+      '/gallery': t.nav.gallery,
       '/game': t.nav.game,
     };
     const label = pageTitleMap[pathname] || t.nav.home;
@@ -47,6 +49,14 @@ const DocumentHeadSync: React.FC = () => {
     link.href = iconHref;
   }, [persona]);
 
+  return null;
+};
+
+const ScrollToTopOnRoute: React.FC = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname]);
   return null;
 };
 
@@ -79,6 +89,7 @@ export const App: React.FC = () => {
     <AppProvider>
       <HashRouter>
         <DocumentHeadSync />
+        <ScrollToTopOnRoute />
         <HallShortcuts />
         <AmbientStage />
         <div className="relative z-10 flex min-h-screen flex-col">
@@ -89,10 +100,11 @@ export const App: React.FC = () => {
               <Suspense fallback={<PageFallback />}>
                 <Routes>
                   <Route path="/" element={<HomePage />} />
-                  <Route path="/chronicle" element={<ChroniclePage />} />
-                  <Route path="/music" element={<MusicPage />} />
-                  <Route path="/gallery" element={<GalleryPage />} />
+                  <Route path="/profile" element={<ProfilePage />} />
                   <Route path="/goods" element={<GoodsPage />} />
+                  <Route path="/music" element={<MusicPage />} />
+                  <Route path="/chronicle" element={<ChroniclePage />} />
+                  <Route path="/gallery" element={<GalleryPage />} />
                   <Route path="/game" element={<GamePage />} />
                   {/* Legacy route redirects so existing bookmarks keep working seamlessly */}
                   <Route path="/events" element={<Navigate to="/chronicle" replace />} />

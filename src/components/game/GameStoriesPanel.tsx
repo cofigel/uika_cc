@@ -6,6 +6,7 @@ import { useVoicePlayer } from '../../hooks/useVoicePlayer';
 import { loadStoryScript, type LoadedStoryScript } from '../../utils/storyReader';
 import { Modal } from '../shared/Modal';
 import { IconArrowLeft, IconArrowRight, IconBook, IconStop, IconVolume } from '../shared/Icons';
+import { SafeImage } from '../shared/SafeImage';
 
 type StoryTab = 'chapters' | 'friendship' | 'other';
 
@@ -155,7 +156,7 @@ export const GameStoriesPanel: React.FC = () => {
                 >
                   {(ch.bannerUrl || ch.imageUrl) && (
                     <div className="aspect-[16/7] w-full overflow-hidden bg-black/25">
-                      <img
+                      <SafeImage
                         src={ch.bannerUrl || ch.imageUrl}
                         alt={pickI18n(ch.name, lang)}
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
@@ -215,7 +216,7 @@ export const GameStoriesPanel: React.FC = () => {
                   >
                     {(ep.imageUrl || ep.bannerUrl) && (
                       <div className="relative aspect-video w-full overflow-hidden bg-black/25">
-                        <img
+                        <SafeImage
                           src={ep.imageUrl || ep.bannerUrl}
                           alt={pickI18n(ep.title, lang)}
                           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -284,7 +285,7 @@ export const GameStoriesPanel: React.FC = () => {
             >
               {ep.bannerUrl && (
                 <div className="aspect-[16/7] w-full overflow-hidden bg-black/20">
-                  <img
+                  <SafeImage
                     src={ep.bannerUrl}
                     alt=""
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -293,7 +294,7 @@ export const GameStoriesPanel: React.FC = () => {
                 </div>
               )}
               <div className="flex items-center gap-3.5 p-4">
-                <img
+                <SafeImage
                   src={ep.partner.faceIconUrl}
                   alt={pickI18n(ep.partner.name, lang)}
                   className="h-11 w-11 shrink-0 rounded-full border-2 object-cover"
@@ -383,7 +384,7 @@ export const GameStoriesPanel: React.FC = () => {
                   </div>
                   <div className="mt-2 flex items-center gap-1.5">
                     {st.characters.map((ch) => (
-                      <img
+                      <SafeImage
                         key={ch.id}
                         src={ch.faceIconUrl}
                         alt={pickI18n(ch.shortName, lang)}
@@ -474,7 +475,7 @@ export const GameStoriesPanel: React.FC = () => {
                   if (item.kind === 'background' || item.kind === 'still') {
                     return (
                       <div key={item.index} className="my-3 overflow-hidden rounded-xl border" style={{ borderColor: 'var(--uika-border)' }}>
-                        <img
+                        <SafeImage
                           src={item.imageUrl}
                           alt=""
                           className="max-h-64 w-full object-cover"
@@ -553,7 +554,7 @@ export const GameStoriesPanel: React.FC = () => {
                   style={{ borderColor: 'var(--uika-border)' }}
                 >
                   {currentVnStep.sceneUrl && (
-                    <img src={currentVnStep.sceneUrl} alt="" className="absolute inset-0 h-full w-full object-cover opacity-85" />
+                    <SafeImage src={currentVnStep.sceneUrl} alt="" className="absolute inset-0 h-full w-full object-cover opacity-85" />
                   )}
                   <div className="relative z-10 m-3 rounded-xl border border-white/20 bg-black/80 p-4 text-white backdrop-blur-md sm:m-5 sm:p-5">
                     <div className="flex items-center justify-between gap-2">

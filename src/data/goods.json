@@ -1,7 +1,7 @@
 [
   {
     "id": "acstand-doloris-202701",
-    "era": "2026",
+    "era": "2027",
     "category": "store",
     "itemType": "acstand",
     "itemTypeLabel": "アクリルスタンド",
@@ -17,11 +17,12 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/4570194522443_1.jpg",
     "illustType": "official",
     "desc": "ブシロード オンラインストア 2026年12月受注開始の BanG Dream! Ave Mujica ドロリス アクリルスタンド。",
-    "sortOrder": 1
+    "sortOrder": 1,
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "diorama-doloris-202701",
-    "era": "2026",
+    "era": "2027",
     "category": "store",
     "itemType": "acstand",
     "itemTypeLabel": "ジオラマアクスタ",
@@ -37,11 +38,12 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/4570194522320_1.jpg",
     "illustType": "official",
     "desc": "TVアニメ「BanG Dream! Ave Mujica」より、描き起こしイラストを使用したドロリスのジオラマアクリルスタンド。",
-    "sortOrder": 2
+    "sortOrder": 2,
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 立体立牌 场景立牌 立體立牌 diorama 디오라마 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "bd-exitus-taipei-2027",
-    "era": "2026",
+    "era": "2027",
     "category": "collector",
     "itemType": "board_media",
     "itemTypeLabel": "Blu-ray",
@@ -57,11 +59,12 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujicaLIVETOUR2026_Exitus_Blu-ray_BRMM-11142.jpg",
     "illustType": "disc",
     "desc": "Ave Mujica 初の海外単独公演となった LIVE TOUR 2026「Exitus」台北追加公演 2DAYS を余すことなく収録した公式 Blu-ray。",
-    "sortOrder": 3
+    "sortOrder": 3,
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 藍光 映像盘 影像盤 blu-ray 巡演 台北 2026巡演 tour 투어 타이베이 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "cd-4th-single-2027",
-    "era": "2026",
+    "era": "2027",
     "category": "collector",
     "itemType": "board_media",
     "itemTypeLabel": "CD Single",
@@ -77,11 +80,12 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/Ave-Mujica-4th-Single_Vertigo_BRMM-11139.jpg",
     "illustType": "disc",
     "desc": "TVアニメ「BanG Dream! MyGO!!!!! // Ave Mujica」オープニングテーマ『Vertigo』を収録した 4th Single。初回生産分にはリリース記念ライブ「Anima Incorrupta」抽選申込券を封入。",
-    "sortOrder": 4
+    "sortOrder": 4,
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 單曲 4th Single 4单 续篇动画 OP 眩晕 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "gsc-nendoroid-doloris",
-    "era": "2026",
+    "era": "2027",
     "category": "collector",
     "itemType": "plush_figure",
     "itemTypeLabel": "ねんどろいど",
@@ -97,11 +101,12 @@
     "imageUrl": "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1138601/8CWp5kvtDamYZxRPJUiMTG1e3gN02KuS.jpg",
     "illustType": "figure",
     "desc": "グッドスマイルカンパニー公式ねんどろいど。表情パーツ「舞台顔」「歌唱顔」「笑顔」に加え、「仮面」「手持ち仮面」「ギター＆ピック」が付属しステージと素顔の両方を再現可能。",
-    "sortOrder": 5
+    "sortOrder": 5,
+    "searchAliases": "毛绒 玩偶 娃娃 娃 手办 模型 黏土人 景品 ぬいぐるみ フィギュア ねんどろいど plush figure doll nendoroid 봉제 인형 피규어 넨도로이드 粘土人 黏土娃 Nendoroid GSC Good Smile Company 굿스마일 景品手办 手辦 statue 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "yumenui-avemujica-doloris",
-    "era": "2026",
+    "era": "2027",
     "category": "collector",
     "itemType": "plush_figure",
     "itemTypeLabel": "ゆめぬい",
@@ -117,7 +122,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/4570194503893_box_c36fff10-bc09-48fd-b39b-1f555c92611b.jpg?v=1788942579",
     "illustType": "figure",
     "desc": "夢見るまなざしが特徴のコレクタブルぬいぐるみシリーズ『ゆめぬい』Ave Mujica編。",
-    "sortOrder": 6
+    "sortOrder": 6,
+    "searchAliases": "毛绒 玩偶 娃娃 娃 手办 模型 黏土人 景品 ぬいぐるみ フィギュア ねんどろいど plush figure doll nendoroid 봉제 인형 피규어 넨도로이드 棉花娃 梦娃 毛绒公仔 絨毛 plushie mascot 솜인형 봉제인형 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "movie-prima-aurora-bluray",
@@ -137,7 +143,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BanGDream_AveMujicaprimaaurora_Blu-ray_BRMM-11117.jpg?v=1792565053",
     "illustType": "clearfile",
     "desc": "2026年10月16日公開の完全新作映画『BanG Dream! Ave Mujica prima aurora』公式Blu-ray。映画本編に加え、Ave Mujicaマナー講座劇場や特別舞台挨拶映像を収録。",
-    "sortOrder": 7
+    "sortOrder": 7,
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 藍光 映像盘 影像盤 blu-ray 剧场版 电影 破晓前夕 劇場版 電影 movie film 극장판 영화 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "suyarin-minichara-acstand-2026",
@@ -157,7 +164,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/4570194503114_1_pack.jpg?v=1788942621",
     "illustType": "acstand-store",
     "desc": "居眠り姿が愛らしい「すやりんver.」描き起こしミニキャラアクリルスタンド。",
-    "sortOrder": 8
+    "sortOrder": 8,
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "curtain-time-artboard-2026",
@@ -177,7 +185,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/bilibili_AKboard_02_ari.jpg?v=1792745646",
     "illustType": "clearfile",
     "desc": "「Tea Time & Curtain Time」企画より、幕間の優雅な装いを描いたAve Mujica公式アクリルアートボード。",
-    "sortOrder": 9
+    "sortOrder": 9,
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "curtain-time-canbadge-2026",
@@ -197,7 +206,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/bilibili_AveMujica_canbadge_ari.jpg?v=1792745813",
     "illustType": "holocan",
     "desc": "「Curtain Time ver.」描き下ろしイラストを使用したAve Mujicaトレーディング缶バッジ。",
-    "sortOrder": 10
+    "sortOrder": 10,
+    "searchAliases": "徽章 吧唧 胸章 缶バッジ can badge pin 캔뱃지 배지 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "suyarin-rubber-strap-avemujica",
@@ -217,7 +227,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/4570194489968_1_pack.jpg?v=1783908869",
     "illustType": "ackey-store",
     "desc": "すやすや眠るデフォルメ姿を描いたAve Mujica公式ラバーストラップ。",
-    "sortOrder": 11
+    "sortOrder": 11,
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "movie-rubbermat-vol2161",
@@ -237,7 +248,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_playmat01_cut_sample.jpg?v=1787640920",
     "illustType": "clearfile",
     "desc": "映画『BanG Dream! Ave Mujica prima aurora』キービジュアルを大判サイズであしらった公式デスク＆プレイマット。",
-    "sortOrder": 12
+    "sortOrder": 12,
+    "searchAliases": "服饰 服装 日用 T恤 外套 毛巾 痛包 包 袜 挂毯 挂画 アパレル タオル Tシャツ パーカー apparel daily towel bag hoodie 어패럴 티셔츠 가방 타월 剧场版 电影 破晓前夕 劇場版 電影 movie film 극장판 영화 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "minialbum-kami-no-na-wo-special",
@@ -257,7 +269,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BRMM-11071__AveMujica_Album_5_000.jpg?v=1785224922",
     "illustType": "clearfile",
     "desc": "映画『BanG Dream! Ave Mujica prima aurora』挿入歌を収録したミニアルバム。初華（ドロリス）が紡ぐ詞世界と重厚な7弦サウンドを結集。",
-    "sortOrder": 13
+    "sortOrder": 13,
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 藍光 映像盘 影像盤 blu-ray 專輯 精选 精選 剧场版 电影 破晓前夕 劇場版 電影 movie film 극장판 영화 神之名 剧场版插曲 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "live-7th-virtus-big-acstand",
@@ -277,7 +290,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/am_virtus_big_acst_1_3_ari.jpg?v=1792128153",
     "illustType": "virtus",
     "desc": "7th LIVE「Virtus」描き下ろしドロリスを圧倒的な存在感で飾れる特大サイズアクリルスタンド。",
-    "sortOrder": 14
+    "sortOrder": 14,
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 7th LIVE 七巡 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "live-7th-virtus-masquerade-mask",
@@ -297,7 +311,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/am_masquerade_mask_vol3_ari.jpg?v=1789369657",
     "illustType": "cap",
     "desc": "Ave Mujicaの象徴である仮面舞踏会モチーフを再現した7th LIVE「Virtus」記念マスカレードマスク第3弾。",
-    "sortOrder": 15
+    "sortOrder": 15,
+    "searchAliases": "服饰 服装 日用 T恤 外套 毛巾 痛包 包 袜 挂毯 挂画 アパレル タオル Tシャツ パーカー apparel daily towel bag hoodie 어패럴 티셔츠 가방 타월 托特包 收纳包 化妝包 tote pouch 토트백 파우치 7th LIVE 七巡 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "ganso-bandorichan-yurayura-doloris",
@@ -317,7 +332,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/1_BD_YURAacst_sample_17_ari.jpg?v=1788760431",
     "illustType": "acstand-store",
     "desc": "ミニアニメ『元祖！バンドリちゃん』より、ゆらゆら揺れるドロリスのアクリルスタンド＆三角初華アクリルバッジ。",
-    "sortOrder": 16
+    "sortOrder": 16,
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "ournotes-atre-live-acstand-doloris",
@@ -337,7 +353,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/11_BD_ON_Acst_AM_sample_1_ari.jpg?v=1789462454",
     "illustType": "acstand-kv",
     "desc": "BanG Dream! × アトレ秋葉原 POP UP STORE 2026にて登場した『Our Notes』ライブ衣装姿のドロリスアクリルスタンド＆オーロラキーホルダー。",
-    "sortOrder": 17
+    "sortOrder": 17,
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "ournotes-casual-uika-acstand",
@@ -357,7 +374,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BD_ournotes_acst_2_1_ari_35727e1b-4e8a-42c8-9351-6827f62632fc.jpg?v=1785385841",
     "illustType": "acstand-store",
     "desc": "ステージを降りた優しい日常私服姿の三角初華を描いたアクリルスタンド＆お名前アクリルバッジ。",
-    "sortOrder": 18
+    "sortOrder": 18,
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "movie-acstand-kv",
@@ -377,7 +395,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000327491749",
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_movie_KV_ACstand_1_ari.jpg?v=1790311067",
     "illustType": "acstand-kv",
-    "desc": "映画「BanG Dream! Ave Mujica prima aurora」公式サイト掲載・劇場および一般販売グッズ。キービジュアルの三角初華（ドロリス）をデザインした公式アクリルスタンド。"
+    "desc": "映画「BanG Dream! Ave Mujica prima aurora」公式サイト掲載・劇場および一般販売グッズ。キービジュアルの三角初華（ドロリス）をデザインした公式アクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 剧场版 电影 破晓前夕 劇場版 電影 movie film 극장판 영화 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "store-acstand-general",
@@ -397,7 +416,8 @@
     "officialUrl": "https://bushiroad-store.com/collections/bang-dream/products/2000327491862",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/AveMujica_movie_can_ACstand_1_ari.jpg?v=1790574258",
     "illustType": "acstand-store",
-    "desc": "BanG Dream! STORE・ブシロード オンラインストア・海外等で販売される映画一般販売グッズ。約W70×H60mm台座仕様のアクリルスタンド。"
+    "desc": "BanG Dream! STORE・ブシロード オンラインストア・海外等で販売される映画一般販売グッズ。約W70×H60mm台座仕様のアクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 剧场版 电影 破晓前夕 劇場版 電影 movie film 극장판 영화 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "movie-brooch-keyholder",
@@ -417,7 +437,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000327491800",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/AveMujica_KVacky_1_ari_800x.jpg?v=1790310642",
     "illustType": "brooch",
-    "desc": "クラシカルなカメオブローチ風フレームにドロリスのビジュアルを収めた劇場版アクリルキーホルダー。"
+    "desc": "クラシカルなカメオブローチ風フレームにドロリスのビジュアルを収めた劇場版アクリルキーホルダー。",
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 剧场版 电影 破晓前夕 劇場版 電影 movie film 극장판 영화 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "movie-costume-keyholder",
@@ -437,7 +458,8 @@
     "officialUrl": "https://bushiroad-store.com/collections/bang-dream/products/2000327491978",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/AveMujica_isyouAC_hanshita_1_ari_800x.jpg?v=1790311259",
     "illustType": "costume",
-    "desc": "ドロリスの象徴であるゴシックドレスのシルエットとディテールを再現した衣装アクリルキーホルダー。"
+    "desc": "ドロリスの象徴であるゴシックドレスのシルエットとディテールを再現した衣装アクリルキーホルダー。",
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 剧场版 电影 破晓前夕 劇場版 電影 movie film 극장판 영화 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "store-ackey-general",
@@ -457,7 +479,8 @@
     "officialUrl": "https://bushiroad-store.com/collections/bang-dream/products/2000327491916",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/AveMujica_acky_1_ari_800x.jpg?v=1790309692",
     "illustType": "ackey-store",
-    "desc": "BanG Dream! STORE・ブシロード オンラインストア等で販売される横長シルエット（約W80×H50mm以内）のアクリルキーホルダー。"
+    "desc": "BanG Dream! STORE・ブシロード オンラインストア等で販売される横長シルエット（約W80×H50mm以内）のアクリルキーホルダー。",
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 剧场版 电影 破晓前夕 劇場版 電影 movie film 극장판 영화 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "movie-holocan-set",
@@ -477,7 +500,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000327491794",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/AveMujica_movie_can_ari_800x.jpg?v=1790310709",
     "illustType": "holocan",
-    "desc": "ホログラム加工が施された直径約56mmの劇場版記念缶バッジ5個コンプリートセット。"
+    "desc": "ホログラム加工が施された直径約56mmの劇場版記念缶バッジ5個コンプリートセット。",
+    "searchAliases": "徽章 吧唧 胸章 缶バッジ can badge pin 캔뱃지 배지 剧场版 电影 破晓前夕 劇場版 電影 movie film 극장판 영화 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "movie-trading-block",
@@ -497,7 +521,8 @@
     "officialUrl": "https://bushiroad-store.com/collections/bang-dream/products/2000327491961",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/Mujica_eiga_serifu_acblock_2_ari_800x.jpg?v=1790311115",
     "illustType": "acblock",
-    "desc": "厚みのあるアクリルに印象的なカットとセリフをデザインした自立型アクリルブロック。"
+    "desc": "厚みのあるアクリルに印象的なカットとセリフをデザインした自立型アクリルブロック。",
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 剧场版 电影 破晓前夕 劇場版 電影 movie film 극장판 영화 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "movie-clearfile-set",
@@ -517,7 +542,8 @@
     "officialUrl": "https://bushiroad-store.com/collections/bang-dream/products/2000327491855",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/AveMujica_KV_CF_ari_800x.jpg?v=1790310409",
     "illustType": "clearfile",
-    "desc": "劇場版キービジュアルをA4サイズで堪能できるクリアファイルセット。"
+    "desc": "劇場版キービジュアルをA4サイズで堪能できるクリアファイルセット。",
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 资料夹 文件夾 資料夾 clear file 클리어파일 剧场版 电影 破晓前夕 劇場版 電影 movie film 극장판 영화 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "live-7th-virtus-stand",
@@ -537,7 +563,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000326309809",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/am_virtus_acst_1_ari_800x.jpg?v=1789369051",
     "illustType": "virtus",
-    "desc": "京王アリーナ TOKYOにて開催の Ave Mujica 7th LIVE「Virtus」公式グッズ。凛々しいドロリスの新規ビジュアルを使用。"
+    "desc": "京王アリーナ TOKYOにて開催の Ave Mujica 7th LIVE「Virtus」公式グッズ。凛々しいドロリスの新規ビジュアルを使用。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 7th LIVE 七巡 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "our-notes-c108-acstand",
@@ -557,7 +584,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000319988721",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/BDP_ON_Bilibili_acst_02_ari.jpg?v=1785394809",
     "illustType": "acstand-kv",
-    "desc": "コミックマーケット108（C108）およびアトレ秋葉原POP UPにて展開された『BanG Dream! Our Notes』ドロリス公式アクリルスタンド。"
+    "desc": "コミックマーケット108（C108）およびアトレ秋葉原POP UPにて展開された『BanG Dream! Our Notes』ドロリス公式アクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "our-notes-c108-namebadge",
@@ -577,7 +605,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000319988820",
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BDP_ON_Bilibili_namebadge_02_ari.jpg?v=1785395074",
     "illustType": "holocan",
-    "desc": "『BanG Dream! Our Notes』企画より展開されたドロリスのコレクションネームバッジ。"
+    "desc": "『BanG Dream! Our Notes』企画より展開されたドロリスのコレクションネームバッジ。",
+    "searchAliases": "徽章 吧唧 胸章 缶バッジ can badge pin 캔뱃지 배지 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "yuukyuu-no-shirabe-acstand",
@@ -597,7 +626,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000320325584",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/02_BDP_Bilibili_DioramaAcst_AM_sample_1_ari.jpg?v=1785734898",
     "illustType": "acstand-store",
-    "desc": "幻想的な夜想曲をテーマにした「悠久の夜の調べver.」ドロリス描き下ろしアクリルスタンド。"
+    "desc": "幻想的な夜想曲をテーマにした「悠久の夜の調べver.」ドロリス描き下ろしアクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 立体立牌 场景立牌 立體立牌 diorama 디오라마 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "chamrii-mini-senbitouryou",
@@ -617,7 +647,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000315283707",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/4570194487148_1.jpg?v=1784611155",
     "illustType": "figure",
-    "desc": "透明感あふれる「鮮美透涼 ver.」デザインのキュートな『ちゃむりぃ みに』ドロリスコレクタブルマスコット。"
+    "desc": "透明感あふれる「鮮美透涼 ver.」デザインのキュートな『ちゃむりぃ みに』ドロリスコレクタブルマスコット。",
+    "searchAliases": "毛绒 玩偶 娃娃 娃 手办 模型 黏土人 景品 ぬいぐるみ フィギュア ねんどろいど plush figure doll nendoroid 봉제 인형 피규어 넨도로이드 棉花娃 梦娃 毛绒公仔 絨毛 plushie mascot 솜인형 봉제인형 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "summer-travel-2026-acstand",
@@ -637,7 +668,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000303399328",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/02_AM_AcrylStand_ari1_800x.jpg?v=1781597369",
     "illustType": "acstand-store",
-    "desc": "爽やかな夏旅の装いを描いた「summer travel ver.」ドロリスの大型アクリルスタンド。"
+    "desc": "爽やかな夏旅の装いを描いた「summer travel ver.」ドロリスの大型アクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "birthday-vol2-acstand",
@@ -657,7 +689,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000287200962",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/mujica_BD_acst_ari_800x.jpg?v=1775621842",
     "illustType": "acstand-store",
-    "desc": "6月26日のバースデーを記念してブシロード オンラインストアで展開された完全受注生産バースデーセット＆アクリルスタンド第2弾。"
+    "desc": "6月26日のバースデーを記念してブシロード オンラインストアで展開された完全受注生産バースデーセット＆アクリルスタンド第2弾。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 生日 生日套装 生日套裝 birthday 생일 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "gonin-no-soiree-actor",
@@ -677,7 +710,8 @@
     "officialUrl": "https://bushiroad-store.com/collections/yofukashiproject-avemujica_5",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/Ave-Mujica-MM_coaster_01_ari_800x.jpg?v=1779239787",
     "illustType": "brooch",
-    "desc": "体験型マーダーミステリー『五人のソワレ』にて「アクター」役を演じるドロリスの特別描き下ろしコースター＆ステーショナリー。"
+    "desc": "体験型マーダーミステリー『五人のソワレ』にて「アクター」役を演じるドロリスの特別描き下ろしコースター＆ステーショナリー。",
+    "searchAliases": "服饰 服装 日用 T恤 外套 毛巾 痛包 包 袜 挂毯 挂画 アパレル タオル Tシャツ パーカー apparel daily towel bag hoodie 어패럴 티셔츠 가방 타월 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "live-tour-2026-exitus",
@@ -697,7 +731,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000284715902",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/am_exitus_acst_1_ari_88610910-8d58-4e72-aa47-069dff17a949_800x.jpg?v=1773649861",
     "illustType": "virtus",
-    "desc": "2026年全国ツアー『Exitus』の描き下ろしビジュアルおよびFINAL公演記念のドロリス公式アクリルスタンド。"
+    "desc": "2026年全国ツアー『Exitus』の描き下ろしビジュアルおよびFINAL公演記念のドロリス公式アクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 巡演 台北 2026巡演 tour 투어 타이베이 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "twoman-moment-memory-acstand",
@@ -717,7 +752,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000269510362",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/mm_live_acsta_7_ari_800x.jpg?v=1768884250",
     "illustType": "acstand-kv",
-    "desc": "Kアリーナ横浜にて開催されたツーマンライブ「“moment / memory”」記念描き下ろしドロリスアクリルスタンド。"
+    "desc": "Kアリーナ横浜にて開催されたツーマンライブ「“moment / memory”」記念描き下ろしドロリスアクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "twoman-moment-memory-carabiner",
@@ -737,7 +773,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000269510584",
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/avemujica_ackey_carabiner0116_ari02.jpg?v=1768886629",
     "illustType": "clearfile",
-    "desc": "ツーマンライブ「“moment / memory”」のドロリス描き下ろしビジュアルを全面プリントしたフルグラフィックタオル。"
+    "desc": "ツーマンライブ「“moment / memory”」のドロリス描き下ろしビジュアルを全面プリントしたフルグラフィックタオル。",
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 毛巾 应援巾 應援巾 towel 타월 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "yahonui-doloris-plush",
@@ -757,7 +794,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000280377661",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/BanG-Dream__yahonui_AM_01.jpg?v=1771380941",
     "illustType": "figure",
-    "desc": "片手を挙げたポーズが愛らしい『やほぬい』シリーズのドロリスぬいぐるみマスコット。"
+    "desc": "片手を挙げたポーズが愛らしい『やほぬい』シリーズのドロリスぬいぐるみマスコット。",
+    "searchAliases": "毛绒 玩偶 娃娃 娃 手办 模型 黏土人 景品 ぬいぐるみ フィギュア ねんどろいど plush figure doll nendoroid 봉제 인형 피규어 넨도로이드 棉花娃 梦娃 毛绒公仔 絨毛 plushie mascot 솜인형 봉제인형 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "masquerade-acstand",
@@ -777,7 +815,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000278989258",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/12_BanGDream_acst_AM_sample_1_ari.jpg?v=1770618920",
     "illustType": "acstand-kv",
-    "desc": "華麗なマスカレード衣装を纏ったドロリスのアクリルスタンドおよび信澤収展vol.2記念ジオラマアクリルスタンド。"
+    "desc": "華麗なマスカレード衣装を纏ったドロリスのアクリルスタンドおよび信澤収展vol.2記念ジオラマアクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 立体立牌 场景立牌 立體立牌 diorama 디오라마 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "live-10th-in-the-name-of-bd",
@@ -797,7 +836,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000271326135",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/BDP10thLIVE_acst_9_ari.jpg?v=1769044645",
     "illustType": "virtus",
-    "desc": "バンドリ！10周年記念ライブ「In the name of BanG Dream!」の祝祭感あふれるドロリス記念アクリルスタンド。"
+    "desc": "バンドリ！10周年記念ライブ「In the name of BanG Dream!」の祝祭感あふれるドロリス記念アクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "palverse-pale-doloris-fig",
@@ -817,7 +857,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000269405071",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/2_PVP_BDP_Avemujica_Doloris_BG_1200x.jpg?v=1768373271",
     "illustType": "figure",
-    "desc": "パレットから生まれるアメリカンアニメーション風デフォルメフィギュア『PalVerse Palé.』のドロリス。"
+    "desc": "パレットから生まれるアメリカンアニメーション風デフォルメフィギュア『PalVerse Palé.』のドロリス。",
+    "searchAliases": "毛绒 玩偶 娃娃 娃 手办 模型 黏土人 景品 ぬいぐるみ フィギュア ねんどろいど plush figure doll nendoroid 봉제 인형 피규어 넨도로이드 景品手办 手辦 statue 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "figure-uniform-ver",
@@ -837,7 +878,8 @@
     "officialUrl": "https://prize.bushiroad-creative.com/product/10024/",
     "imageUrl": "https://prize.bushiroad-creative.com/wordpress/wp-content/uploads/2026/01/01113424/uika_figure_main_nasi-1.jpg",
     "illustType": "figure",
-    "desc": "ブシロードクリエイティブ公式プライズフィギュア。制服姿の三角初華を柔らかな表情と座りポーズで立体化。"
+    "desc": "ブシロードクリエイティブ公式プライズフィギュア。制服姿の三角初華を柔らかな表情と座りポーズで立体化。",
+    "searchAliases": "毛绒 玩偶 娃娃 娃 手办 模型 黏土人 景品 ぬいぐるみ フィギュア ねんどろいど plush figure doll nendoroid 봉제 인형 피규어 넨도로이드 景品手办 手辦 statue 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "prima-aurora-acstand-uika",
@@ -857,7 +899,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_movie_can_ACstand_1_ari.jpg?v=1790574258",
     "illustType": "acstand-store",
     "desc": "映画『BanG Dream! Ave Mujica prima aurora』劇場販売公式アクリルスタンド（三角初華）。",
-    "sortOrder": 43
+    "sortOrder": 43,
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 剧场版 电影 破晓前夕 劇場版 電影 movie film 극장판 영화 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "prima-aurora-keyholder-uika",
@@ -877,7 +920,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_acky_1_ari.jpg?v=1790309692",
     "illustType": "keyholder",
     "desc": "映画『BanG Dream! Ave Mujica prima aurora』劇場販売公式アクリルキーホルダー（三角初華）。",
-    "sortOrder": 44
+    "sortOrder": 44,
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 剧场版 电影 破晓前夕 劇場版 電影 movie film 극장판 영화 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "prima-aurora-costume-keyholder-doloris",
@@ -897,7 +941,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_isyouAC_hanshita_1_ari.jpg?v=1790311259",
     "illustType": "keyholder",
     "desc": "映画『BanG Dream! Ave Mujica prima aurora』より、ドロリスのステージ衣装を象った公式アクリルキーホルダー。",
-    "sortOrder": 45
+    "sortOrder": 45,
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 剧场版 电影 破晓前夕 劇場版 電影 movie film 극장판 영화 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "ournotes-live-keyholder-doloris",
@@ -917,7 +962,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/12_BD_ON_AuroraAckey_AM_sample_1_ari.jpg?v=1789463041",
     "illustType": "keyholder",
     "desc": "新作アプリ『BanG Dream! Our Notes』ライブ衣装ver.イラストを使用したドロリス公式アクリルキーホルダー。",
-    "sortOrder": 46
+    "sortOrder": 46,
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "ournotes-keyholder-doloris",
@@ -937,7 +983,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BDP_ON_Bilibili_AK_02_ari.jpg?v=1785394930",
     "illustType": "keyholder",
     "desc": "『BanG Dream! Our Notes』公式ビジュアルを使用したドロリス・アクリルキーホルダー。",
-    "sortOrder": 47
+    "sortOrder": 47,
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "ournotes-namebadge-uika",
@@ -957,7 +1004,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/bd_on_acb_2_1_ari.jpg?v=1785383879",
     "illustType": "holocan",
     "desc": "『BanG Dream! Our Notes』私服ver.の三角初華をデザインしたお名前アクリルバッジ。",
-    "sortOrder": 48
+    "sortOrder": 48,
+    "searchAliases": "徽章 吧唧 胸章 缶バッジ can badge pin 캔뱃지 배지 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "soiree-acstand-doloris",
@@ -977,7 +1025,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/Ave-Mujica-MM_acstand_01_ari.jpg?v=1779239948",
     "illustType": "acstand-store",
     "desc": "「五人のソワレver.」描き下ろし企画より、アクター（ドロリス）の公式アクリルスタンド。",
-    "sortOrder": 49
+    "sortOrder": 49,
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "soiree-coaster-doloris",
@@ -997,7 +1046,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/Ave-Mujica-MM_coaster_01_ari.jpg?v=1779239787",
     "illustType": "clearfile",
     "desc": "飾って楽しめるスタンド付き仕様。「五人のソワレver.」アクター（ドロリス）公式アクリルコースター。",
-    "sortOrder": 50
+    "sortOrder": 50,
+    "searchAliases": "服饰 服装 日用 T恤 外套 毛巾 痛包 包 袜 挂毯 挂画 アパレル タオル Tシャツ パーカー apparel daily towel bag hoodie 어패럴 티셔츠 가방 타월 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "soiree-ballpen-doloris",
@@ -1017,7 +1067,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_MM_ballpen_01_ari_f54170e4-c9cd-40fd-accd-b79170f4301e.jpg?v=1779687376",
     "illustType": "keyholder",
     "desc": "「五人のソワレver.」アクター（ドロリス）のアクリルチャームが揺れる公式ボールペン。",
-    "sortOrder": 51
+    "sortOrder": 51,
+    "searchAliases": "服饰 服装 日用 T恤 外套 毛巾 痛包 包 袜 挂毯 挂画 アパレル タオル Tシャツ パーカー apparel daily towel bag hoodie 어패럴 티셔츠 가방 타월 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "prima-aurora-pamphlet",
@@ -1037,7 +1088,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujicaprimaaurora__fix.jpg?v=1785384300",
     "illustType": "clearfile",
     "desc": "映画『BanG Dream! Ave Mujica prima aurora』公式劇場パンフレット。作品解説やキャストインタビュー等を収録。",
-    "sortOrder": 52
+    "sortOrder": 52,
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 剧场版 电影 破晓前夕 劇場版 電影 movie film 극장판 영화 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "virtus-7th-tshirt-l",
@@ -1057,7 +1109,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AM_7th_Tshirts_ari_2db3f7fb-cc75-4ccc-946c-e7bb91b06b6a.jpg?v=1789368855",
     "illustType": "clearfile",
     "desc": "Ave Mujica 7th LIVE「Virtus」（2026年10月24・25日開催）公式ライブTシャツ。",
-    "sortOrder": 53
+    "sortOrder": 53,
+    "searchAliases": "服饰 服装 日用 T恤 外套 毛巾 痛包 包 袜 挂毯 挂画 アパレル タオル Tシャツ パーカー apparel daily towel bag hoodie 어패럴 티셔츠 가방 타월 卫衣 应援服 法披 服飾 t-shirt jersey happi 후드 7th LIVE 七巡 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "exitus-tour-tshirt-tokyo",
@@ -1077,7 +1130,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_live_Exitus_T-shirt_ari_767e9c4e-8449-4264-a95d-91d7bbc3e0dd.jpg?v=1780296530",
     "illustType": "clearfile",
     "desc": "Ave Mujica LIVE TOUR 2026「Exitus」東京公演モチーフ公式ツアーTシャツ。",
-    "sortOrder": 54
+    "sortOrder": 54,
+    "searchAliases": "服饰 服装 日用 T恤 外套 毛巾 痛包 包 袜 挂毯 挂画 アパレル タオル Tシャツ パーカー apparel daily towel bag hoodie 어패럴 티셔츠 가방 타월 卫衣 应援服 法披 服飾 t-shirt jersey happi 후드 巡演 台北 2026巡演 tour 투어 타이베이 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "moment-memory-bd-limited",
@@ -1097,7 +1151,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BRMM-11079.jpg?v=1782870451",
     "illustType": "clearfile",
     "desc": "MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」Blu-ray【5,000枚限定生産特装版】。",
-    "sortOrder": 55
+    "sortOrder": 55,
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 藍光 映像盘 影像盤 blu-ray 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "moment-memory-rubbermat",
@@ -1117,7 +1172,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/EVENT_BanGDream_TCGFes__playmat01_sample.png?v=1778745294",
     "illustType": "clearfile",
     "desc": "ブシロード ラバーマットコレクション V2 エクストラVol.214『BanG Dream! Ave Mujica』moment / memory ver.。",
-    "sortOrder": 56
+    "sortOrder": 56,
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "best-album-ave-musica-limited",
@@ -1137,7 +1193,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/CD_BRMM-11046.jpg?v=1775118367",
     "illustType": "clearfile",
     "desc": "Ave Mujica Best Album『Ave Música』数量限定生産特装盤。代表曲と新録・映像特典を網羅した決定版。",
-    "sortOrder": 57
+    "sortOrder": 57,
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 專輯 精选 精選 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "comic-canbadge-2026",
@@ -1157,7 +1214,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/ea23b58e42764219c738ecadda99d60a.jpg?v=1772778491",
     "illustType": "holocan",
     "desc": "コミカライズイラストを使用した『BanG Dream!』MyGO!!!!!・Ave Mujica公式トレーディング缶バッジ。",
-    "sortOrder": 58
+    "sortOrder": 58,
+    "searchAliases": "徽章 吧唧 胸章 缶バッジ can badge pin 캔뱃지 배지 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "10th-anniv-towel-avemujica",
@@ -1177,7 +1235,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BD_towl_9_ari.jpg?v=1769044379",
     "illustType": "clearfile",
     "desc": "BanG Dream! 10th Anniversary LIVE「In the name of BanG Dream!」Ave Mujica公式マフラータオル。",
-    "sortOrder": 59
+    "sortOrder": 59,
+    "searchAliases": "服饰 服装 日用 T恤 外套 毛巾 痛包 包 袜 挂毯 挂画 アパレル タオル Tシャツ パーカー apparel daily towel bag hoodie 어패럴 티셔츠 가방 타월 应援巾 應援巾 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "moment-memory-holo-badge",
@@ -1197,7 +1256,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/mm_live_trcan_ari.jpg?v=1768885144",
     "illustType": "holocan",
     "desc": "MyGO!!!!!×Ave Mujica ツーマンライブ「moment / memory」公式トレーディングホログラム缶バッジ。",
-    "sortOrder": 60
+    "sortOrder": 60,
+    "searchAliases": "徽章 吧唧 胸章 缶バッジ can badge pin 캔뱃지 배지 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "nishikihanayume-slide-key",
@@ -1217,7 +1277,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000238079111",
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/2_AveMujica_sample_slideack_ari1_d7bab9c3-8391-4ebf-8c06-e622bba46100.jpg?v=1752712828",
     "illustType": "ackey-store",
-    "desc": "風景と一緒に撮影して楽しめる「summer travel ver.」ドロリスのSNS風クリアキーホルダー。"
+    "desc": "風景と一緒に撮影して楽しめる「summer travel ver.」ドロリスのSNS風クリアキーホルダー。",
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "gsc-plush-uika-uniform",
@@ -1237,7 +1298,8 @@
     "imageUrl": "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1137873/be877903e09c7d58fb66c75bd86b1875.jpg",
     "illustType": "figure",
     "desc": "花咲川女子学園の冬制服姿の三角初華を再現したグッドスマイルカンパニー公式ぬいぐるみ。ドロリス衣装版と並べて飾れる定番アイテム。",
-    "sortOrder": 62
+    "sortOrder": 62,
+    "searchAliases": "毛绒 玩偶 娃娃 娃 手办 模型 黏土人 景品 ぬいぐるみ フィギュア ねんどろいど plush figure doll nendoroid 봉제 인형 피규어 넨도로이드 棉花娃 梦娃 毛绒公仔 絨毛 plushie mascot 솜인형 봉제인형 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "symphony-ver-2025-acstand",
@@ -1257,7 +1319,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000264724115",
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/1_ari_053f1ce8-db19-404a-94f7-442aed5ddd46.jpg?v=1763629800",
     "illustType": "acstand-kv",
-    "desc": "クラシカルな交響楽団の装いをテーマにした「Symphony ver.」ドロリスのアクリルスタンド。"
+    "desc": "クラシカルな交響楽団の装いをテーマにした「Symphony ver.」ドロリスのアクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "symphony-ver-2025-snskey",
@@ -1277,7 +1340,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000264724160",
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/1_ari_a000b392-1b63-415a-8de4-4c7cfc0717ad.jpg?v=1763629847",
     "illustType": "ackey-store",
-    "desc": "交響楽テーマ「Symphony ver.」のドロリスを描いたSNS風アクリルキーホルダー。"
+    "desc": "交響楽テーマ「Symphony ver.」のドロリスを描いたSNS風アクリルキーホルダー。",
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "live-6th-ulterius-acstand",
@@ -1297,7 +1361,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000263745029",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/AveMujica6th_Acrylstand_1_ari_800x.jpg?v=1762929544",
     "illustType": "virtus",
-    "desc": "Ave Mujica 6th LIVE「Ulterius Procedere」の描き下ろしビジュアルを使用したドロリス公式アクリルスタンド。"
+    "desc": "Ave Mujica 6th LIVE「Ulterius Procedere」の描き下ろしビジュアルを使用したドロリス公式アクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 6th LIVE 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "live-6th-ulterius-passcase",
@@ -1317,7 +1382,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000263745074",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/BDP_AM_6thLIVE_passcase_01_ari_800x.jpg?v=1762928585",
     "illustType": "clearfile",
-    "desc": "6th LIVE「Ulterius Procedere」記念のドロリス専用アクリルパスケース＆特製イラストカードセット。"
+    "desc": "6th LIVE「Ulterius Procedere」記念のドロリス専用アクリルパスケース＆特製イラストカードセット。",
+    "searchAliases": "服饰 服装 日用 T恤 外套 毛巾 痛包 包 袜 挂毯 挂画 アパレル タオル Tシャツ パーカー apparel daily towel bag hoodie 어패럴 티셔츠 가방 타월 6th LIVE 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "palverse-kirarin-acstand",
@@ -1337,7 +1403,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000260634937",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/PV_kirarin_acst_B_1_ari_800x.jpg?v=1760495205",
     "illustType": "brooch",
-    "desc": "PalVerse描き下ろしデフォルメイラストにキラキラ輝くホログラム加工を施したアクリルスタンド。"
+    "desc": "PalVerse描き下ろしデフォルメイラストにキラキラ輝くホログラム加工を施したアクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "anisama-2025-symbol-air-key",
@@ -1357,7 +1424,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000250125490",
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/01_anisama_keyholder_Ave-Mujica_sample_ari.jpg?v=1754636871",
     "illustType": "holocan",
-    "desc": "PalVerse Illustrationシリーズのドロリスをデザインしたきらりんアクリルバッジ。"
+    "desc": "PalVerse Illustrationシリーズのドロリスをデザインしたきらりんアクリルバッジ。",
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "anisama-2025-symbol-air",
@@ -1377,7 +1445,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000250125698",
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/01_bamensyaacst_AveMujica_sample_ari.jpg?v=1754637228",
     "illustType": "acblock",
-    "desc": "アニサマ2025出演を記念して展開された『Symbol II : Air』名場面のドロリスアクリルキーホルダー＆スタンド。"
+    "desc": "アニサマ2025出演を記念して展開された『Symbol II : Air』名場面のドロリスアクリルキーホルダー＆スタンド。",
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "nobusawa-exhibition-vol1-panel",
@@ -1397,7 +1466,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000240824051",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/Ave-Mujica_1_ari_02276d49-44f5-4e01-b076-36a8adb5df8a.jpg?v=1750825191",
     "illustType": "clearfile",
-    "desc": "アニメーションキャラクターデザイン・信澤収氏の美麗な「ドロリス」イラストを堪能できるA6アクリルパネル。"
+    "desc": "アニメーションキャラクターデザイン・信澤収氏の美麗な「ドロリス」イラストを堪能できるA6アクリルパネル。",
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "live-5th-nova-historia-acstand",
@@ -1417,7 +1487,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000240280239",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/AveMujica_5thLIVE_acst_ari_01.jpg?v=1750306617",
     "illustType": "virtus",
-    "desc": "新たな歴史の幕開けを告げた 5th LIVE「Nova Historia」描き下ろしドロリスアクリルスタンド。"
+    "desc": "新たな歴史の幕開けを告げた 5th LIVE「Nova Historia」描き下ろしドロリスアクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 5th LIVE 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "nishikihanayume-diorama-acstand",
@@ -1437,7 +1508,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000238079067",
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/1_AveMujica_sample_acrylicstand_ari1.jpg?v=1749709887",
     "illustType": "acstand-kv",
-    "desc": "華麗な和装モチーフの描き下ろし「錦花夢 ver.」Dolorisジオラマアクリルスタンド。"
+    "desc": "華麗な和装モチーフの描き下ろし「錦花夢 ver.」Dolorisジオラマアクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 立体立牌 场景立牌 立體立牌 diorama 디오라마 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "nishikihanayume-oval-canbadge",
@@ -1457,7 +1529,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000238079166",
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/3_AveMujica_sample_brooch_cb_ari1.jpg?v=1749712605",
     "illustType": "holocan",
-    "desc": "和装企画「錦花夢 ver.」の美麗なイラストを収めた楕円型トレーディング缶バッジ。"
+    "desc": "和装企画「錦花夢 ver.」の美麗なイラストを収めた楕円型トレーディング缶バッジ。",
+    "searchAliases": "徽章 吧唧 胸章 缶バッジ can badge pin 캔뱃지 배지 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "gsc-plush-doloris-2025",
@@ -1477,7 +1550,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000236047501",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/01_re_310e7c87-2fb8-4155-a2b7-af887d563dd4_700x.jpg?v=1749432743",
     "illustType": "figure",
-    "desc": "ステージ衣装のディテールまで丁寧に再現された定番の「BanG Dream! ぬいぐるみ Ave Mujica ドロリス」。"
+    "desc": "ステージ衣装のディテールまで丁寧に再現された定番の「BanG Dream! ぬいぐるみ Ave Mujica ドロリス」。",
+    "searchAliases": "毛绒 玩偶 娃娃 娃 手办 模型 黏土人 景品 ぬいぐるみ フィギュア ねんどろいど plush figure doll nendoroid 봉제 인형 피규어 넨도로이드 棉花娃 梦娃 毛绒公仔 絨毛 plushie mascot 솜인형 봉제인형 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "birthday-vol1-2025-acstand",
@@ -1497,7 +1571,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000221217735",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/BD_doloris_acst_ari_800x.jpg?v=1744015183",
     "illustType": "acstand-store",
-    "desc": "完全受注生産で展開された記念すべき第1弾「Birthday ver. vol.1」ドロリスアクリルスタンド。"
+    "desc": "完全受注生産で展開された記念すべき第1弾「Birthday ver. vol.1」ドロリスアクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 生日 生日套装 生日套裝 birthday 생일 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "bd-10th-anniv-doloris-acstand",
@@ -1517,7 +1592,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000224543541",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/bndr10th_acst_8_1_ari_800x.jpg?v=1744171730",
     "illustType": "acstand-kv",
-    "desc": "バンドリ！プロジェクト10周年を記念して描き下ろされたDolorisの特別衣装アクリルスタンド。"
+    "desc": "バンドリ！プロジェクト10周年を記念して描き下ろされたDolorisの特別衣装アクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "gigo-night-owl-2025",
@@ -1537,7 +1613,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000223242773",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/avm_bos_bunner_6_1000x.jpg?v=1737014815",
     "illustType": "ackey-store",
-    "desc": "GiGOキャンペーン2025「Night Owl ver.」の夜更かしスタイルを描いたドロリス公式キーホルダー＆スタンド。"
+    "desc": "GiGOキャンペーン2025「Night Owl ver.」の夜更かしスタイルを描いたドロリス公式キーホルダー＆スタンド。",
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "joint-live-wakaremichi-acstand",
@@ -1557,7 +1634,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000221000450",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/BDP_MygoAve_Live_acst_AM_ari_01.jpg?v=1741769115",
     "illustType": "virtus",
-    "desc": "歴史的なKアリーナ横浜合同ライブ「わかれ道の、その先へ」記念のDolorisアクリルスタンド。"
+    "desc": "歴史的なKアリーナ横浜合同ライブ「わかれ道の、その先へ」記念のDolorisアクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "joint-live-wakaremichi-cube-key",
@@ -1577,7 +1655,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000221000580",
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AM_cubekey_1_ari.jpg?v=1742177769",
     "illustType": "brooch",
-    "desc": "合同ライブ「わかれ道の、その先へ」のビジュアルを各面に配した立体キューブキーホルダー。"
+    "desc": "合同ライブ「わかれ道の、その先へ」のビジュアルを各面に配した立体キューブキーホルダー。",
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "artist-acstand-sasaki-riko",
@@ -1597,7 +1676,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000221000269",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/MyGOMujica_acrylic_B_1_ari.jpg?v=1742260430",
     "illustType": "acstand-kv",
-    "desc": "Doloris役・佐々木李子さんのステージ衣装撮り下ろしビジュアルを使用した公式アーティストアクリルスタンド。"
+    "desc": "Doloris役・佐々木李子さんのステージ衣装撮り下ろしビジュアルを使用した公式アーティストアクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "memorial-velour-cap",
@@ -1617,7 +1697,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000219612788",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/uika_cap_ari_800x.jpg?v=1740557664",
     "illustType": "cap",
-    "desc": "TVアニメ「BanG Dream! Ave Mujica」メモリアルグッズ第2弾。作中で初華が愛用しているベロアキャップを忠実に再現した公式アパレルアイテム。"
+    "desc": "TVアニメ「BanG Dream! Ave Mujica」メモリアルグッズ第2弾。作中で初華が愛用しているベロアキャップを忠実に再現した公式アパレルアイテム。",
+    "searchAliases": "服饰 服装 日用 T恤 外套 毛巾 痛包 包 袜 挂毯 挂画 アパレル タオル Tシャツ パーカー apparel daily towel bag hoodie 어패럴 티셔츠 가방 타월 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "popup-2025-diorama-acstand",
@@ -1637,7 +1718,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000206646697",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/BDP_AveMujica_POPUP_Dioramaacst_01_ari_800x.jpg?v=1736318762",
     "illustType": "acstand-store",
-    "desc": "TVアニメ放送開始を記念したPOP UP SHOPにて発売されたドロリスのジオラマアクリルスタンド。"
+    "desc": "TVアニメ放送開始を記念したPOP UP SHOPにて発売されたドロリスのジオラマアクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 立体立牌 场景立牌 立體立牌 diorama 디오라마 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "memorial-vol1-2ren-keyholder",
@@ -1657,7 +1739,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000205943322",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/AM_memorial_2renak_1_ari_800x.jpg?v=1736216643",
     "illustType": "brooch",
-    "desc": "TVアニメ『BanG Dream! Ave Mujica』放送開始記念メモリアルグッズ第1弾の2連アクリルキーホルダー。"
+    "desc": "TVアニメ『BanG Dream! Ave Mujica』放送開始記念メモリアルグッズ第1弾の2連アクリルキーホルダー。",
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "memorial-vol1-canbadge",
@@ -1677,7 +1760,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000205943315",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/AM_memorial_can_ari_800x.jpg?v=1736216697",
     "illustType": "holocan",
-    "desc": "TVアニメ『BanG Dream! Ave Mujica』第1話放送を記念して発売されたメモリアルグッズ第1弾のトレーディング缶バッジ。"
+    "desc": "TVアニメ『BanG Dream! Ave Mujica』第1話放送を記念して発売されたメモリアルグッズ第1弾のトレーディング缶バッジ。",
+    "searchAliases": "徽章 吧唧 胸章 缶バッジ can badge pin 캔뱃지 배지 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "ulterius-6th-towel",
@@ -1697,7 +1781,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AVe-Mujica_BigSilhouette_vol2_ari.jpg?v=1762929472",
     "illustType": "clearfile",
     "desc": "Ave Mujica 6th LIVE「Ulterius Procedere」公式ライブタオル。",
-    "sortOrder": 85
+    "sortOrder": 85,
+    "searchAliases": "服饰 服装 日用 T恤 外套 毛巾 痛包 包 袜 挂毯 挂画 アパレル タオル Tシャツ パーカー apparel daily towel bag hoodie 어패럴 티셔츠 가방 타월 卫衣 应援服 法披 服飾 t-shirt jersey happi 후드 应援巾 應援巾 6th LIVE 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "palverse-heart-badge",
@@ -1717,7 +1802,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BDP_PV_canbadge_B_ari.jpg?v=1760496111",
     "illustType": "holocan",
     "desc": "PalVerse『BanG Dream! Ave Mujica』デフォルメイラスト使用のトレーディングハート型缶バッジ。",
-    "sortOrder": 86
+    "sortOrder": 86,
+    "searchAliases": "徽章 吧唧 胸章 缶バッジ can badge pin 캔뱃지 배지 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "single-3rd-sophie-cd",
@@ -1737,7 +1823,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BRMM-11001_AveMujica.jpg?v=1755766891",
     "illustType": "clearfile",
     "desc": "Ave Mujica 3rd Single『'S/' The Way / Sophie』公式CD。ドロリスの劇的な歌唱が際立つ両A面シングル。",
-    "sortOrder": 87
+    "sortOrder": 87,
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 單曲 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "nova-historia-5th-badge",
@@ -1757,7 +1844,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_NovaHistoria_badge_ari.jpg?v=1750306802",
     "illustType": "holocan",
     "desc": "Ave Mujica 5th LIVE「Nova Historia」公式トレーディング缶バッジ。",
-    "sortOrder": 88
+    "sortOrder": 88,
+    "searchAliases": "徽章 吧唧 胸章 缶バッジ can badge pin 캔뱃지 배지 5th LIVE 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "nightowl-canbadge",
@@ -1777,7 +1865,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_GiGO_tsuika_badge_ari.jpg?v=1743399860",
     "illustType": "holocan",
     "desc": "「Night Owl ver.」side Ave Mujica公式トレーディング缶バッジ。",
-    "sortOrder": 89
+    "sortOrder": 89,
+    "searchAliases": "徽章 吧唧 胸章 缶バッジ can badge pin 캔뱃지 배지 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "waterproof-bag-avemujica",
@@ -1797,7 +1886,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BDP_MygoAve_GiGO_bag2_ari.jpg?v=1743400327",
     "illustType": "clearfile",
     "desc": "雨天のライブ遠征や普段使いにも活躍するAve Mujica公式防水バッグ。",
-    "sortOrder": 90
+    "sortOrder": 90,
+    "searchAliases": "服饰 服装 日用 T恤 外套 毛巾 痛包 包 袜 挂毯 挂画 アパレル タオル Tシャツ パーカー apparel daily towel bag hoodie 어패럴 티셔츠 가방 타월 托特包 收纳包 化妝包 tote pouch 토트백 파우치 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "album-1st-completeness",
@@ -1817,7 +1907,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/RMM-10917_Ave-Mujica-1st-Album.jpg?v=1739419750",
     "illustType": "clearfile",
     "desc": "TVアニメ『BanG Dream! Ave Mujica』劇中歌・OP/EDを完全収録した1st Album『Completeness』。",
-    "sortOrder": 91
+    "sortOrder": 91,
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 專輯 精选 精選 正规专 1st Album 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "tv-anime-bd-vol1",
@@ -1837,7 +1928,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BRMM-10924_Ave-Mujica.jpg?v=1741325980",
     "illustType": "clearfile",
     "desc": "TVアニメ『BanG Dream! Ave Mujica』公式Blu-ray上巻。ドロリス／三角初華の物語の幕開けを収録。",
-    "sortOrder": 92
+    "sortOrder": 92,
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 藍光 映像盘 影像盤 blu-ray 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "ed-foil-canbadge-2025",
@@ -1857,7 +1949,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica_Memorial_kan_ED_ari.jpg?v=1736216730",
     "illustType": "holocan",
     "desc": "TVアニメEDビジュアルを使用した豪華箔押し仕様の公式トレーディング缶バッジ。",
-    "sortOrder": 93
+    "sortOrder": 93,
+    "searchAliases": "徽章 吧唧 胸章 缶バッジ can badge pin 캔뱃지 배지 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "dualitas-square-badge",
@@ -1877,7 +1970,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BDP_AveMujica_shikakuican_ari_set.jpg?v=1736384654",
     "illustType": "holocan",
     "desc": "二面性をテーマにした「Dualitas ver.」公式トレーディングしかくい缶バッジ。",
-    "sortOrder": 94
+    "sortOrder": 94,
+    "searchAliases": "徽章 吧唧 胸章 缶バッジ can badge pin 캔뱃지 배지 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "single-2nd-killkiss-bd",
@@ -1897,7 +1991,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BRMM-10886_Ave-Mujica-2ndSG.jpg?v=1729064381",
     "illustType": "clearfile",
     "desc": "TVアニメOPテーマ『KiLLKiSS』＆EDテーマ『Georgette Me, Georgette You』収録の2nd Single生産限定盤。",
-    "sortOrder": 95
+    "sortOrder": 95,
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 藍光 映像盘 影像盤 blu-ray 單曲 杀吻 2nd Single 动画OP 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "palverse-acbadge-doloris",
@@ -1917,7 +2012,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/MG_AM_popup_namebadge_B_1_ari.jpg?v=1760495124",
     "illustType": "holocan",
     "desc": "デフォルメシリーズ『PalVerse』のドロリス描き起こしイラストを使用した公式アクリルバッジ。",
-    "sortOrder": 96
+    "sortOrder": 96,
+    "searchAliases": "徽章 吧唧 胸章 缶バッジ can badge pin 캔뱃지 배지 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "knight-sns-keyholder-doloris",
@@ -1937,7 +2033,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/1_ari_48365f18-f19c-4344-be13-b45e839162bd.jpg?v=1761786936",
     "illustType": "keyholder",
     "desc": "騎士モチーフの「knight ver.」描き下ろしを使用したドロリス公式SNS風アクリルキーホルダー。",
-    "sortOrder": 97
+    "sortOrder": 97,
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "nightowl-keyholder-doloris",
@@ -1957,7 +2054,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BDP_MygoAve_GiGO_ackey_sample_06_ari.jpg?v=1743400068",
     "illustType": "keyholder",
     "desc": "夜の装いをテーマにした「Night Owl ver.」のドロリス公式アクリルキーホルダー。",
-    "sortOrder": 98
+    "sortOrder": 98,
+    "searchAliases": "挂件 钥匙扣 吊飾 掛件 キーホルダー ストラップ keychain keyholder charm 키링 키홀더 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "poncho-blanket-avemujica",
@@ -1977,7 +2075,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AVe-Mujica_PC_1_ari.jpg?v=1762929265",
     "illustType": "clearfile",
     "desc": "Ave Mujicaのゴシックな世界観を纏える公式フード付きポンチョブランケット。",
-    "sortOrder": 99
+    "sortOrder": 99,
+    "searchAliases": "服饰 服装 日用 T恤 外套 毛巾 痛包 包 袜 挂毯 挂画 アパレル タオル Tシャツ パーカー apparel daily towel bag hoodie 어패럴 티셔츠 가방 타월 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "ulterius-6th-canbadge",
@@ -1997,7 +2096,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/AveMujica6th_CanBadge_ari.jpg?v=1762928677",
     "illustType": "holocan",
     "desc": "Ave Mujica 6th LIVE「Ulterius Procedere」（東京・大阪公演）公式トレーディング缶バッジ。",
-    "sortOrder": 100
+    "sortOrder": 100,
+    "searchAliases": "徽章 吧唧 胸章 缶バッジ can badge pin 캔뱃지 배지 6th LIVE 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "schecter-doloris-7string",
@@ -2017,7 +2117,8 @@
     "officialUrl": "https://schecter.co.jp/collaboration/4432/?products=ac-ar-07-avemujica%2Fdoloris%2Fsig",
     "imageUrl": "https://schecter.co.jp/wp-content/uploads/2025/08/doloris_fs2.png",
     "illustType": "guitar",
-    "desc": "SCHECTER JAPAN公式コラボレーション7弦エレキギター。本人使用仕様のフラッグシップモデルとコラボレーションモデルを展開。"
+    "desc": "SCHECTER JAPAN公式コラボレーション7弦エレキギター。本人使用仕様のフラッグシップモデルとコラボレーションモデルを展開。",
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "deck-holder-v3-vol1013-doloris",
@@ -2037,7 +2138,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000201107452",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/BanG-Dream_2024_Deck-depth-V3_06_box_o_ari.jpg?v=1733106619",
     "illustType": "acblock",
-    "desc": "ブシロード公式TCGサプライシリーズより登場した『Ave Mujica ドロリス』デッキホルダー V3。"
+    "desc": "ブシロード公式TCGサプライシリーズより登場した『Ave Mujica ドロリス』デッキホルダー V3。",
+    "searchAliases": "服饰 服装 日用 T恤 外套 毛巾 痛包 包 袜 挂毯 挂画 アパレル タオル Tシャツ パーカー apparel daily towel bag hoodie 어패럴 티셔츠 가방 타월 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "live-4th-adventus-acstand",
@@ -2057,7 +2159,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000198662309",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/AveMujica_Adventus_acst_ari_01_800x.jpg?v=1731996677",
     "illustType": "virtus",
-    "desc": "TVアニメ放送直前の 4th LIVE「Adventus」キービジュアルを使用したDoloris公式アクリルスタンド。"
+    "desc": "TVアニメ放送直前の 4th LIVE「Adventus」キービジュアルを使用したDoloris公式アクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 4th LIVE 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "live-3rd-veritas-acstand",
@@ -2077,7 +2180,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000191484502",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/BD_Ave-Mujica-3rd_acst_1_ari_1000x.jpg?v=1726039675",
     "illustType": "virtus",
-    "desc": "河口湖ステラシアターにて開催された 3rd LIVE「Veritas」記念描き下ろしDolorisアクリルスタンド。"
+    "desc": "河口湖ステラシアターにて開催された 3rd LIVE「Veritas」記念描き下ろしDolorisアクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 3rd LIVE 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "live-1st-perdere-omnia-acstand",
@@ -2097,7 +2201,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000162256442",
     "imageUrl": "https://bushiroad-store.com/cdn/shop/files/1_AveMujica1stLIVE_erdereOmnia_acsta_ari_800x.jpg?v=1703481195",
     "illustType": "acstand-kv",
-    "desc": "記念すべき単独1st LIVE「Perdere Omnia」および2nd LIVE「Quinton」で展開された初期Doloris公式アクリルスタンド。"
+    "desc": "記念すべき単独1st LIVE「Perdere Omnia」および2nd LIVE「Quinton」で展開された初期Doloris公式アクリルスタンド。",
+    "searchAliases": "立牌 亚克力立牌 壓克力立牌 アクリルスタンド アクスタ acrylic stand 아크릴 스탠드 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "debut-2023-alea-jacta-est-bd",
@@ -2117,7 +2222,8 @@
     "officialUrl": "https://bushiroad-store.com/products/2000142031410",
     "imageUrl": "https://bang-dream.com/2025/renew/4ff365d5-fb99-45fc-a558-33a85f2cd9ed.jpg",
     "illustType": "clearfile",
-    "desc": "2023年6月開催のデビュー公演『0th LIVE「Primo die in scaena」』映像と初期代表曲6曲を収めた記念すべきデビューミニアルバム。"
+    "desc": "2023年6月開催のデビュー公演『0th LIVE「Primo die in scaena」』映像と初期代表曲6曲を収めた記念すべきデビューミニアルバム。",
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 藍光 映像盘 影像盤 blu-ray 專輯 精选 精選 初华 初華 三角初华 三角初華 小初 Doloris Uika Misumi 돌로리스 미스미 우이카"
   },
   {
     "id": "mini-album-elements-bd",
@@ -2137,7 +2243,8 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BRMM-10836_Ave-Mujica.jpg?v=1724029923",
     "illustType": "clearfile",
     "desc": "1st LIVE「Perdere Omnia」映像を収録したAve MujicaミニAlbum『ELEMENTS』Blu-ray付生産限定盤。",
-    "sortOrder": 107
+    "sortOrder": 107,
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 藍光 映像盘 影像盤 blu-ray 專輯 精选 精選 初华 初華 Doloris Uika 우이카 돌로리스"
   },
   {
     "id": "single-1st-subarashiki",
@@ -2157,6 +2264,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0557/9761/2751/files/BRMM-10786_Ave-Mujica-1st.jpg?v=1706162748",
     "illustType": "clearfile",
     "desc": "Ave Mujica記念すべき1st Single『素晴らしき世界 でも どこにもない場所』。",
-    "sortOrder": 108
+    "sortOrder": 108,
+    "searchAliases": "CD 专辑 单曲 蓝光 影碟 黑胶 唱片 乐器 吉他 色纸 文件夹 贴纸 アルバム シングル Blu-ray LP ギター 色紙 album single vinyl bluray guitar 앨범 싱글 블루레이 기타 單曲 初华 初華 Doloris Uika 우이카 돌로리스"
   }
 ]

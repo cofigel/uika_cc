@@ -4,6 +4,7 @@ import { useApp } from '../../context/AppContext';
 import { formatMessage } from '../../i18n/messages';
 import { moenotesExtras, pickI18n, type GameEvent } from '../../data/moenotes';
 import { Modal } from '../shared/Modal';
+import { SafeImage } from '../shared/SafeImage';
 
 type EventSubTab = 'events' | 'gachas' | 'campaigns';
 
@@ -61,7 +62,7 @@ export const GameEventsPanel: React.FC = () => {
                     onClick={() => setSelectedEvent(ev)}
                     className="relative aspect-[7/3] w-full cursor-pointer overflow-hidden bg-black/25"
                   >
-                    <img
+                    <SafeImage
                       src={ev.bannerUrl}
                       alt={pickI18n(ev.name, lang)}
                       className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
@@ -89,7 +90,7 @@ export const GameEventsPanel: React.FC = () => {
                       </p>
                     </div>
                     {ev.eventItem?.imageUrl && (
-                      <img
+                      <SafeImage
                         src={ev.eventItem.imageUrl}
                         alt={pickI18n(ev.eventItem.name, lang)}
                         title={pickI18n(ev.eventItem.name, lang)}
@@ -106,7 +107,7 @@ export const GameEventsPanel: React.FC = () => {
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {ev.bonusCharacters.map((ch) => (
-                          <img
+                          <SafeImage
                             key={ch.id}
                             src={ch.faceIconUrl}
                             alt={pickI18n(ch.shortName, lang)}
@@ -124,7 +125,7 @@ export const GameEventsPanel: React.FC = () => {
                     {ev.featuredSong && (
                       <Link to="/music" className="flex items-center gap-2 text-xs hover:underline">
                         {ev.featuredSong.jacketUrl && (
-                          <img src={ev.featuredSong.jacketUrl} alt="" className="h-8 w-8 rounded object-cover" loading="lazy" />
+                          <SafeImage src={ev.featuredSong.jacketUrl} alt="" className="h-8 w-8 rounded object-cover" loading="lazy" />
                         )}
                         <span className="font-semibold" style={{ color: 'var(--uika-text)' }}>
                           {pickI18n(ev.featuredSong.title, lang)}
@@ -134,7 +135,7 @@ export const GameEventsPanel: React.FC = () => {
 
                     <div className="flex items-center gap-1.5">
                       {ev.pickupCards.map((pc) => (
-                        <img
+                        <SafeImage
                           key={`${pc.kind}-${pc.id}`}
                           src={pc.thumbnailUrl}
                           alt={pickI18n(pc.name, lang)}
@@ -179,7 +180,7 @@ export const GameEventsPanel: React.FC = () => {
                 <div>
                   {g.bannerUrl && (
                     <div className="relative aspect-[16/7] w-full overflow-hidden bg-black/25">
-                      <img src={g.bannerUrl} alt={pickI18n(g.name, lang)} className="h-full w-full object-cover" loading="lazy" />
+                      <SafeImage src={g.bannerUrl} alt={pickI18n(g.name, lang)} className="h-full w-full object-cover" loading="lazy" />
                       <div className="absolute left-2.5 top-2.5 flex gap-1.5">
                         <span className="rounded bg-black/75 px-2 py-0.5 font-mono text-[10px] text-white">
                           Gacha #{g.id}
@@ -206,7 +207,7 @@ export const GameEventsPanel: React.FC = () => {
                         )}
                       </div>
                       {g.ticketItem?.imageUrl && (
-                        <img
+                        <SafeImage
                           src={g.ticketItem.imageUrl}
                           alt={pickI18n(g.ticketItem.name, lang)}
                           title={pickI18n(g.ticketItem.name, lang)}
@@ -225,7 +226,7 @@ export const GameEventsPanel: React.FC = () => {
                     {g.pickupCards.length > 0 && (
                       <div className="flex flex-wrap items-center gap-1.5 pt-1">
                         {g.pickupCards.map((pc) => (
-                          <img
+                          <SafeImage
                             key={`${pc.kind}-${pc.id}`}
                             src={pc.thumbnailUrl}
                             alt={pickI18n(pc.name, lang)}
@@ -284,7 +285,7 @@ export const GameEventsPanel: React.FC = () => {
                 <article key={sp.id} className="uika-surface overflow-hidden">
                   {sp.bannerUrl && (
                     <div className="aspect-[16/7] w-full overflow-hidden bg-black/20">
-                      <img src={sp.bannerUrl} alt={pickI18n(sp.name, lang)} className="h-full w-full object-cover" loading="lazy" />
+                      <SafeImage src={sp.bannerUrl} alt={pickI18n(sp.name, lang)} className="h-full w-full object-cover" loading="lazy" />
                     </div>
                   )}
                   <div className="p-3.5">
@@ -310,9 +311,9 @@ export const GameEventsPanel: React.FC = () => {
                   {lb.sheetImageUrl && (
                     <div className="relative flex h-44 items-center justify-center overflow-hidden bg-black/25 p-2">
                       {lb.backgroundUrl && (
-                        <img src={lb.backgroundUrl} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" loading="lazy" />
+                        <SafeImage src={lb.backgroundUrl} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" loading="lazy" />
                       )}
-                      <img
+                      <SafeImage
                         src={lb.sheetImageUrl}
                         alt={pickI18n(lb.name, lang)}
                         className="relative z-10 max-h-full max-w-full object-contain"
@@ -352,14 +353,14 @@ export const GameEventsPanel: React.FC = () => {
                       </div>
                     </div>
                     {ex.paymentItem?.imageUrl && (
-                      <img src={ex.paymentItem.imageUrl} alt="" className="h-9 w-9 shrink-0 object-contain" loading="lazy" />
+                      <SafeImage src={ex.paymentItem.imageUrl} alt="" className="h-9 w-9 shrink-0 object-contain" loading="lazy" />
                     )}
                   </div>
                   {ex.featuredRewards.length > 0 && (
                     <div className="mt-3 flex items-center gap-1.5 border-t pt-2.5" style={{ borderColor: 'var(--uika-border)' }}>
                       {ex.featuredRewards.map((rw, idx) =>
                         rw.imageUrl ? (
-                          <img
+                          <SafeImage
                             key={idx}
                             src={rw.imageUrl}
                             alt={pickI18n(rw.name, lang)}
@@ -389,13 +390,13 @@ export const GameEventsPanel: React.FC = () => {
           <div className="space-y-4">
             {(selectedEvent.backgroundUrl || selectedEvent.bannerUrl) && (
               <div className="relative overflow-hidden rounded-xl border" style={{ borderColor: 'var(--uika-border)' }}>
-                <img
+                <SafeImage
                   src={selectedEvent.backgroundUrl || selectedEvent.bannerUrl}
                   alt={pickI18n(selectedEvent.name, lang)}
                   className="w-full object-cover"
                 />
                 {selectedEvent.logoUrl && (
-                  <img
+                  <SafeImage
                     src={selectedEvent.logoUrl}
                     alt=""
                     className="absolute bottom-3 right-3 max-h-24 max-w-[45%] object-contain drop-shadow-lg"

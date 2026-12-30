@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
+import { formatMessage } from '../../i18n/messages';
 import {
   moenotesCards,
   moenotesExtras,
@@ -15,9 +16,12 @@ import {
   UIKA_BONDS,
 } from '../../data/extra';
 import { COLLABORATIONS_ARCHIVE } from '../../data/collaborations';
+import { LIVES_ARCHIVE } from '../../data/lives';
+import { EXTRA_DISC_ALIASES, getSongSearchHaystack } from '../../data/song-aliases';
 import goodsDb from '../../data/goods.json';
 import type { GoodsItem } from '../../data/types';
 import { Modal } from '../shared/Modal';
+import { SafeImage } from '../shared/SafeImage';
 import { IconArrowRight, IconSearch } from '../shared/Icons';
 
 interface SearchHit {
@@ -25,6 +29,7 @@ interface SearchHit {
   category: string;
   title: string;
   sub: string;
+  aliases?: string;
   thumb?: string;
   to: string;
 }
@@ -40,61 +45,88 @@ const GlobalSearchModalContent: React.FC = () => {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
 
+  const totalStoryEps = useMemo(
+    () =>
+      moenotesExtras.storyChapters.reduce((n, c) => n + c.episodes.length, 0) +
+      moenotesExtras.friendshipEpisodes.length +
+      moenotesExtras.otherStories.length,
+    []
+  );
+
+  const hallCounts = useMemo(
+    () => ({
+      releases: DISCOGRAPHY_RELEASES.length,
+      tracks: moenotesMusic.length,
+      lives: LIVES_ARCHIVE.length,
+      voices: moenotesVoices.length,
+      goods: goodsDb.length,
+      collabs: COLLABORATIONS_ARCHIVE.length,
+      stories: totalStoryEps,
+      degrees: moenotesExtras.degrees.length,
+    }),
+    [totalStoryEps]
+  );
+
   const allEntries = useMemo<SearchHit[]>(() => {
     const list: SearchHit[] = [];
 
-    // 1. Character Relationships -> Home
+    // 1. Character Relationships & Anime Episodes -> Profile
     UIKA_BONDS.forEach((b) => {
       list.push({
         id: `bond-${b.id}`,
-        category: t.nav.home,
+        category: t.nav.profile,
         title: `${pickI18n(b.name, lang)} · ${pickI18n(b.tag, lang)}`,
         sub: pickI18n(b.desc, lang),
         thumb: b.avatarUrl || undefined,
-        to: '/',
-      });
-    });
-
-    // 2. Multimedia Chronicle & Anime Episodes -> Chronicle
-    MULTIMEDIA_CHRONICLE.forEach((c) => {
-      list.push({
-        id: `chron-${c.id}`,
-        category: t.nav.chronicle,
-        title: pickI18n(c.title, lang),
-        sub: `${c.date} · ${pickI18n(c.venueOrMedia, lang)}`,
-        to: '/chronicle',
+        to: '/profile?tab=bonds',
       });
     });
 
     ANIME_EPISODES.forEach((ep) => {
       list.push({
         id: `anime-${ep.id}`,
-        category: t.nav.chronicle,
+        category: t.nav.profile,
         title: `${ep.epCode} · ${ep.latinTitle}`,
         sub: `${pickI18n(ep.meaning, lang)} — ${pickI18n(ep.summary, lang)}`,
-        to: '/chronicle?tab=anime',
+        to: `/profile?tab=anime&ep=${encodeURIComponent(ep.id)}`,
+      });
+    });
+
+    // 2. Official Merchandise & Collaborations -> Goods
+    (goodsDb as GoodsItem[]).forEach((g) => {
+      list.push({
+        id: `goods-${g.id}`,
+        category: t.nav.goods,
+        title: g.title,
+        sub: `${g.priceText} · ${g.releaseDate}`,
+        aliases: `${g.badge} ${g.itemTypeLabel} ${g.searchAliases || ''}`,
+        thumb: g.imageUrl,
+        to: `/goods?item=${encodeURIComponent(g.id)}`,
       });
     });
 
     COLLABORATIONS_ARCHIVE.forEach((col) => {
       list.push({
         id: `collab-${col.id}`,
-        category: t.nav.chronicle,
+        category: t.nav.goods,
         title: `[${col.partner}] ${pickI18n(col.title, lang)}`,
         sub: `${col.periodDisplay} · ${pickI18n(col.venue, lang)} · ${pickI18n(col.uikaHighlights, lang)}`,
-        to: '/chronicle?tab=collabs',
+        aliases: `${col.title.ja} ${col.title['zh-CN']} ${col.title.en} ${col.partner}`,
+        thumb: col.imageUrl,
+        to: `/goods?tab=collabs&item=${encodeURIComponent(col.id)}`,
       });
     });
 
-    // 3. Discography & Tracks -> Music
+    // 3. Discography & Tracks (with Nickname Aliases) -> Music
     DISCOGRAPHY_RELEASES.forEach((d) => {
       list.push({
         id: `disc-${d.id}`,
         category: t.nav.music,
         title: `[${d.unit}] ${d.title}`,
         sub: `${d.kind} · ${d.releaseDate} · ${d.tracks.join(' / ')}`,
+        aliases: (EXTRA_DISC_ALIASES[d.id] || []).join(' '),
         thumb: d.coverUrl,
-        to: '/music',
+        to: `/music?tab=discography&disc=${encodeURIComponent(d.id)}`,
       });
     });
 
@@ -104,12 +136,35 @@ const GlobalSearchModalContent: React.FC = () => {
         category: t.nav.music,
         title: pickI18n(m.title, lang),
         sub: `${pickI18n(m.lyricist, lang)} / ${pickI18n(m.composer, lang)}`,
+        aliases: `${m.title.ja} ${m.title['zh-CN']} ${m.title.en} ${m.title.ko || ''} ${getSongSearchHaystack(m.id)}`,
         thumb: m.jacketUrl,
-        to: '/music',
+        to: `/music?tab=tracks&song=${m.id}`,
       });
     });
 
-    // 4. Voices & Snap Diaries -> Gallery
+    // 4. Structured Live Stages & Timeline -> Chronicle
+    LIVES_ARCHIVE.forEach((live) => {
+      list.push({
+        id: `live-${live.id}`,
+        category: t.nav.chronicle,
+        title: `[${live.code}] ${pickI18n(live.title, lang)}`,
+        sub: `${live.dateDisplay} · ${pickI18n(live.venue, lang)}`,
+        aliases: `${live.title.ja} ${live.title.en} ${live.title['zh-CN']} ${pickI18n(live.city, lang)}`,
+        to: `/chronicle?tab=lives&live=${encodeURIComponent(live.id)}`,
+      });
+    });
+
+    MULTIMEDIA_CHRONICLE.forEach((c) => {
+      list.push({
+        id: `chron-${c.id}`,
+        category: t.nav.chronicle,
+        title: pickI18n(c.title, lang),
+        sub: `${c.date} · ${pickI18n(c.venueOrMedia, lang)}`,
+        to: '/chronicle?tab=timeline',
+      });
+    });
+
+    // 5. Voices & Snap Diaries -> Gallery
     moenotesVoices.forEach((v) => {
       list.push({
         id: `voice-${v.id}`,
@@ -132,18 +187,6 @@ const GlobalSearchModalContent: React.FC = () => {
           to: '/gallery?tab=diaries',
         });
       });
-
-    // 5. Official Merchandise -> Goods
-    (goodsDb as GoodsItem[]).forEach((g) => {
-      list.push({
-        id: `goods-${g.id}`,
-        category: t.nav.goods,
-        title: g.title,
-        sub: `${g.priceText} · ${g.releaseDate}`,
-        thumb: g.imageUrl,
-        to: '/goods',
-      });
-    });
 
     // 6. Our Notes Game Annex -> Game
     moenotesCards.bandMemberCards.forEach((c) => {
@@ -219,8 +262,14 @@ const GlobalSearchModalContent: React.FC = () => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
     return allEntries
-      .filter((item) => item.title.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q) || item.category.toLowerCase().includes(q))
-      .slice(0, 28);
+      .filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.sub.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          (item.aliases ? item.aliases.toLowerCase().includes(q) : false)
+      )
+      .slice(0, 32);
   }, [allEntries, query]);
 
   const go = (to: string) => {
@@ -265,7 +314,7 @@ const GlobalSearchModalContent: React.FC = () => {
                     {hall.title}
                   </div>
                   <div className="truncate text-[11px]" style={{ color: 'var(--uika-text-muted)' }}>
-                    {hall.badge}
+                    {formatMessage(hall.badge, hallCounts)}
                   </div>
                 </div>
                 <IconArrowRight size={14} className="shrink-0" />
@@ -289,7 +338,7 @@ const GlobalSearchModalContent: React.FC = () => {
             >
               <div className="flex min-w-0 items-center gap-3">
                 {hit.thumb && (
-                  <img src={hit.thumb} alt="" className="h-10 w-10 shrink-0 rounded object-cover" loading="lazy" />
+                  <SafeImage src={hit.thumb} alt="" className="h-10 w-10 shrink-0 rounded object-cover" loading="lazy" />
                 )}
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">

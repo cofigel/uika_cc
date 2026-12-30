@@ -15,6 +15,7 @@ import { useVoicePlayer } from '../hooks/useVoicePlayer';
 import { PageHeader } from '../components/shared/PageHeader';
 import { Modal } from '../components/shared/Modal';
 import { IconSearch, IconStop, IconVolume } from '../components/shared/Icons';
+import { SafeImage } from '../components/shared/SafeImage';
 
 type GalleryTab = 'artworks' | 'diaries' | 'voices' | 'stamps_scenes';
 type VoiceFilter = 'all' | VoiceEntry['category'];
@@ -154,7 +155,7 @@ export const GalleryPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <PageHeader
-        roman="HALL III // VISUAL GALLERY · POETIC SNAP DIARIES & VOICE ROOM"
+        roman="HALL IV // VISUAL GALLERY · POETIC SNAP DIARIES & VOICE ROOM"
         enTitle="GALLERY"
         title={g.title}
         subtitle={formatMessage(g.subtitle, {
@@ -193,9 +194,9 @@ export const GalleryPage: React.FC = () => {
               className="relative flex h-96 items-end justify-center overflow-hidden rounded-xl border p-4 lg:col-span-6"
               style={{ borderColor: 'var(--uika-border)' }}
             >
-              <img src={stageBgUrl} alt="" className="absolute inset-0 h-full w-full object-cover opacity-50" />
+              <SafeImage src={stageBgUrl} alt="" className="absolute inset-0 h-full w-full object-cover opacity-50" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
-              <img
+              <SafeImage
                 src={activeSprite.url}
                 alt={activeSprite.label}
                 className="relative z-10 max-h-full w-auto object-contain drop-shadow-2xl"
@@ -224,7 +225,7 @@ export const GalleryPage: React.FC = () => {
                           backgroundColor: active ? 'var(--uika-accent-soft)' : 'var(--uika-bg-subtle)',
                         }}
                       >
-                        <img src={sp.url} alt="" className="h-10 w-10 shrink-0 rounded object-contain object-top bg-black/15" />
+                        <SafeImage src={sp.url} alt="" className="h-10 w-10 shrink-0 rounded object-contain object-top bg-black/15" />
                         <span className="truncate text-xs font-semibold" style={{ color: 'var(--uika-text)' }}>
                           {sp.label}
                         </span>
@@ -274,7 +275,7 @@ export const GalleryPage: React.FC = () => {
                 className="uika-surface group flex cursor-pointer flex-col overflow-hidden text-left transition-colors hover:border-[var(--uika-accent)]"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden bg-black/25">
-                  <img
+                  <SafeImage
                     src={art.fullUrl}
                     alt={art.title}
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -313,7 +314,7 @@ export const GalleryPage: React.FC = () => {
               <article key={card.id} className="uika-surface overflow-hidden">
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   <div className="lg:col-span-5">
-                    <img
+                    <SafeImage
                       src={card.images.full}
                       alt={pickI18n(card.subtitle, lang)}
                       className="h-full max-h-80 w-full object-cover lg:max-h-none"
@@ -468,7 +469,7 @@ export const GalleryPage: React.FC = () => {
                       style={{ borderColor: 'var(--uika-border)', backgroundColor: 'var(--uika-bg-subtle)' }}
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
-                        <img
+                        <SafeImage
                           src={v.partner.faceIconUrl}
                           alt={pickI18n(v.partner.name, lang)}
                           className="h-7 w-7 shrink-0 rounded-full object-cover"
@@ -521,7 +522,7 @@ export const GalleryPage: React.FC = () => {
                     className="overflow-hidden rounded-xl border"
                     style={{ borderColor: cm.includesUika ? 'var(--uika-accent)' : 'var(--uika-border)' }}
                   >
-                    <img src={cm.imageUrl} alt={cm.asset} className="w-full object-contain bg-black/20" loading="lazy" />
+                    <SafeImage src={cm.imageUrl} alt={cm.asset} className="w-full object-contain bg-black/20" loading="lazy" />
                   </div>
                 ))}
               </div>
@@ -542,7 +543,7 @@ export const GalleryPage: React.FC = () => {
                     backgroundColor: 'var(--uika-bg-subtle)',
                   }}
                 >
-                  <img src={st.imageUrl} alt={pickI18n(st.name, lang)} className="h-20 w-20 object-contain" loading="lazy" />
+                  <SafeImage src={st.imageUrl} alt={pickI18n(st.name, lang)} className="h-20 w-20 object-contain" loading="lazy" />
                   <div className="mt-2 text-xs font-semibold" style={{ color: 'var(--uika-text)' }}>
                     {pickI18n(st.name, lang)}
                   </div>
@@ -564,7 +565,7 @@ export const GalleryPage: React.FC = () => {
                   className="uika-surface group cursor-pointer overflow-hidden text-left transition-colors hover:border-[var(--uika-accent)]"
                 >
                   <div className="aspect-video w-full overflow-hidden bg-black/20">
-                    <img
+                    <SafeImage
                       src={bg.imageUrl}
                       alt={pickI18n(bg.name, lang)}
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -640,7 +641,7 @@ export const GalleryPage: React.FC = () => {
               className="flex max-h-[62vh] items-center justify-center overflow-hidden rounded-xl border p-2"
               style={{ borderColor: 'var(--uika-border)', backgroundColor: 'var(--uika-bg-subtle)' }}
             >
-              <img
+              <SafeImage
                 src={
                   artLayer === 'cutout' && selectedArt.cutoutUrl
                     ? selectedArt.cutoutUrl
@@ -684,7 +685,7 @@ export const GalleryPage: React.FC = () => {
       >
         {selectedBg && (
           <div className="space-y-3">
-            <img src={selectedBg.imageUrl} alt={pickI18n(selectedBg.name, lang)} className="w-full rounded-xl" />
+            <SafeImage src={selectedBg.imageUrl} alt={pickI18n(selectedBg.name, lang)} className="w-full rounded-xl" />
             <p className="text-xs" style={{ color: 'var(--uika-text-muted)' }}>
               {pickI18n(selectedBg.description, lang)}
             </p>

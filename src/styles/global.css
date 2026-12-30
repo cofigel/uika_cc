@@ -327,6 +327,159 @@ button.uika-surface:hover {
   box-shadow: 0 0 10px var(--uika-gold-glow);
 }
 
+/* ==========================================================================
+   Plan-3 Classical Baroque Full-Frame Official Artwork Hero & Editorial Prose
+   ========================================================================== */
+.home-artwork-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(480px, 68vh, 640px);
+  overflow: hidden;
+  border: 1px solid var(--uika-border);
+  border-radius: var(--uika-radius-sm);
+  background-color: var(--uika-card);
+  box-shadow: var(--uika-shadow-lg);
+}
+
+.home-hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 0.85s var(--uika-ease), transform 6.5s ease-out;
+  pointer-events: none;
+}
+
+.home-hero-art.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Three-stop feathered gradient scrim dissolving cleanly into page background */
+.home-hero-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(247, 244, 236, 0.94) 0%,
+      rgba(247, 244, 236, 0.72) 38%,
+      rgba(247, 244, 236, 0.14) 68%,
+      transparent 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(247, 244, 236, 0.96) 0%,
+      rgba(247, 244, 236, 0.45) 36%,
+      transparent 72%
+    );
+}
+
+html[data-persona='doloris'] .home-hero-scrim {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(7, 5, 10, 0.94) 0%,
+      rgba(7, 5, 10, 0.74) 38%,
+      rgba(7, 5, 10, 0.18) 68%,
+      transparent 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(7, 5, 10, 0.96) 0%,
+      rgba(7, 5, 10, 0.48) 38%,
+      transparent 74%
+    );
+}
+
+/* Classical Baroque 1px antique gold inset frame + 4 micro-diamond corner stars */
+.home-hero-frame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--uika-border);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.hero-corner {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background-color: var(--uika-accent);
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px var(--uika-gold-glow);
+}
+
+.hero-corner-tl { top: -4px; left: -4px; }
+.hero-corner-tr { top: -4px; right: -4px; }
+.hero-corner-bl { bottom: -4px; left: -4px; }
+.hero-corner-br { bottom: -4px; right: -4px; }
+
+/* Vitrine stage softening white-bg official goods in dark mode with warm champagne top glow */
+.vitrine-stage {
+  background:
+    radial-gradient(ellipse 75% 42% at 50% 0%, var(--uika-gold-glow) 0%, transparent 72%),
+    var(--uika-stage-bg);
+}
+
+/* Lighter ornate card breathing variant for encyclopedia indexes & lore cards */
+.ornate-card-light {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16), inset 0 1px 0 var(--uika-rim-light);
+}
+
+html[data-persona='uika'] .ornate-card-light {
+  box-shadow: 0 4px 16px rgba(34, 40, 56, 0.06), inset 0 1px 0 var(--uika-rim-light);
+}
+
+/* Comfortable long-form reading typography (60-72ch max measure, airy line-height) */
+.editorial-prose {
+  line-height: 1.88;
+  max-width: 68ch;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 640px) {
+  .home-artwork-hero {
+    height: auto;
+    min-height: 540px;
+  }
+
+  .home-hero-art {
+    object-position: 60% 18% !important;
+  }
+
+  .home-hero-frame {
+    inset: 8px;
+  }
+
+  .home-hero-scrim {
+    background:
+      linear-gradient(
+        0deg,
+        rgba(247, 244, 236, 0.98) 0%,
+        rgba(247, 244, 236, 0.94) 50%,
+        rgba(247, 244, 236, 0.32) 72%,
+        transparent 100%
+      );
+  }
+
+  html[data-persona='doloris'] .home-hero-scrim {
+    background:
+      linear-gradient(
+        0deg,
+        rgba(7, 5, 10, 0.98) 0%,
+        rgba(7, 5, 10, 0.94) 50%,
+        rgba(7, 5, 10, 0.35) 72%,
+        transparent 100%
+      );
+  }
+}
+
 /* Offscreen layout/paint skipping for large grids & below-fold exhibition sections */
 .goods-card-item {
   content-visibility: auto;

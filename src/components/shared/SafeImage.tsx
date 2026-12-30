@@ -3,7 +3,7 @@ import { resolveMediaUrl } from '../../utils/media';
 import { IconCrest } from './Icons';
 
 interface SafeImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'src'> {
-  src: string;
+  src?: string;
   fallbackSrc?: string;
 }
 
@@ -14,7 +14,7 @@ interface SafeImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>,
  * 3. Defaults to lazy loading, async decoding, and no-referrer to avoid hotlink blocks.
  */
 export const SafeImage: React.FC<SafeImageProps> = ({
-  src,
+  src = '',
   fallbackSrc,
   alt = '',
   className = '',

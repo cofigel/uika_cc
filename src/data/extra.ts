@@ -35,7 +35,7 @@ export interface BondRelation {
 export interface ChronicleEntry {
   id: string;
   date: string;
-  era: '2023-2024' | '2025' | '2026';
+  era: '2023-2024' | '2025' | '2026' | '2027';
   domain: 'live' | 'anime' | 'release' | 'birthday';
   venueOrMedia: I18nMap;
   title: I18nMap;
@@ -52,6 +52,27 @@ export interface AnimeEpisodeRecord {
   uikaFocus: boolean;
   summary: I18nMap;
   keyMoment: I18nMap;
+  featuredTrack?: string;
+}
+
+export interface LoreMotifCard {
+  id: string;
+  roman: string;
+  latinTerm: string;
+  title: I18nMap;
+  summary: I18nMap;
+  detail: I18nMap;
+  relatedTerms: string[];
+}
+
+export interface SumimiDossier {
+  unitName: string;
+  partner: I18nMap;
+  agency: I18nMap;
+  positioning: I18nMap;
+  summary: I18nMap;
+  highlights: { label: I18nMap; value: I18nMap }[];
+  tracks: { title: string; note: I18nMap; discId: string }[];
 }
 
 export interface DiscographyRecord {
@@ -511,7 +532,7 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
     date: '2025.05 – 2026.01',
     era: '2025',
     domain: 'live',
-    venueOrMedia: { 'zh-CN': 'LaLa arena · 东京国际论坛 · 大坂国际会议场', 'zh-TW': 'LaLa arena · 東京國際論壇 · 大阪國際會議場', ja: 'LaLa arena・東京国際フォーラム・グランキューブ大阪', en: 'LaLa arena, Tokyo & Osaka', ko: 'LaLa arena · 도쿄 국제포럼 · 그랑큐브 오사카' },
+    venueOrMedia: { 'zh-CN': 'LaLa arena · 东京国际论坛 · 大阪国际会议场', 'zh-TW': 'LaLa arena · 東京國際論壇 · 大阪國際會議場', ja: 'LaLa arena・東京国際フォーラム・グランキューブ大阪', en: 'LaLa arena, Tokyo & Osaka', ko: 'LaLa arena · 도쿄 국제포럼 · 그랑큐브 오사카' },
     title: {
       'zh-CN': 'sumimi 特典 CD、5th LIVE「Nova Historia」与 6th LIVE「Ulterius Procedere」（东京 / 大阪）',
       'zh-TW': 'sumimi 特典 CD、5th LIVE「Nova Historia」與 6th LIVE「Ulterius Procedere」（東京 / 大阪）',
@@ -570,7 +591,7 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
       'zh-CN': '新作剧场版《prima aurora》上映、7th LIVE「Virtus」、迷你专辑《神の名を》与《Our Notes》实装',
       'zh-TW': '新作劇場版《prima aurora》上映、7th LIVE「Virtus」、迷你專輯《神の名を》與《Our Notes》實裝',
       ja: '映画『prima aurora』公開・7th LIVE「Virtus」・ミニAlbum『神の名を』＆『Our Notes』展開',
-      en: 'Movie "prima aurora", 7th LIVE "Virtus", Mini Album "Kami no Na wo" & GSC Nendoroid',
+      en: 'Movie "prima aurora", 7th LIVE "Virtus", Mini Album "Kami no Na wo" & "Our Notes" Debut',
       ko: '극장판 『prima aurora』 개봉, 7th LIVE 「Virtus」, 미니 앨범 『神の名を』 & 『Our Notes』 출시',
     },
     desc: {
@@ -590,7 +611,7 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
   {
     id: 'mc-2027-01',
     date: '2027.01 – 05',
-    era: '2026',
+    era: '2027',
     domain: 'live',
     venueOrMedia: {
       'zh-CN': 'TV动画续篇 · duo MUSIC EXCHANGE · Kアリーナ横浜',
@@ -618,7 +639,7 @@ export const MULTIMEDIA_CHRONICLE: ChronicleEntry[] = [
       ko:
         '2027년 1월 27일 속편 TV 애니 OP를 수록한 4th Single 『Vertigo』(BRMM-11139)와 「“moment / memory”」 타이베이 추가 공연 BD가 동시 발매된다. 2월 27일 duo MUSIC EXCHANGE 발매 기념 라이브 「Anima Incorrupta」, 3월 10일 『Exitus』 타이베이 2DAYS Blu-ray(BRMM-11142) 발매에 이어 5월 29~30일 K-아레나 요코하마에서 8th LIVE 「Discrimen Fati」가 개최된다.',
     },
-    goodsEra: '2026',
+    goodsEra: '2027',
   },
 ];
 
@@ -636,11 +657,12 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
       ko: '서장: 플라네타리움의 조언과 13화 가면극 개막',
     },
     uikaFocus: true,
+    featuredTrack: 'Ave Mujica',
     summary: {
       'zh-CN':
-        '作为高一学生与人气偶像组合 sumimi 成员登场。在咖啡馆与阔别多年的祥子重逢，在天文馆温柔点醒迷茫的高松灯，最终在第 13 话舞台暗幕中戴上假面，作为 Doloris 唱响《Ave Mujica》。',
+        '作为花咲川女子学园高一学生与人气双人偶像组合 sumimi 成员登场。在咖啡馆与阔别多年的祥子重逢，在天文馆温柔点醒迷茫的高松灯，最终在第 13 话剧场暗幕中戴上假面，作为 Doloris 唱响《Ave Mujica》。',
       'zh-TW':
-        '作為 sumimi 成員登場，在天文館溫柔點醒迷茫的高松燈，並於第 13 話戴上假面作為 Doloris 唱響《Ave Mujica》。',
+        '作為花咲川女子學園高一學生與人氣偶像組合 sumimi 成員登場。在天文館溫柔點醒迷茫的高松燈，並於第 13 話戴上假面作為 Doloris 唱響《Ave Mujica》。',
       ja:
         'sumimiのアイドルとして登場し、プラネタリウムで燈の背中を優しく押す一方、祥子からの誘いを受け入れ第13話で「ドロリス」として衝撃の初舞台を飾る。',
       en:
@@ -657,96 +679,269 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
     },
   },
   {
-    id: 'am-01-03',
+    id: 'am-01',
     work: 'avemujica',
-    epCode: 'EP.01 – EP.03',
-    latinTitle: 'Sub rosa. / Exitus acta probat. / Quid faciam?',
+    epCode: 'EP.01',
+    latinTitle: 'Sub rosa.',
     meaning: {
-      'zh-CN': '蔷薇花下 ／ 结果证明手段 ／ 我该如何是好？',
-      'zh-TW': '薔薇花下 ／ 結果證明手段 ／ 我該如何是好？',
-      ja: '薔薇の下で ／ 結果が行動を証明する ／ どうすればいいのか？',
-      en: 'Under the Rose / The End Justifies the Means / What Shall I Do?',
-      ko: '장미 아래에서 / 결과가 행동을 증명한다 / 어찌해야 하는가?',
+      'zh-CN': '蔷薇花下（秘密之中）',
+      'zh-TW': '薔薇花下（秘密之中）',
+      ja: '薔薇の下で（秘密のうちに）',
+      en: 'Under the Rose (In Secret)',
+      ko: '장미 아래에서 (비밀리에)',
+    },
+    uikaFocus: true,
+    featuredTrack: 'KiLLKiSS',
+    summary: {
+      'zh-CN':
+        'Ave Mujica 以史上最快速度登上日本武道馆舞台，以《KiLLKiSS》掀起社会级假面热潮。舞台落幕之际，若麦突发摘下面具，乐队五人真容暴露在镜头之下，原本被假面封存的秩序瞬间出现裂缝。',
+      'zh-TW':
+        'Ave Mujica 以史上最快速度登上日本武道館，以《KiLLKiSS》掀起假面熱潮。演出尾聲若麥突發摘下面具，五人真容曝光，原本封存的秩序出現裂縫。',
+      ja:
+        '史上最速で日本武道館のステージに立ち、『KiLLKiSS』で社会現象級の熱狂を巻き起こす。しかし終演間際、にゃむの独断で仮面が外され、五人の素顔が世に晒されてしまう。',
+      en:
+        'Ave Mujica storms Nippon Budokan at record speed with "KiLLKiSS", only for Nyamu to unmask the band onstage—shattering the anonymity that bound them together.',
+      ko:
+        '사상 최단 기록으로 일본 부도칸 무대에 올라 『KiLLKiSS』로 열광을 일으키지만, 공연 막바지 냐무의 돌발 행동으로 가면이 벗겨지며 다섯 사람의 본모습이 세상에 드러난다.',
+    },
+    keyMoment: {
+      'zh-CN': '武道馆聚光灯下假面骤然脱落，初华下意识望向身旁的祥子。',
+      'zh-TW': '武道館聚光燈下假面驟然脫落，初華下意識望向身旁的祥子。',
+      ja: '武道館のスポットライトの下、仮面が剥がれた瞬間に祥子を見つめる初華。',
+      en: 'As the masks fall beneath Budokan spotlights, Uika\'s eyes turn immediately to Sakiko.',
+      ko: '부도칸 조명 아래 가면이 벗겨진 순간, 본능적으로 사키코를 바라보는 우이카.',
+    },
+  },
+  {
+    id: 'am-02',
+    work: 'avemujica',
+    epCode: 'EP.02',
+    latinTitle: 'Exitus acta probat.',
+    meaning: {
+      'zh-CN': '结果证明手段',
+      'zh-TW': '結果證明手段',
+      ja: '結果が行動を証明する',
+      en: 'The End Justifies the Means',
+      ko: '결과가 행동을 증명한다',
+    },
+    uikaFocus: false,
+    featuredTrack: 'Georgette Me, Georgette You',
+    summary: {
+      'zh-CN':
+        '素颜曝光引发爆炸性话题，事务所顺势为乐队铺开密集通告。初华在 sumimi 行程与 Ave Mujica 排练之间两头奔波，并接纳无处可去的祥子暂住自己公寓，默默承担起照顾与支撑的角色。',
+      'zh-TW':
+        '素顏曝光引發爆炸話題，初華在 sumimi 行程與樂團排練間奔波，並接納祥子暫住自己公寓，默默承擔支撐的角色。',
+      ja:
+        '素顔公開が爆発的な話題を呼び、怒涛のメディア露出が始まる。初華はsumimiの仕事と並行しながら、行き場を失った祥子を自宅に迎え入れて支え続ける。',
+      en:
+        'Viral unmasking triggers a media blitz. Balancing sumimi schedules with band rehearsals, Uika opens her apartment to a displaced Sakiko and quietly cares for her.',
+      ko:
+        '본모습 공개가 폭발적인 화제를 불러오며 숨 가쁜 스케줄이 이어진다. 우이카는 sumimi 활동을 병행하면서도 갈 곳을 잃은 사키코를 자신의 집에 머물게 하며 묵묵히 곁을 지킨다.',
+    },
+    keyMoment: {
+      'zh-CN': '结束繁忙行程回到灯光温暖的公寓，只要祥子在身旁便感到安心。',
+      'zh-TW': '結束繁忙行程回到公寓，只要祥子在身旁便感到安心。',
+      ja: '多忙な仕事の合間、同じ部屋で祥子と過ごすささやかな安らぎ。',
+      en: 'Finding quiet solace simply sharing an apartment with Sakiko between hectic schedules.',
+      ko: '바쁜 일정 속에서도 같은 공간에서 사키코와 함께 지내는 소박한 안도감.',
+    },
+  },
+  {
+    id: 'am-03',
+    work: 'avemujica',
+    epCode: 'EP.03',
+    latinTitle: 'Quid faciam?',
+    meaning: {
+      'zh-CN': '我该如何是好？',
+      'zh-TW': '我該如何是好？',
+      ja: 'どうすればいいのか？',
+      en: 'What Shall I Do?',
+      ko: '어찌해야 하는가?',
     },
     uikaFocus: false,
     summary: {
       'zh-CN':
-        'Ave Mujica 登上武道馆并掀起假面热潮，但面具揭开后乐队内部矛盾迅速激化。初华一边兼顾 sumimi 的演艺工作，一边始终试图维护祥子与乐队成员之间的关系。',
+        '乐队围绕演出方向、演技戏份与睦逐渐失控的精神状态产生剧烈摩擦。在若麦咄咄逼人与睦濒临崩溃的夹缝中，初华始终尝试缓和气氛，将所有注意力倾注在维系祥子所建立的舞台上。',
       'zh-TW':
-        'Ave Mujica 登上武道館並掀起熱潮，但面具揭開後內部矛盾迅速激化，初華在兼顧 sumimi 工作的同時努力維繫樂團。',
+        '樂團圍繞演出方向與睦失控的狀態爆發摩擦。初華在裂縫間嘗試緩和氣氛，竭力維繫祥子建立的舞台。',
       ja:
-        '武道館公演を経て快進撃を続ける一方、仮面が外されたことでバンド内の亀裂が深まっていく。初華はsumimiの活動と並行しながら祥子を気遣い続ける。',
+        '演出方針の対立と睦の変調によって、バンド内の空気は限界に近づく。初華は亀裂を取り成そうとしながらも、祥子の築いた世界を守ることへ意識を集中させていく。',
       en:
-        'Following their Budokan triumph, cracks widen once the masks come off. Uika juggles sumimi commitments while trying to keep Sakiko and the band together.',
+        'Creative clashes and Mutsumi\'s unraveling push tensions to the brink. Uika tries to smooth over the friction, single-mindedly focused on preserving Sakiko\'s stage.',
       ko:
-        '부도칸 공연을 거쳐 승승장구하는 한편, 가면이 벗겨지면서 밴드 내부의 균열이 급속도로 깊어진다. 우이카는 sumimi 활동을 병행하면서도 사키코와 밴드를 지키기 위해 애쓴다.',
+        '연출 노선 갈등과 무츠미의 이상 징후로 밴드 내부 분위기가 한계에 다다른다. 우이카는 균열을 봉합하려 애쓰며 사키코가 세운 무대를 지키는 데 온 힘을 쏟는다.',
     },
     keyMoment: {
-      'zh-CN': '华丽假面舞台背后的裂痕初现，初华坚定站在祥子一侧。',
-      'zh-TW': '華麗舞台背後的裂痕初現，初華堅定站在祥子一側。',
-      ja: '華やかなステージの裏で広がる亀裂と、祥子を支えようとする初華の眼差し。',
-      en: 'First fractures behind the spectacle as Uika stands steadfastly beside Sakiko.',
-      ko: '화려한 무대 뒤에 번지기 시작한 균열과 사키코의 곁을 굳건히 지키는 우이카의 시선.',
+      'zh-CN': '巡演排练室里弥漫的不安气息，初华仍坚定选择相信祥子的决定。',
+      'zh-TW': '排練室瀰漫不安氣息，初華仍堅定選擇相信祥子的決定。',
+      ja: '不穏な空気の中でも、迷わず祥子の側を選び続ける初華の眼差し。',
+      en: 'Standing firmly beside Sakiko even as unrest engulfs rehearsal.',
+      ko: '불안한 기운이 감도는 합주실에서도 흔들림 없이 사키코의 편에 서는 우이카.',
     },
   },
   {
-    id: 'am-04-05',
+    id: 'am-04',
     work: 'avemujica',
-    epCode: 'EP.04 – EP.05',
-    latinTitle: 'Acta est fabula. / Facta fugis, facienda petis.',
-    meaning: { 'zh-CN': '戏剧终幕 ／ 逃避已成事实，追寻未竟之愿', 'zh-TW': '戲劇終幕 ／ 逃避過往，追尋未竟', ja: '芝居は終わりだ ／ 過去から逃げ、未来を求める', en: 'The Play Is Over / Fleeing the Past, Seeking What Must Be Done', ko: '연극은 끝났다 / 과거에서 도망치고, 해야 할 일을 좇다' },
+    epCode: 'EP.04',
+    latinTitle: 'Acta est fabula.',
+    meaning: {
+      'zh-CN': '戏剧终幕',
+      'zh-TW': '戲劇終幕',
+      ja: '芝居は終わりだ',
+      en: 'The Play Is Over',
+      ko: '연극은 끝났다',
+    },
     uikaFocus: true,
     summary: {
       'zh-CN':
-        'Ave Mujica 在巡演途中宣告解散。失去联系祥子的渠道后，初华在镜头前依旧保持偶像的笑容，私下却陷入漫长的沉默与对祥子的深切思念。',
+        '全国巡演途中，Mortis 接管舞台、成员矛盾彻底摊牌，Ave Mujica 在众人眼前宣告解散。初华还来不及挽留，维系自己与祥子之间最重要的羁绊便骤然中断。',
       'zh-TW':
-        'Ave Mujica 在巡演途中宣告解散。失去聯繫祥子的管道後，初華在鏡頭前保持笑容，私下卻陷入深切思念。',
+        '巡演途中 Mortis 接管舞台、成員矛盾徹底攤牌，Ave Mujica 宣告解散，初華與祥子間最珍視的羈絆驟然中斷。',
       ja:
-        'ツアー途中でバンドが解散。祥子との連絡が途絶える中、初華はアイドルの笑顔を保ちながらも深い喪失感を抱え続ける。',
+        'ツアーの最中、モーティスの台頭とメンバー間の衝突が頂点に達し、Ave Mujicaは解散を宣言。初華が手を伸ばす間もなく、祥子と結ばれた舞台は幕を下ろす。',
       en:
-        'Ave Mujica disbands mid-tour. Cut off from Sakiko, Uika keeps smiling on camera for sumimi while quietly enduring deep loneliness.',
+        'Mid-tour turmoil and Mortis\'s takeover shatter Ave Mujica into sudden disbandment—severing the bond Uika prized above all else before she can hold on.',
       ko:
-        '투어 도중 Ave Mujica가 해산을 선언한다. 사키코와 연락이 끊긴 가운데, 우이카는 카메라 앞에서는 아이돌의 미소를 유지하면서도 홀로 깊은 상실감과 그리움에 잠긴다.',
+        '투어 도중 모르티스의 등장과 멤버 간 갈등이 폭발하며 Ave Mujica는 끝내 해산을 선언한다. 우이카가 붙잡을 새도 없이 사키코와 이어진 무대의 막이 내려 버린다.',
     },
     keyMoment: {
-      'zh-CN': '停留在未读界面的消息与独自等待回复的夜晚。',
-      'zh-TW': '停留在未讀介面的訊息與獨自等待回覆的夜晚。',
-      ja: '既読のつかないメッセージと、返信を待ち続ける静かな時間。',
-      en: 'Unanswered messages and quiet nights waiting for a reply.',
-      ko: '읽음 표시가 뜨지 않는 메시지와 답장을 기다리며 보내는 고요한 밤.',
+      'zh-CN': '乐队解散宣告落地，初华脸上凝固的错愕与无声失落。',
+      'zh-TW': '樂團解散宣告落地，初華臉上凝固的錯愕與無聲失落。',
+      ja: '解散宣言を受け、言葉を失い立ち尽くす初華。',
+      en: 'Left speechless as the disbandment announcement brings the curtain down.',
+      ko: '해산 선언 앞에서 말을 잃고 얼어붙은 우이카의 표정.',
     },
   },
   {
-    id: 'am-06-08',
+    id: 'am-05',
     work: 'avemujica',
-    epCode: 'EP.06 – EP.08',
-    latinTitle: 'Animum reges. / Post nubila Phoebus. / Belua multorum es capitums.',
+    epCode: 'EP.05',
+    latinTitle: 'Facta fugis, facienda petis.',
     meaning: {
-      'zh-CN': '驾驭己心 ／ 乌云散尽见晴空 ／ 你乃多头巨兽',
-      'zh-TW': '駕馭己心 ／ 烏雲散盡見晴空 ／ 你乃多頭巨獸',
-      ja: '心を統べよ ／ 雲の向こうに太陽 ／ 汝は多頭の獣なり',
-      en: 'Rule Your Mind / After Clouds, the Sun / You Are a Many-Headed Beast',
-      ko: '마음을 다스려라 / 먹구름 너머의 태양 / 그대는 머리가 여럿 달린 짐승',
+      'zh-CN': '逃避既成事实，追寻未竟之愿',
+      'zh-TW': '逃避既成事實，追尋未竟之願',
+      ja: '過去から逃げ、為すべきことを求める',
+      en: 'Fleeing the Past, Seeking What Must Be Done',
+      ko: '과거에서 도망치고, 해야 할 일을 좇다',
+    },
+    uikaFocus: true,
+    summary: {
+      'zh-CN':
+        '乐队解散后祥子搬离公寓并断绝联系。初华回到 sumimi 镜头前继续扮演光鲜温柔的人气偶像，却在日复一日的未读消息与空荡房间里，悄然滋长出难以言说的思念与焦灼。',
+      'zh-TW':
+        '解散後祥子搬離並斷聯。初華回到 sumimi 鏡頭前保持微笑，卻在未讀訊息與空蕩房間中滋長出深沉思念。',
+      ja:
+        '解散後、祥子が部屋を去り連絡も途絶える。初華はsumimiとして完璧な笑顔を保ち続ける一方、既読のつかないメッセージ画面を見つめながら孤独を深めていく。',
+      en:
+        'After Sakiko moves out and cuts off contact, Uika resumes her radiant sumimi smile on camera—while quiet longing festers over unanswered texts in an empty room.',
+      ko:
+        '해산 후 사키코가 집을 떠나 연락마저 끊긴다. 우이카는 sumimi로서 완벽한 미소를 지어 보이지만, 읽음 표시가 뜨지 않는 메시지와 빈 방 속에서 그리움과 불안을 키워 간다.',
+    },
+    keyMoment: {
+      'zh-CN': '停留在未读界面的消息，与独自等待回复的漫长夜晚。',
+      'zh-TW': '停留在未讀介面的訊息，與獨自等待回覆的漫長夜晚。',
+      ja: '既読のつかないメッセージと、返信を待ち続ける静かな夜。',
+      en: 'Staring at unread messages through long, silent nights.',
+      ko: '읽음 표시가 뜨지 않는 메시지 화면과 답장을 기다리는 고요한 밤.',
+    },
+  },
+  {
+    id: 'am-06',
+    work: 'avemujica',
+    epCode: 'EP.06',
+    latinTitle: 'Animum reges.',
+    meaning: {
+      'zh-CN': '驾驭己心',
+      'zh-TW': '駕馭己心',
+      ja: '心を統べよ',
+      en: 'Rule Your Mind',
+      ko: '마음을 다스려라',
     },
     uikaFocus: false,
     summary: {
       'zh-CN':
-        '围绕睦 / Mortis 与 CRYCHIC 过往的纠葛全面爆发，前乐队成员各自直面伤痛与告别；在风暴渐息之际，重组 Ave Mujica 的呼声与暗流再次汇聚。',
+        '睦与 Mortis 的内心危机持续发酵，祥子在愧疚与逃避间挣扎。初华虽身处 CRYCHIC 过往纠葛的圈外，却始终在远处安静注视着祥子的一举一动，渴望重新找到靠近她的契机。',
       'zh-TW':
-        '圍繞睦與 CRYCHIC 過往的糾葛爆發，各自直面告別後，重組 Ave Mujica 的暗流再次匯聚。',
+        '睦與 Mortis 的危機持續發酵。初華雖身處 CRYCHIC 過往的圈外，仍始終在遠處靜靜注視祥子的動向。',
       ja:
-        '睦やCRYCHICを巡る過去の因縁が激しく交錯する中盤戦。それぞれの決別を経て、Ave Mujica再結成への動きが再び芽生える。',
+        '睦とモーティスを巡る危機が深まる中、初華はCRYCHICの記憶を持たぬ外側から祥子の様子を案じ続け、再び寄り添う機会を待ち望む。',
       en:
-        'Mid-season reckoning over Mutsumi and CRYCHIC\'s past brings closure to old ties while setting the stage for Ave Mujica\'s fraught reunion.',
+        'As Mutsumi and Mortis\'s crisis deepens, Uika watches from outside CRYCHIC\'s history—anxiously waiting for any chance to reach Sakiko again.',
       ko:
-        '무츠미(모르티스)와 CRYCHIC을 둘러싼 과거의 인연이 격렬하게 교차하는 중반부. 각자의 결별을 거친 뒤, Ave Mujica 재결성을 향한 움직임이 다시금 싹트기 시작한다.',
+        '무츠미와 모르티스의 위기가 깊어지는 가운데, CRYCHIC의 과거 바깥에 선 우이카는 멀리서 사키코의 행방을 애타게 지켜보며 다시 다가갈 계기를 기다린다.',
     },
     keyMoment: {
-      'zh-CN': '暴风眼之外始终注视着祥子动向的初华。',
-      'zh-TW': '暴風眼之外始終注視著祥子動向的初華。',
-      ja: '渦の外から祥子の行方を見つめ続ける初華。',
-      en: 'Watching from the sidelines as Sakiko faces her past.',
-      ko: '소용돌이 바깥에서 사키코의 행방을 줄곧 지켜보는 우이카.',
+      'zh-CN': '站在过往记忆圈外，却比任何人都更在意祥子去向的视线。',
+      'zh-TW': '站在過往記憶圈外，卻比任何人都更在意祥子去向的視線。',
+      ja: '過去の輪の外にいながら、誰よりも祥子を見つめ続ける眼差し。',
+      en: 'Outside the circle of old memories, yet watching Sakiko closer than anyone.',
+      ko: '과거의 기억 바깥에 있으면서도 누구보다 사키코를 놓치지 않으려는 시선.',
+    },
+  },
+  {
+    id: 'am-07',
+    work: 'avemujica',
+    epCode: 'EP.07',
+    latinTitle: 'Post nubila Phoebus.',
+    meaning: {
+      'zh-CN': '乌云散尽见晴空',
+      'zh-TW': '烏雲散盡見晴空',
+      ja: '雲の向こうに太陽',
+      en: 'After Clouds, the Sun',
+      ko: '먹구름 너머의 태양',
+    },
+    uikaFocus: false,
+    summary: {
+      'zh-CN':
+        'CRYCHIC 五人终于齐聚一堂奏响告别之曲，为尘封的裂痕画上句号。然而对初华而言，看着祥子与旧日同伴重归于好、却唯独没有自己的位置，那份被留下的不安也随之悄然积聚。',
+      'zh-TW':
+        'CRYCHIC 五人終於奏響告別之曲。看著祥子與舊友和解卻沒有自己位置的初華，內心被留下的不安悄然積聚。',
+      ja:
+        'CRYCHICの五人がようやく過去と向き合い、別れの演奏を果たす。その光景の傍らで、初華の胸には「自分だけが取り残されるのではないか」という焦燥が静かに募っていく。',
+      en:
+        'CRYCHIC finally reunites for a cathartic farewell performance—leaving Uika on the outside with a quiet, growing dread of being left behind.',
+      ko:
+        'CRYCHIC 다섯 사람이 마침내 과거와 마주하며 이별의 연주를 마친다. 그 곁에서 우이카의 마음속에는 자신만 홀로 남겨질지도 모른다는 불안이 조용히 쌓여 간다.',
+    },
+    keyMoment: {
+      'zh-CN': '风暴看似停歇，初华心底的阴影却正悄然逼近临界点。',
+      'zh-TW': '風暴看似停歇，初華心底的陰影卻正逼近臨界點。',
+      ja: '晴れ間の裏側で、静かに臨界点へと近づく初華の不安。',
+      en: 'Beneath the clearing skies, Uika\'s quiet dread nears its breaking point.',
+      ko: '먹구름이 걷힌 듯한 순간, 오히려 임계점에 가까워지는 우이카의 불안.',
+    },
+  },
+  {
+    id: 'am-08',
+    work: 'avemujica',
+    epCode: 'EP.08',
+    latinTitle: 'Belua multorum es capitums.',
+    meaning: {
+      'zh-CN': '你乃多头巨兽',
+      'zh-TW': '你乃多頭巨獸',
+      ja: '汝は多頭の獣なり',
+      en: 'You Are a Many-Headed Beast',
+      ko: '그대는 머리가 여럿 달린 짐승',
+    },
+    uikaFocus: false,
+    summary: {
+      'zh-CN':
+        '海铃主动奔走试图重组 Ave Mujica，众人在利益、执念与愧疚之间反复拉扯。当重聚的可能再次浮现，初华毫不犹豫地抓住这根稻草，只为让祥子与乐队回到自己触手可及的地方。',
+      'zh-TW':
+        '海鈴奔走試圖重組 Ave Mujica。當重聚的可能浮現，初華毫不猶豫抓住這根稻草，只為再次回到祥子身邊。',
+      ja:
+        '海鈴がAve Mujica再結成へ動き出し、各々の思惑が交錯する。再会の糸口が見えた瞬間、初華は迷わずその可能性へと手を伸ばす。',
+      en:
+        'Umiri campaigns to revive Ave Mujica amidst tangled motives. Seeing a chance to reunite with Sakiko, Uika seizes it without hesitation.',
+      ko:
+        '우미리가 Ave Mujica 재결성을 위해 움직이며 각자의 속내가 교차한다. 다시 만날 실마리가 보이자 우이카는 망설임 없이 그 가능성에 손을 뻗는다.',
+    },
+    keyMoment: {
+      'zh-CN': '面对重组的微光，初华眼中重新燃起近乎偏执的渴望。',
+      'zh-TW': '面對重組的微光，初華眼中重新燃起近乎偏執的渴望。',
+      ja: '再結成の兆しに、再び強く反応する初華の想い。',
+      en: 'The faintest prospect of reunion reignites Uika\'s fierce longing.',
+      ko: '재결성의 조짐 앞에서 다시금 강렬하게 타오르는 우이카의 갈망.',
     },
   },
   {
@@ -754,24 +949,30 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
     work: 'avemujica',
     epCode: 'EP.09',
     latinTitle: 'Ne vivam si abis.',
-    meaning: { 'zh-CN': '若你离去，我亦无法独活', 'zh-TW': '若你離去，我亦無法獨活', ja: '君が居なくなると私も生きていけない', en: 'May I Not Live If You Leave', ko: '네가 떠나면 나도 살 수 없어' },
+    meaning: {
+      'zh-CN': '若你离去，我亦无法独活',
+      'zh-TW': '若你離去，我亦無法獨活',
+      ja: '君が居なくなると私も生きていけない',
+      en: 'May I Not Live If You Leave',
+      ko: '네가 떠나면 나도 살 수 없어',
+    },
     uikaFocus: true,
     summary: {
       'zh-CN':
-        '初华人物塑造的核心转折回。面对重组与撕裂的漩涡，她那份温柔克制外壳下近乎窒息的依恋与恐惧终于决堤——只要能留在祥子身边，她愿意背负任何重量。',
+        '初华人物塑造的核心转折回。面对重组波折与可能再次失去祥子的恐惧，她那份温柔克制外壳下近乎窒息的依恋与极端情绪终于决堤——只要能留在祥子身边，她愿意背负任何代价。',
       'zh-TW':
-        '初華人物塑造的核心轉折回。溫柔外殼下對祥子近乎窒息的依戀與恐懼終於浮現。',
+        '初華人物塑造的核心轉折回。溫柔外殼下對祥子近乎窒息的依戀與恐懼終於決堤——只要能留在祥子身邊，她願背負任何代價。',
       ja:
-        '初華の心の深淵が露わになる重要回。穏やかな微笑みの下に押し込めていた切実すぎる執着と恐怖が溢れ出す。',
+        '初華の心の深淵が露わになる重要回。穏やかな微笑みの下に押し込めていた切実すぎる執着と喪失への恐怖がついに溢れ出す。',
       en:
-        'A pivotal character episode exposing the breathtaking intensity of Uika\'s fear of abandonment beneath her composed exterior.',
+        'A pivotal character turning point exposing the breathtaking intensity of Uika\'s devotion and fear of abandonment beneath her composed exterior.',
       ko:
         '우이카의 내면 심연이 드러나는 핵심 전환점 에피소드. 온화한 미소 뒤에 억눌러 왔던 숨 막힐 듯한 집착과 버림받을지 모른다는 공포가 마침내 터져 나온다.',
     },
     keyMoment: {
-      'zh-CN': '拉丁标题「Ne vivam si abis.」直指初华内心最深处的独白。',
-      'zh-TW': '拉丁標題「Ne vivam si abis.」直指初華內心最深處的獨白。',
-      ja: 'サブタイトルそのものが初華の魂の叫びを象徴。',
+      'zh-CN': '拉丁标题「Ne vivam si abis.」直指初华内心最深处的呐喊。',
+      'zh-TW': '拉丁標題「Ne vivam si abis.」直指初華內心最深處的吶喊。',
+      ja: 'サブタイトルそのものが初華の魂の叫びを象徴する一話。',
       en: 'The Latin title itself voices Uika\'s innermost cry.',
       ko: '라틴어 부제 「Ne vivam si abis.」 자체가 우이카 영혼의 절규를 상징한다.',
     },
@@ -781,23 +982,30 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
     work: 'avemujica',
     epCode: 'EP.10',
     latinTitle: 'Odi et amo.',
-    meaning: { 'zh-CN': '我恨且我爱（爱恨交织）', 'zh-TW': '我恨且我愛（愛恨交織）', ja: '憎み、そして愛す', en: 'I Hate and I Love', ko: '미워하고, 그리고 사랑한다' },
+    meaning: {
+      'zh-CN': '我恨且我爱（爱恨交织）',
+      'zh-TW': '我恨且我愛（愛恨交織）',
+      ja: '憎み、そして愛す',
+      en: 'I Hate and I Love',
+      ko: '미워하고, 그리고 사랑한다',
+    },
     uikaFocus: true,
+    featuredTrack: 'Imprisoned XII',
     summary: {
       'zh-CN':
-        'Ave Mujica 重返舞台奏响《Imprisoned XII》与《Crucifix X》。初华将近乎病态的独占欲与祈求原谅的赤诚爱意毫无保留地倾泻在歌词与歌声之中。',
+        'Ave Mujica 重返舞台奏响《Imprisoned XII》与《Crucifix X》。初华亲笔写下的词句将近乎失控的独占欲、自责与祈求原谅的赤诚爱意毫无保留地倾泻在歌声之中，震撼了舞台上的祥子。',
       'zh-TW':
-        'Ave Mujica 重返舞台奏響《Imprisoned XII》與《Crucifix X》，初華將赤誠而沉重的愛意傾瀉於歌聲之中。',
+        'Ave Mujica 重返舞台奏響《Imprisoned XII》與《Crucifix X》，初華將赤誠而沉重的愛意毫無保留傾瀉於歌聲之中。',
       ja:
-        '再集結のステージで『Imprisoned XII』を歌い上げる第10話。初華が紡いだ詞と歌声が、愛と痛みの境界を焼き付ける。',
+        '再集結のステージで『Imprisoned XII』『Crucifix X』を演奏する第10話。初華が紡いだ詞と歌声が、愛と痛みの境界を生々しく焼き付ける。',
       en:
-        'Ave Mujica returns to the stage with "Imprisoned XII" — Uika pours her unfiltered longing, devotion, and vulnerability into every note.',
+        'Ave Mujica returns to the stage with "Imprisoned XII" and "Crucifix X"—Uika pours her unfiltered longing, guilt, and devotion into every note.',
       ko:
         '재집결한 무대에서 『Imprisoned XII』와 『Crucifix X』를 연주하는 10화. 우이카가 직접 써 내려간 가사와 노랫소리가 사랑과 고통의 경계를 선명하게 새겨 넣는다.',
     },
     keyMoment: {
-      'zh-CN': '《Imprisoned XII》舞台独唱中令人屏息的执念独白。',
-      'zh-TW': '《Imprisoned XII》舞台獨唱中令人屏息的執念獨白。',
+      'zh-CN': '《Imprisoned XII》舞台独唱中令人屏息的赤诚执念。',
+      'zh-TW': '《Imprisoned XII》舞台獨唱中令人屏息的赤誠執念。',
       ja: '『Imprisoned XII』に結晶した抑えきれない想い。',
       en: 'The hauntingly raw vocal performance of "Imprisoned XII".',
       ko: '『Imprisoned XII』 무대에서 숨을 멎게 하는 절절한 집착의 열창.',
@@ -808,17 +1016,23 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
     work: 'avemujica',
     epCode: 'EP.11',
     latinTitle: 'Te ustus amem.',
-    meaning: { 'zh-CN': '纵使焚身，我仍爱你', 'zh-TW': '縱使焚身，我仍愛你', ja: '焼き尽くされても、あなたを愛す', en: 'Though Burned, May I Love You', ko: '불타 재가 되어도, 너를 사랑하리' },
+    meaning: {
+      'zh-CN': '纵使焚身，我仍爱你',
+      'zh-TW': '縱使焚身，我仍愛你',
+      ja: '焼き尽くされても、あなたを愛す',
+      en: 'Though Burned, May I Love You',
+      ko: '불타 재가 되어도, 너를 사랑하리',
+    },
     uikaFocus: true,
     summary: {
       'zh-CN':
-        '独角戏与海岛真相全面揭晓的一话。在阁楼与星空记忆的交错中，关于「初华」的名字、身世、谎言与夏夜星辰的秘密彻底袒露，成就全季最具戏剧张力的独白篇章。',
+        '全季最具舞台剧张力的独角戏回。在阁楼与海岛夏夜记忆的交错中，关于「初华」的名字、身世、借来的身份与星空下的秘密被彻底袒露——纵使以谎言为起点，望向那片星空的爱意却无比真实。',
       'zh-TW':
-        '海島真相全面揭曉的一話。關於名字、身世、謊言與夏夜星辰的秘密徹底袒露，成就全季最具張力的獨白篇章。',
+        '全季最具張力的獨角戲回。海島記憶中關於名字、身世、借來的身分與星空下的秘密徹底袒露，成就最震撼的獨白篇章。',
       ja:
-        '島の記憶と「初華」にまつわる秘密が独白劇のように明かされる衝撃の第11話。嘘を背負いながらも本物の想いを抱き続けた少女の過去が語られる。',
+        '島の記憶と「初華」という名にまつわる秘密が独白劇のように明かされる衝撃の第11話。嘘を背負いながらも本物の想いを抱き続けた少女の過去が語られる。',
       en:
-        'The landmark monologue episode unveiling the truth of the summer island, her name, and the secret she carried to reach Sakiko\'s side.',
+        'The landmark solo-monologue episode unveiling the truth of the summer island, her name, and the secret she carried just to stand beside Sakiko.',
       ko:
         '섬의 기억과 「우이카」라는 이름에 얽힌 비밀이 1인극 같은 독백으로 밝혀지는 충격의 11화. 거짓을 짊어지면서도 진심 어린 마음을 품고 살아온 소녀의 과거가 낱낱이 드러난다.',
     },
@@ -831,23 +1045,63 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
     },
   },
   {
-    id: 'am-12-13',
+    id: 'am-12',
     work: 'avemujica',
-    epCode: 'EP.12 – EP.13',
-    latinTitle: 'Fluctuat nec mergitur. / Per aspera ad astra.',
-    meaning: { 'zh-CN': '颠簸而不沉没 ／ 穿越逆境，抵达群星', 'zh-TW': '顛簸而不沉沒 ／ 穿越逆境，抵達群星', ja: '揺らぎながらも、沈まず ／ 逆境を越えて星々へ', en: 'Tossed Yet Unsinkable / Through Hardship to the Stars', ko: '흔들릴지언정 가라앉지 않으리 / 역경을 넘어 별들에게로' },
+    epCode: 'EP.12',
+    latinTitle: 'Fluctuat nec mergitur.',
+    meaning: {
+      'zh-CN': '颠簸而不沉没',
+      'zh-TW': '顛簸而不沉沒',
+      ja: '揺らぎながらも、沈まず',
+      en: 'Tossed by the Waves, Yet Never Sunk',
+      ko: '흔들릴지언정 가라앉지 않으리',
+    },
     uikaFocus: true,
     summary: {
       'zh-CN':
-        '在祥子知晓一切并伸出手来之后，两人一同跨越过往的枷锁重返舞台。第 13 话中，初华将一切真实心绪化作《天球(そら)のMúsica》与《颜》等曲目的绝唱，在假面舞会中迎来新生。',
+        '秘密揭晓后初华回到海岛，做好了失去一切的觉悟。然而知晓全部真相的祥子跨越阻碍追寻而至，向她伸出手宣告「以后的人生也请你交给我」，两人在风浪中真正彼此接纳。',
       'zh-TW':
-        '在祥子伸出手後共同跨越枷鎖重返舞台。第 13 話以《天球のMúsica》唱響穿越逆境抵達星辰的終章。',
+        '秘密揭曉後初華回到海島，知曉真相的祥子跨越阻礙追尋而至並伸出手，兩人在風浪中真正彼此接納。',
       ja:
-        'すべてを受け止めた祥子と共に再び手を取り合い、最終話のステージへ。『天球(そら)のMúsica』の歌声とともに、五人は新たな世界へと漕ぎ出す。',
+        'すべてを明かし島へ戻った初華のもとへ、真実を受け止めた祥子が駆けつける。差し伸べられた手を取り合い、二人は揺らぎながらも沈まない覚悟を分かち合う。',
       en:
-        'Accepted by Sakiko, Uika returns to center stage in Episode 13, pouring her liberated voice into "Sora no Música" — reaching the stars through hardship.',
+        'Returning to the island braced to lose everything, Uika is met by Sakiko—who knows every secret yet still reaches out her hand, binding them through the storm.',
       ko:
-        '모든 것을 받아들인 사키코와 다시 손을 맞잡고 최종화 무대에 선다. 『天球(そら)のMúsica』와 『顔』의 노랫소리와 함께 다섯 사람은 역경을 넘어 새로운 세계로 나아간다.',
+        '비밀이 드러난 뒤 모든 것을 잃을 각오로 섬으로 돌아간 우이카 앞에, 진실을 모두 받아들인 사키코가 찾아와 손을 내민다. 두 사람은 거센 파도 속에서도 서로를 온전히 받아들인다.',
+    },
+    keyMoment: {
+      'zh-CN': '在真相大白之后依然紧握的双手，让漂泊的心首次落地。',
+      'zh-TW': '在真相大白之後依然緊握的雙手，讓漂泊的心首次落地。',
+      ja: '真実を知ったうえで重ねられた手が、二人の未来を繋ぎ止める。',
+      en: 'Hands clasped even after every truth is laid bare.',
+      ko: '모든 진실이 밝혀진 뒤에도 굳게 맞잡은 두 손.',
+    },
+  },
+  {
+    id: 'am-13',
+    work: 'avemujica',
+    epCode: 'EP.13',
+    latinTitle: 'Per aspera ad astra.',
+    meaning: {
+      'zh-CN': '穿越逆境，抵达群星',
+      'zh-TW': '穿越逆境，抵達群星',
+      ja: '逆境を越えて星々へ',
+      en: 'Through Hardship to the Stars',
+      ko: '역경을 넘어 별들에게로',
+    },
+    uikaFocus: true,
+    featuredTrack: '天球(そら)のMúsica',
+    summary: {
+      'zh-CN':
+        '卸下畏惧、直面真实的 Ave Mujica 重登盛大舞台。初华以焕然一新的神情领唱《八芒星ダンス》《颜》与《天球(そら)のMúsica》，将过往的伤痕与星辰记忆悉数化作抵达群星的凯歌。',
+      'zh-TW':
+        '直面真實的 Ave Mujica 重登盛大舞台，初華領唱《八芒星ダンス》《顏》與《天球のMúsica》，將傷痕化作抵達群星的凱歌。',
+      ja:
+        '迷いを振り切った五人が再び大舞台へ。初華は『八芒星ダンス』『顔』『天球(そら)のMúsica』を堂々と歌い上げ、逆境の果てにある星々へと到達する。',
+      en:
+        'Reborn without disguise, Ave Mujica commands the grand finale stage as Uika leads "Hachibousei Dance", "Kao", and "Sora no Música"—reaching the stars through hardship.',
+      ko:
+        '망설임을 떨쳐낸 Ave Mujica가 성대한 최종 무대에 오른다. 우이카는 『八芒星ダンス』, 『顔』, 『天球(そら)のMúsica』를 열창하며 역경 끝에 별들에 닿는 피날레를 완성한다.',
     },
     keyMoment: {
       'zh-CN': '《天球(そら)のMúsica》响彻剧场，呼应「Per aspera ad astra」的星辰终点。',
@@ -862,8 +1116,15 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
     work: 'movie',
     epCode: 'MOVIE 2026',
     latinTitle: 'BanG Dream! Ave Mujica prima aurora',
-    meaning: { 'zh-CN': '破晓前夕（2026.10.16 日本全国剧场公映）', 'zh-TW': '破曉前夕（2026.10.16 日本全國劇場公映）', ja: '夜明け前（2026年10月16日 劇場公開）', en: 'Before Dawn (Oct 16, 2026 Theatrical Film)', ko: '여명 전 (2026.10.16 일본 전국 극장 개봉)' },
+    meaning: {
+      'zh-CN': '破晓前夕（2026.10.16 日本全国剧场公映）',
+      'zh-TW': '破曉前夕（2026.10.16 日本全國劇場公映）',
+      ja: '夜明け前（2026年10月16日 劇場公開）',
+      en: 'Before Dawn (Oct 16, 2026 Theatrical Film)',
+      ko: '여명 전 (2026.10.16 일본 전국 극장 개봉)',
+    },
     uikaFocus: true,
+    featuredTrack: '神の名を',
     summary: {
       'zh-CN':
         '承接 TV 动画结局的完全新作剧场版。Ave Mujica 再出道已过半年有余，季节迎来春天，乐队人气不断攀升、成员各自的活动也步入正轨。祥子提出的下一个舞台是会员制假面舞会（Secret Masquerade）——「接下来为您呈现的，是怀揣秘密的她的故事」。',
@@ -897,6 +1158,7 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
       ko: '속편 TV 애니메이션 (2027년 신장 · Ave Mujica OP 테마 담당)',
     },
     uikaFocus: true,
+    featuredTrack: 'Vertigo',
     summary: {
       'zh-CN':
         '《It\'s MyGO!!!!!》与《Ave Mujica》双乐队交汇的全新续篇 TV 动画企划。Ave Mujica 4th Single（2027 年 1 月 27 日发售）已确定收录本作片头曲（OP），延续剧场版《prima aurora》之后的全新物语。',
@@ -918,6 +1180,183 @@ export const ANIME_EPISODES: AnimeEpisodeRecord[] = [
     },
   },
 ];
+
+export const UIKA_LORE_MOTIFS: LoreMotifCard[] = [
+  {
+    id: 'lore-lacus-doloris',
+    roman: 'MOTIF I',
+    latinTerm: 'LACUS DOLORIS',
+    title: {
+      'zh-CN': '拉丁代号 Doloris 与月球「悲湖」',
+      'zh-TW': '拉丁代號 Doloris 與月球「悲湖」',
+      ja: 'ラテン語コードネーム Doloris と月の「悲しみの湖」',
+      en: 'Latin Codename "Doloris" & Lunar Lake of Sorrow',
+      ko: '라틴어 코드네임 Doloris와 달의 「슬픔의 호수」',
+    },
+    summary: {
+      'zh-CN': 'Ave Mujica 五位成员的舞台代号均取自月球月海/月湖拉丁名；Doloris 对应月球正面的「悲湖（Lacus Doloris）」。',
+      'zh-TW': 'Ave Mujica 五位成員的舞台代號皆取自月球月海/月湖拉丁名；Doloris 對應月球正面的「悲湖（Lacus Doloris）」。',
+      ja: 'Ave Mujicaの5人のステージ名は月の海・湖のラテン語名に由来し、ドロリスは月の表側にある「悲しみの湖（Lacus Doloris）」に対応する。',
+      en: 'Each Ave Mujica member takes her stage name from a lunar mare or lake; Doloris corresponds to Lacus Doloris ("Lake of Sorrow") on the near side of the Moon.',
+      ko: 'Ave Mujica 다섯 멤버의 활동명은 모두 달의 바다·호수 라틴어 명칭에서 유래했으며, 돌로리스는 달 앞면의 「슬픔의 호수(Lacus Doloris)」에 대응한다.',
+    },
+    detail: {
+      'zh-CN': '在拉丁语中 dolor 意为「悲伤、痛楚」，属格形式 Doloris 即「悲伤的」。她的舞台宣誓语「我，无惧悲伤（悲しみを恐れるなかれ）」正与乐队开篇人偶剧的咏叹一脉相承，将难以启齿的思念与脆弱直接升华为高亢的摇滚乐章。',
+      'zh-TW': '拉丁語 dolor 意為「悲傷、痛楚」，屬格 Doloris 意為「悲傷的」。她的舞台宣誓語「我，無懼悲傷」正呼應人偶劇開篇咏嘆，將脆弱與思念昇華為歌聲。',
+      ja: 'ラテン語 dolor（悲しみ・痛み）の属格である Doloris。口上「我、悲しみを恐れるなかれ」は、言葉にできない切なさや脆さをそのまま歌声へと昇華させる姿勢を象徴している。',
+      en: 'The genitive of Latin "dolor" (sorrow/pain), her vow "I do not fear sorrow" turns unspoken vulnerability and longing directly into soaring rock vocals.',
+      ko: '라틴어 dolor(슬픔·고통)의 소유격인 Doloris. 무대 선언 「나는 슬픔을 두려워하지 않는다」는 말로 다 못할 그리움과 연약함을 곧장 노래로 승화시키는 정체성을 상징한다.',
+    },
+    relatedTerms: ['Lacus Doloris', '17.1°N 9.0°E', '「我、悲しみを恐れるなかれ。」'],
+  },
+  {
+    id: 'lore-twin-moons',
+    roman: 'MOTIF II',
+    latinTerm: 'PER ASPERA AD ASTRA',
+    title: {
+      'zh-CN': '双月、星象馆与海岛夏夜',
+      'zh-TW': '雙月、星象館與海島夏夜',
+      ja: 'ふたつの月・プラネタリウム・島の夏夜',
+      en: 'Twin Moons, Planetarium & Island Starlight',
+      ko: '두 개의 달, 플라네타리움과 섬의 여름밤',
+    },
+    summary: {
+      'zh-CN': '仰望星空既是初华最真实的个人爱好，也是串联起海岛童年、天文馆重逢与《ふたつの月》《天球のMúsica》词作的核心意象。',
+      'zh-TW': '仰望星空既是初華最真實的個人愛好，也是串聯起海島童年、天文館重逢與多首詞作的核心意象。',
+      ja: '星を眺めることは初華の素の趣味であると同時に、島の記憶・プラネタリウムでの出会い・『ふたつの月』『天球のMúsica』を貫く最重要モチーフ。',
+      en: 'Stargazing is both Uika\'s genuine pastime and the recurring thread linking her summer island memories, planetarium encounter with Tomori, and lyrics like "Futatsu no Tsuki" and "Sora no Música".',
+      ko: '밤하늘을 올려다보는 취미는 우이카의 가장 진실한 일상인 동시에 섬의 추억, 플라네타리움에서의 만남, 그리고 『ふたつの月』·『天球のMúsica』 가사를 관통하는 핵심 모티프다.',
+    },
+    detail: {
+      'zh-CN': '与高松灯在星象馆里的对话「感觉写成歌的话，就能传达出去呢」，点明了她用词句寄托心意的创作底色；而在《Ave Mujica》第 13 话标题「Per aspera ad astra（穿越逆境，抵达群星）」中，星辰意象最终完成闭环。',
+      'zh-TW': '與高松燈在星象館的對話「感覺寫成歌就能傳達出去」，點明了她以詞寄情的底色；直至第 13 話「穿越逆境，抵達群星」完成意象閉環。',
+      ja: '燈との会話「詩って伝わる気がするよね」に表れる言葉への信頼は、やがて第13話『Per aspera ad astra（逆境を越えて星々へ）』で壮大な結実を迎える。',
+      en: 'Her planetarium remark to Tomori—"poems feel like they can reach people"—reveals her faith in lyricism, culminating in Episode 13\'s "Per aspera ad astra".',
+      ko: '토모리에게 건넨 「노래라면 전해질 것 같아」라는 말에 담긴 언어에 대한 믿음은 최종화 『Per aspera ad astra(역경을 넘어 별들에게로)』에서 웅장한 결실을 맺는다.',
+    },
+    relatedTerms: ['プラネタリウム', 'ふたつの月', '天球(そら)のMúsica'],
+  },
+  {
+    id: 'lore-masquerade',
+    roman: 'MOTIF III',
+    latinTerm: 'SUB ROSA · PERSONA',
+    title: {
+      'zh-CN': '蕾丝假面、名字与舞台叙事',
+      'zh-TW': '蕾絲假面、名字與舞台敘事',
+      ja: 'レースの仮面・名前・仮面劇の二重構造',
+      en: 'The Lace Mask, Borrowed Name & Theatrical Persona',
+      ko: '레이스 가면, 이름, 그리고 가면극의 이중 구조',
+    },
+    summary: {
+      'zh-CN': '「假面」既是 Ave Mujica 初期匿名演出的商业包装，也是第 11 话揭晓身世秘密后最具宿命感的双关隐喻。',
+      'zh-TW': '「假面」既是 Ave Mujica 初期匿名演出的商業包裝，也是第 11 話揭曉身世秘密後最具宿命感的雙關隱喻。',
+      ja: '「仮面」は当初の匿名バンド演出にとどまらず、第11話で明かされる名前と秘密の物語を照らし出す二重のメタファーとなっている。',
+      en: 'More than an early anonymous-band gimmick, the "mask" becomes a resonant metaphor once Episode 11 unveils the secret behind her name and past.',
+      ko: '「가면」은 초기 익명 밴드 콘셉트를 넘어, 11화에서 밝혀지는 이름과 과거의 비밀을 비추는 중의적 메타포로 기능한다.',
+    },
+    detail: {
+      'zh-CN': '平日以 sumimi 成员「三角初华」面对聚光灯，夜晚化作 Ave Mujica 主唱「Doloris」执起七弦吉他。两套截然不同的舞台语言背后，藏着同一份执着而柔软的内心。',
+      'zh-TW': '平日以 sumimi 成員面對聚光燈，夜晚化作 Doloris 執起七弦吉他。兩套截然不同的舞台語言背後，藏著同一份執著而柔軟的內心。',
+      ja: '昼はsumimiのアイドルとして爽やかな笑顔を届け、夜はドロリスとして7弦ギターを鳴らす。対照的な表現の奥に、一途で繊細な素顔が息づいている。',
+      en: 'Delivering bright pop harmonies by day in sumimi and wielding a 7-string guitar by night as Doloris—two contrasting stage idioms anchored by one fiercely devoted heart.',
+      ko: '낮에는 sumimi의 아이돌로 밝은 미소를 전하고, 밤에는 돌로리스로 7현 기타를 연주한다. 대조적인 두 무대 언어 너머에는 한결같고 섬세한 본심이 자리하고 있다.',
+    },
+    relatedTerms: ['Sub rosa', 'Te ustus amem', '7-String Vocalist'],
+  },
+];
+
+export const SUMIMI_DOSSIER: SumimiDossier = {
+  unitName: 'sumimi',
+  partner: {
+    'zh-CN': '纯田真奈（CV. 反田叶月） × 三角初华（CV. 佐佐木李子）',
+    'zh-TW': '純田真奈（CV. 反田葉月） × 三角初華（CV. 佐佐木李子）',
+    ja: '純田まな（CV. 反田葉月） × 三角初華（CV. 佐々木李子）',
+    en: 'Mana Sumita (CV. Hazuki Tanda) × Uika Misumi (CV. Rico Sasaki)',
+    ko: '스미타 마나 (CV. 탄다 하즈키) × 미스미 우이카 (CV. 사사키 리코)',
+  },
+  agency: {
+    'zh-CN': '主流演艺事务所旗下 · 当红新生代女子双人偶像组合',
+    'zh-TW': '主流演藝事務所旗下 · 當紅新生代女子雙人偶像組合',
+    ja: '大手芸能事務所所属・注目を集める2人組アイドルユニット',
+    en: 'Major Talent Agency · Rising Pop Idol Duo',
+    ko: '대형 연예기획사 소속 · 주목받는 2인조 아이돌 유닛',
+  },
+  positioning: {
+    'zh-CN': '初华负责吉他演奏与主唱和声，以清新明快的流行曲风活跃于电视综艺、杂志拍摄与商业活动。',
+    'zh-TW': '初華負責吉他演奏與主唱和聲，以清新明快的流行曲風活躍於電視綜藝、雜誌拍攝與商業活動。',
+    ja: '初華はギター＆ボーカルを担当。爽やかなポップサウンドでテレビ・雑誌・イベントへと幅広く活躍する。',
+    en: 'Uika handles guitar and vocals, bringing crisp, upbeat pop melodies to TV broadcasts, magazine shoots, and promotional stages.',
+    ko: '우이카가 기타와 보컬을 맡아 청량한 팝 사운드로 TV·잡지·이벤트 등 다방면에서 활약한다.',
+  },
+  summary: {
+    'zh-CN':
+      '在加入 Ave Mujica 之前，三角初华便已作为双人偶像组合「sumimi」成员在主流演艺圈崭露头角。与开朗直率的搭档纯田真奈默契配合，让她在聚光灯下练就了极高的职业素养与舞台掌控力；即便在 Ave Mujica 剧烈动荡期间，sumimi 的日常工作仍是维系她与外界连结的重要支点。',
+    'zh-TW':
+      '在加入 Ave Mujica 之前，三角初華便已作為雙人偶像組合「sumimi」成員在演藝圈嶄露頭角。與搭檔純田真奈默契配合，造就了她極高的職業素養與舞台掌控力。',
+    ja:
+      'Ave Mujica加入以前から、三角初華は2人組ユニット「sumimi」としてメジャーシーンで活動していた。天真爛漫な相棒・純田まなとの掛け合いで培ったプロ意識と表現力は、Ave Mujicaの激動期にも彼女を支える日常の軸となっている。',
+    en:
+      'Before joining Ave Mujica, Uika had already risen in mainstream entertainment as half of the idol duo "sumimi." Performing alongside bright, outgoing partner Mana Sumita honed her professionalism and stage poise—providing a steady anchor even amid Ave Mujica\'s storms.',
+    ko:
+      'Ave Mujica에 합류하기 전부터 미스미 우이카는 2인조 아이돌 유닛 「sumimi」로 메이저 무대에서 활약해 왔다. 밝고 솔직한 파트너 스미타 마나와의 호흡으로 다진 프로 의식과 무대 장악력은 Ave Mujica의 격동기에도 일상을 지탱하는 축이 된다.',
+  },
+  highlights: [
+    {
+      label: { 'zh-CN': '组合定位', 'zh-TW': '組合定位', ja: 'ユニット構成', en: 'Unit Format', ko: '유닛 구성' },
+      value: {
+        'zh-CN': '双人流行偶像组合（吉他主唱 × 唱跳搭档）',
+        'zh-TW': '雙人流行偶像組合（吉他主唱 × 唱跳搭檔）',
+        ja: '2人組ポップアイドルユニット（Gt.&Vo. × パフォーマー）',
+        en: '2-Member Pop Idol Duo (Gt. & Vo. × Vocal/Performer)',
+        ko: '2인조 팝 아이돌 유닛 (Gt.&Vo. × 보컬·퍼포머)',
+      },
+    },
+    {
+      label: { 'zh-CN': '乐队并行', 'zh-TW': '樂團並行', ja: '兼任活動', en: 'Parallel Activity', ko: '병행 활동' },
+      value: {
+        'zh-CN': '同时兼顾 sumimi 演艺通告与 Ave Mujica 乐队巡演',
+        'zh-TW': '同時兼顧 sumimi 演藝通告與 Ave Mujica 樂團巡演',
+        ja: 'sumimiのタレント活動とAve Mujicaのライブ活動を両立',
+        en: 'Balances mainstream sumimi media schedules with Ave Mujica live tours',
+        ko: 'sumimi 방송·연예 스케줄과 Ave Mujica 라이브 투어를 병행',
+      },
+    },
+    {
+      label: { 'zh-CN': '代表特征', 'zh-TW': '代表特徵', ja: '象徴的モチーフ', en: 'Signature Contrast', ko: '상징적 대조' },
+      value: {
+        'zh-CN': '晴朗流行吉他旋律，与 Doloris 的暗黑交响金属形成鲜明对照',
+        'zh-TW': '晴朗流行吉他旋律，與 Doloris 的暗黑交響金屬形成鮮明對照',
+        ja: '透明感あるポップギターが、ドロリスのゴシックメタルと鮮やかに対比を成す',
+        en: 'Bright pop-guitar clarity contrasting sharply with Doloris\'s dark symphonic metal',
+        ko: '청량한 팝 기타 선율이 돌로리스의 다크 심포닉 메탈과 선명한 대비를 이룬다',
+      },
+    },
+  ],
+  tracks: [
+    {
+      title: 'Here, the world!',
+      note: {
+        'zh-CN': 'sumimi 代表出道曲，收录于《It\'s MyGO!!!!!》BD 特典 CD',
+        'zh-TW': 'sumimi 代表出道曲，收錄於《It\'s MyGO!!!!!》BD 特典 CD',
+        ja: 'sumimiの代表曲。『It\'s MyGO!!!!!』BD特典CD収録',
+        en: 'Signature sumimi debut song featured on the "It\'s MyGO!!!!!" BD bonus CD',
+        ko: 'sumimi 대표 데뷔곡, 『It\'s MyGO!!!!!』 BD 특전 CD 수록',
+      },
+      discId: 'sumimi-bd-bonus',
+    },
+    {
+      title: 'Sweet Escape',
+      note: {
+        'zh-CN': 'TV 动画《Ave Mujica》剧中登场的 sumimi 新曲',
+        'zh-TW': 'TV 動畫《Ave Mujica》劇中登場的 sumimi 新曲',
+        ja: 'TVアニメ『Ave Mujica』劇中を彩るsumimi楽曲',
+        en: 'Upbeat sumimi track featured in the "Ave Mujica" TV anime series',
+        ko: 'TV 애니메이션 『Ave Mujica』 극중에 등장하는 sumimi 곡',
+      },
+      discId: 'sumimi-bd-bonus',
+    },
+  ],
+};
 
 export const DISCOGRAPHY_RELEASES: DiscographyRecord[] = [
   {

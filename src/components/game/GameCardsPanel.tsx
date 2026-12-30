@@ -12,6 +12,7 @@ import {
 import { useVoicePlayer } from '../../hooks/useVoicePlayer';
 import { Modal } from '../shared/Modal';
 import { IconSearch, IconStop, IconVolume } from '../shared/Icons';
+import { SafeImage } from '../shared/SafeImage';
 
 type CardTab = 'member' | 'support' | 'gear' | 'degrees';
 type ArtLayer = 'full' | 'character' | 'background' | 'skill';
@@ -181,15 +182,15 @@ export const GameCardsPanel: React.FC = () => {
                   }}
                   className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden bg-black/25"
                 >
-                  <img
+                  <SafeImage
                     src={card.images.full}
                     alt={pickI18n(card.subtitle, lang)}
                     className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                     loading="lazy"
                   />
                   <div className="absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-md bg-black/65 px-2 py-1 backdrop-blur-xs">
-                    <img src={card.rarityIconUrl} alt={card.rarity} className="h-4 w-auto object-contain" />
-                    <img src={card.cardType.iconUrl} alt={card.cardType.code} className="h-4 w-4 object-contain" />
+                    <SafeImage src={card.rarityIconUrl} alt={card.rarity} className="h-4 w-auto object-contain" />
+                    <SafeImage src={card.cardType.iconUrl} alt={card.cardType.code} className="h-4 w-4 object-contain" />
                     <span className="text-[11px] font-semibold text-white">{pickI18n(card.cardType.label, lang)}</span>
                   </div>
                   <span className="absolute bottom-2 right-2 rounded bg-black/70 px-2 py-0.5 font-mono text-[11px] text-white">
@@ -201,7 +202,7 @@ export const GameCardsPanel: React.FC = () => {
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2.5">
-                        <img
+                        <SafeImage
                           src={card.character.faceIconUrl}
                           alt={pickI18n(card.name, lang)}
                           className="h-8 w-8 shrink-0 rounded-full border object-cover"
@@ -305,15 +306,15 @@ export const GameCardsPanel: React.FC = () => {
                 }}
                 className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden bg-black/25"
               >
-                <img
+                <SafeImage
                   src={card.images.full}
                   alt={pickI18n(card.subtitle, lang)}
                   className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                   loading="lazy"
                 />
                 <div className="absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-md bg-black/65 px-2 py-1 backdrop-blur-xs">
-                  <img src={card.rarityIconUrl} alt={card.rarity} className="h-4 w-auto object-contain" />
-                  <img src={card.cardType.iconUrl} alt={card.cardType.code} className="h-4 w-4 object-contain" />
+                  <SafeImage src={card.rarityIconUrl} alt={card.rarity} className="h-4 w-auto object-contain" />
+                  <SafeImage src={card.cardType.iconUrl} alt={card.cardType.code} className="h-4 w-4 object-contain" />
                   <span className="text-[11px] font-semibold text-white">{pickI18n(card.cardType.label, lang)}</span>
                 </div>
                 {card.diary && (
@@ -344,7 +345,7 @@ export const GameCardsPanel: React.FC = () => {
 
                   <div className="mt-3 flex items-center gap-1.5">
                     {card.characters.map((ch) => (
-                      <img
+                      <SafeImage
                         key={ch.id}
                         src={ch.faceIconUrl}
                         alt={pickI18n(ch.name, lang)}
@@ -402,7 +403,7 @@ export const GameCardsPanel: React.FC = () => {
                       className="flex h-48 items-center justify-center overflow-hidden rounded-xl border p-3"
                       style={{ borderColor: 'var(--uika-border)', backgroundColor: 'var(--uika-bg-subtle)' }}
                     >
-                      <img
+                      <SafeImage
                         src={gear.imageUrl}
                         alt={pickI18n(gear.name, lang)}
                         className="max-h-full max-w-full object-contain drop-shadow"
@@ -410,7 +411,7 @@ export const GameCardsPanel: React.FC = () => {
                       />
                     </div>
                     <div className="mt-3 flex items-center gap-2">
-                      <img
+                      <SafeImage
                         src={gear.character.faceIconUrl}
                         alt=""
                         className="h-6 w-6 rounded-full border object-cover"
@@ -447,7 +448,7 @@ export const GameCardsPanel: React.FC = () => {
                     className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border p-1.5"
                     style={{ borderColor: 'var(--uika-border)', backgroundColor: 'var(--uika-bg-subtle)' }}
                   >
-                    <img src={it.imageUrl} alt={pickI18n(it.name, lang)} className="max-h-full max-w-full object-contain" loading="lazy" />
+                    <SafeImage src={it.imageUrl} alt={pickI18n(it.name, lang)} className="max-h-full max-w-full object-contain" loading="lazy" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
@@ -533,7 +534,7 @@ export const GameCardsPanel: React.FC = () => {
                   style={{ borderColor: 'var(--uika-border)', backgroundColor: 'var(--uika-bg-subtle)' }}
                 >
                   {deg.imageUrl ? (
-                    <img
+                    <SafeImage
                       src={deg.imageUrl}
                       alt={pickI18n(deg.name, lang)}
                       className="max-h-full max-w-full object-contain"
@@ -610,7 +611,7 @@ export const GameCardsPanel: React.FC = () => {
               className="flex max-h-[440px] min-h-[260px] items-center justify-center overflow-hidden rounded-xl border p-2"
               style={{ borderColor: 'var(--uika-border)', backgroundColor: 'var(--uika-bg-subtle)' }}
             >
-              <img
+              <SafeImage
                 src={activeMemberArt}
                 alt={pickI18n(selectedMember.subtitle, lang)}
                 className="max-h-[420px] w-auto rounded-lg object-contain"
@@ -676,7 +677,7 @@ export const GameCardsPanel: React.FC = () => {
                       className="flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs"
                       style={{ borderColor: 'var(--uika-border)', backgroundColor: 'var(--uika-surface)' }}
                     >
-                      {mat.imageUrl && <img src={mat.imageUrl} alt="" className="h-6 w-6 object-contain" />}
+                      {mat.imageUrl && <SafeImage src={mat.imageUrl} alt="" className="h-6 w-6 object-contain" />}
                       <span style={{ color: 'var(--uika-text)' }}>{pickI18n(mat.name, lang)}</span>
                       <strong className="font-mono" style={{ color: 'var(--uika-accent-strong)' }}>
                         ×{mat.count.toLocaleString()}
@@ -724,7 +725,7 @@ export const GameCardsPanel: React.FC = () => {
               </div>
             )}
 
-            <img
+            <SafeImage
               src={supportLayer === 'skill' && selectedSupport.images.skillSprite ? selectedSupport.images.skillSprite : selectedSupport.images.full}
               alt={pickI18n(selectedSupport.subtitle, lang)}
               className="w-full rounded-xl border object-contain"

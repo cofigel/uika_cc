@@ -1,25 +1,74 @@
-import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { formatMessage } from '../i18n/messages';
 import { moenotesMusic, pickI18n, type SongEntry } from '../data/moenotes';
 import { DISCOGRAPHY_RELEASES, GUITAR_SPECS, LYRIC_MOTIFS } from '../data/extra';
+import { getSongSearchHaystack, songMatchesMotif } from '../data/song-aliases';
+import { copyDeepLink } from '../utils/deepLink';
 import { useVoicePlayer } from '../hooks/useVoicePlayer';
 import { PageHeader } from '../components/shared/PageHeader';
-import { IconArrowRight, IconExternal, IconSearch, IconStop, IconVolume } from '../components/shared/Icons';
+import { SafeImage } from '../components/shared/SafeImage';
+import { IconArrowRight, IconCheck, IconExternal, IconLink, IconSearch, IconStop, IconVolume } from '../components/shared/Icons';
 
-type MusicTab = 'discography' | 'lyrics_tracks' | 'gear';
+type MusicTab = 'discography' | 'tracks' | 'gear';
 type TypeFilter = 'all' | 'original' | 'cover';
 
 export const MusicPage: React.FC = () => {
   const { lang, t } = useApp();
   const m = t.music;
   const player = useVoicePlayer();
-  const [tab, setTab] = useState<MusicTab>('discography');
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const rawTab = searchParams.get('tab');
+  const songParam = searchParams.get('song');
+  const discParam = searchParams.get('disc');
+
+  const normalizedTab: MusicTab =
+    rawTab === 'gear'
+      ? 'gear'
+      : rawTab === 'tracks' || rawTab === 'lyrics_tracks' || (!!songParam && rawTab !== 'discography')
+        ? 'tracks'
+        : 'discography';
+
   const [unitFilter, setUnitFilter] = useState<'all' | 'Ave Mujica' | 'sumimi'>('all');
   const [query, setQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all');
-  const [selectedSong, setSelectedSong] = useState<SongEntry | null>(moenotesMusic[0] ?? null);
+  const [activeMotifId, setActiveMotifId] = useState<string | null>(null);
+  const [selectedSong, setSelectedSong] = useState<SongEntry | null>(() => {
+    if (songParam) {
+      const hit = moenotesMusic.find((s) => String(s.id) === songParam);
+      if (hit) return hit;
+    }
+    return moenotesMusic[0] ?? null;
+  });
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (songParam) {
+      const hit = moenotesMusic.find((s) => String(s.id) === songParam);
+      if (hit) setSelectedSong(hit);
+    }
+  }, [songParam]);
+
+  useEffect(() => {
+    if (normalizedTab === 'discography' && discParam) {
+      const el = document.getElementById(`disc-${discParam}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [normalizedTab, discParam]);
+
+  const switchTab = (next: MusicTab) => {
+    player.stop();
+    setSearchParams(next === 'discography' ? {} : { tab: next });
+  };
+
+  const handleCopy = async (id: string, route: string) => {
+    if (await copyDeepLink(route)) {
+      setCopiedId(id);
+      window.setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 1800);
+    }
+  };
 
   const filteredDiscs = useMemo(
     () => (unitFilter === 'all' ? DISCOGRAPHY_RELEASES : DISCOGRAPHY_RELEASES.filter((d) => d.unit === unitFilter)),
@@ -30,6 +79,7 @@ export const MusicPage: React.FC = () => {
     const q = query.trim().toLowerCase();
     return moenotesMusic.filter((s) => {
       if (typeFilter !== 'all' && s.musicType !== typeFilter) return false;
+      if (activeMotifId && !songMatchesMotif(s.id, activeMotifId)) return false;
       if (!q) return true;
       return [
         s.title['zh-CN'],
@@ -41,15 +91,21 @@ export const MusicPage: React.FC = () => {
         s.lyricist.ko || '',
         s.composer.ja,
         s.arranger.ja,
+        getSongSearchHaystack(s.id),
       ]
         .join(' ')
         .toLowerCase()
         .includes(q);
     });
-  }, [query, typeFilter]);
+  }, [query, typeFilter, activeMotifId]);
+
+  const activeMotif = useMemo(
+    () => (activeMotifId ? LYRIC_MOTIFS.find((x) => x.id === activeMotifId) || null : null),
+    [activeMotifId]
+  );
 
   return (
-    <div className="space-y-6">
+    <div className="uika-fade-in space-y-6">
       <PageHeader
         roman="HALL II // DISCOGRAPHY · SUMIMI · LYRIC AESTHETICS & GEAR"
         enTitle="DISCOGRAPHY"
@@ -61,7 +117,7 @@ export const MusicPage: React.FC = () => {
             label: formatMessage(m.tabDiscography, { count: DISCOGRAPHY_RELEASES.length }),
           },
           {
-            id: 'lyrics_tracks',
+            id: 'tracks',
             label: formatMessage(m.tabTracks, { count: moenotesMusic.length }),
           },
           {
@@ -69,14 +125,11 @@ export const MusicPage: React.FC = () => {
             label: m.tabGear,
           },
         ]}
-        activeTab={tab}
-        onTabChange={(id) => {
-          player.stop();
-          setTab(id as MusicTab);
-        }}
+        activeTab={normalizedTab}
+        onTabChange={(id) => switchTab(id as MusicTab)}
       />
 
-      {tab === 'discography' && (
+      {normalizedTab === 'discography' && (
         <div className="flex justify-end gap-1.5">
           {(['all', 'Ave Mujica', 'sumimi'] as const).map((u) => (
             <button
@@ -97,125 +150,174 @@ export const MusicPage: React.FC = () => {
       )}
 
       {/* TAB 1: Physical Discography (Ave Mujica + sumimi) */}
-      {tab === 'discography' && (
+      {normalizedTab === 'discography' && (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {filteredDiscs.map((disc) => (
-            <article
-              key={disc.id}
-              className="ornate-card flex flex-col justify-between overflow-hidden p-5 sm:p-6"
-              style={{ borderColor: disc.unit === 'sumimi' ? 'var(--uika-accent)' : undefined }}
-            >
-              <div className="flex flex-col gap-4 sm:flex-row">
-                <div
-                  className="flex aspect-square h-36 w-36 shrink-0 items-center justify-center overflow-hidden border p-1.5"
-                  style={{ borderColor: 'var(--uika-border)', background: 'var(--uika-stage-bg)' }}
-                >
-                  <img
-                    src={disc.coverUrl}
-                    alt={disc.title}
-                    className="h-full w-full object-contain transition-transform duration-300 hover:scale-105"
-                    loading="lazy"
-                  />
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className="rounded px-2 py-0.5 text-[10px] font-bold"
-                      style={{ backgroundColor: 'var(--uika-accent-soft)', color: 'var(--uika-accent-strong)' }}
-                    >
-                      {disc.unit} · {disc.kind}
-                    </span>
-                    <span className="font-mono text-[11px]" style={{ color: 'var(--uika-text-muted)' }}>
-                      {disc.releaseDate}
-                    </span>
+          {filteredDiscs.map((disc) => {
+            const highlighted = discParam === disc.id;
+            const deepRoute = `/music?tab=discography&disc=${encodeURIComponent(disc.id)}`;
+            return (
+              <article
+                key={disc.id}
+                id={`disc-${disc.id}`}
+                className="ornate-card flex flex-col justify-between overflow-hidden p-5 sm:p-6"
+                style={{
+                  borderColor: highlighted || disc.unit === 'sumimi' ? 'var(--uika-accent)' : undefined,
+                  boxShadow: highlighted ? '0 0 0 2px var(--uika-accent)' : undefined,
+                }}
+              >
+                <div className="flex flex-col gap-4 sm:flex-row">
+                  <div
+                    className="flex aspect-square h-36 w-36 shrink-0 items-center justify-center overflow-hidden border p-1.5"
+                    style={{ borderColor: 'var(--uika-border)', background: 'var(--uika-stage-bg)' }}
+                  >
+                    <SafeImage
+                      src={disc.coverUrl}
+                      alt={disc.title}
+                      className="h-full w-full object-contain transition-transform duration-300 hover:scale-105"
+                    />
                   </div>
 
-                  <h3 className="mt-1.5 text-base font-bold" style={{ color: 'var(--uika-text)' }}>
-                    {disc.title}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--uika-text-muted)' }}>
-                    {pickI18n(disc.note, lang)}
-                  </p>
-
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {disc.tracks.map((tr) => (
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span
-                        key={tr}
-                        className="rounded border px-2 py-0.5 text-[11px]"
-                        style={{ borderColor: 'var(--uika-border)', backgroundColor: 'var(--uika-bg-subtle)', color: 'var(--uika-text-soft)' }}
+                        className="rounded px-2 py-0.5 text-[10px] font-bold"
+                        style={{ backgroundColor: 'var(--uika-accent-soft)', color: 'var(--uika-accent-strong)' }}
                       >
-                        ♪ {tr}
+                        {disc.unit} · {disc.kind}
                       </span>
-                    ))}
+                      <span className="font-mono text-[11px]" style={{ color: 'var(--uika-text-muted)' }}>
+                        {disc.releaseDate}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-1.5 text-base font-bold" style={{ color: 'var(--uika-text)' }}>
+                      {disc.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--uika-text-muted)' }}>
+                      {pickI18n(disc.note, lang)}
+                    </p>
+
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {disc.tracks.map((tr) => (
+                        <span
+                          key={tr}
+                          className="rounded border px-2 py-0.5 text-[11px]"
+                          style={{ borderColor: 'var(--uika-border)', backgroundColor: 'var(--uika-bg-subtle)', color: 'var(--uika-text-soft)' }}
+                        >
+                          ♪ {tr}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="mt-4 flex items-center justify-between border-t pt-3 text-xs" style={{ borderColor: 'var(--uika-border)' }}>
-                <span className="font-mono" style={{ color: 'var(--uika-text-muted)' }}>
-                  {disc.catalogNo}
-                </span>
-                <a
-                  href={disc.officialUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold"
-                  style={{ color: 'var(--uika-accent-strong)' }}
-                >
-                  {m.officialInfo}
-                  <IconExternal size={12} />
-                </a>
-              </div>
-            </article>
-          ))}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs" style={{ borderColor: 'var(--uika-border)' }}>
+                  <span className="font-mono" style={{ color: 'var(--uika-text-muted)' }}>
+                    {disc.catalogNo}
+                  </span>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(disc.id, deepRoute)}
+                      className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium hover:underline"
+                      style={{ color: 'var(--uika-text-muted)' }}
+                    >
+                      {copiedId === disc.id ? <IconCheck size={12} /> : <IconLink size={12} />}
+                      {copiedId === disc.id ? t.common.copied : t.common.copyLink}
+                    </button>
+                    <a
+                      href={disc.officialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-semibold"
+                      style={{ color: 'var(--uika-accent-strong)' }}
+                    >
+                      {m.officialInfo}
+                      <IconExternal size={12} />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       )}
 
-      {/* TAB 2: Uika's Lyric Aesthetics & Clean 26-Song Listening Room */}
-      {tab === 'lyrics_tracks' && (
+      {/* TAB 2: Uika's Interactive Lyric Motifs & 26-Song Listening Room */}
+      {normalizedTab === 'tracks' && (
         <div className="space-y-6">
-          {/* 4 Core Lyric Motifs (Balanced 2x2 Editorial Grid) */}
-          <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {LYRIC_MOTIFS.map((m) => (
-              <div key={m.id} className="ornate-card flex flex-col justify-between p-5">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: 'var(--uika-accent)' }}>
-                      {m.subtitle}
-                    </span>
-                    <span className="text-sm" style={{ color: 'var(--uika-accent-strong)' }}>
-                      {m.symbol}
-                    </span>
-                  </div>
-                  <h3 className="mt-1 text-sm font-bold" style={{ color: 'var(--uika-text)' }}>
-                    {pickI18n(m.title, lang)}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--uika-text-muted)' }}>
-                    {pickI18n(m.desc, lang)}
-                  </p>
-                </div>
-                <div className="mt-3 flex flex-wrap gap-1 border-t pt-2.5" style={{ borderColor: 'var(--uika-border)' }}>
-                  {m.representativeTracks.map((tr) => (
-                    <button
-                      key={tr}
-                      type="button"
-                      onClick={() => {
-                        const found = moenotesMusic.find((s) => s.title.ja.includes(tr.split(' ')[0]!));
-                        if (found) setSelectedSong(found);
-                      }}
-                      className="cursor-pointer rounded px-1.5 py-0.5 text-[10px] font-semibold"
-                      style={{ backgroundColor: 'var(--uika-accent-soft)', color: 'var(--uika-accent-strong)' }}
-                    >
-                      {tr}
-                    </button>
-                  ))}
-                </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs" style={{ color: 'var(--uika-text-muted)' }}>
+            <span>{m.motifFilterHint}</span>
+            {activeMotif && (
+              <div className="flex items-center gap-2">
+                <span>
+                  {m.motifFiltering}{' '}
+                  <strong style={{ color: 'var(--uika-accent-strong)' }}>{pickI18n(activeMotif.title, lang)}</strong>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setActiveMotifId(null)}
+                  className="cursor-pointer border px-2 py-0.5 text-[11px] font-semibold"
+                  style={{ borderColor: 'var(--uika-accent)', color: 'var(--uika-accent-strong)' }}
+                >
+                  {m.clearMotif}
+                </button>
               </div>
-            ))}
+            )}
+          </div>
+
+          <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {LYRIC_MOTIFS.map((motif) => {
+              const isSelected = activeMotifId === motif.id;
+              return (
+                <div
+                  key={motif.id}
+                  onClick={() => setActiveMotifId((prev) => (prev === motif.id ? null : motif.id))}
+                  className="ornate-card ornate-card-interactive flex cursor-pointer flex-col justify-between p-5"
+                  style={{
+                    borderColor: isSelected ? 'var(--uika-accent)' : undefined,
+                    backgroundColor: isSelected ? 'var(--uika-accent-soft)' : undefined,
+                  }}
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: 'var(--uika-accent)' }}>
+                        {motif.subtitle}
+                      </span>
+                      <span className="text-sm" style={{ color: 'var(--uika-accent-strong)' }}>
+                        {motif.symbol}
+                      </span>
+                    </div>
+                    <h3 className="mt-1 text-sm font-bold" style={{ color: 'var(--uika-text)' }}>
+                      {pickI18n(motif.title, lang)}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--uika-text-muted)' }}>
+                      {pickI18n(motif.desc, lang)}
+                    </p>
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-1 border-t pt-2.5" style={{ borderColor: 'var(--uika-border)' }}>
+                    {motif.representativeTracks.map((tr) => (
+                      <button
+                        key={tr}
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          const found = moenotesMusic.find((s) => s.title.ja.includes(tr.split(' ')[0]!));
+                          if (found) setSelectedSong(found);
+                        }}
+                        className="cursor-pointer rounded px-1.5 py-0.5 text-[10px] font-semibold"
+                        style={{ backgroundColor: 'var(--uika-accent-soft)', color: 'var(--uika-accent-strong)' }}
+                      >
+                        {tr}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </section>
 
-          {/* Clean Song Jukebox & Credits (No rhythm-game chart clutter) */}
+          {/* Filter & Nickname Search Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex gap-1.5">
               {(
@@ -241,15 +343,7 @@ export const MusicPage: React.FC = () => {
               ))}
             </div>
 
-            <div className="flex items-center gap-3">
-              <Link
-                to="/game?section=charts"
-                className="inline-flex items-center gap-1 text-xs font-semibold"
-                style={{ color: 'var(--uika-accent-strong)' }}
-              >
-                {m.chartsQuizCta}
-                <IconArrowRight size={12} />
-              </Link>
+            <div className="flex flex-wrap items-center gap-3">
               <div
                 className="flex items-center gap-2 rounded-lg border px-3 py-1.5"
                 style={{ borderColor: 'var(--uika-border)', backgroundColor: 'var(--uika-surface)' }}
@@ -260,7 +354,7 @@ export const MusicPage: React.FC = () => {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={m.searchPlaceholder}
-                  className="w-44 bg-transparent text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--uika-accent)] sm:text-xs"
+                  className="w-52 bg-transparent text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--uika-accent)] sm:text-xs"
                   style={{ color: 'var(--uika-text)' }}
                 />
               </div>
@@ -271,7 +365,7 @@ export const MusicPage: React.FC = () => {
             {selectedSong && (
               <div className="uika-surface h-fit space-y-4 p-5 lg:sticky lg:top-20 lg:col-span-4">
                 <div className="relative overflow-hidden rounded-xl border" style={{ borderColor: 'var(--uika-border)' }}>
-                  <img
+                  <SafeImage
                     src={selectedSong.jacketUrl}
                     alt={pickI18n(selectedSong.title, lang)}
                     className="aspect-square w-full object-cover"
@@ -281,15 +375,26 @@ export const MusicPage: React.FC = () => {
                   </span>
                 </div>
 
-                <div>
-                  <h2 className="text-lg font-bold" style={{ color: 'var(--uika-text)' }}>
-                    {pickI18n(selectedSong.title, lang)}
-                  </h2>
-                  {lang !== 'ja' && selectedSong.title.ja !== pickI18n(selectedSong.title, lang) && (
-                    <p className="text-xs" style={{ color: 'var(--uika-text-muted)' }}>
-                      {selectedSong.title.ja}
-                    </p>
-                  )}
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <h2 className="text-lg font-bold" style={{ color: 'var(--uika-text)' }}>
+                      {pickI18n(selectedSong.title, lang)}
+                    </h2>
+                    {lang !== 'ja' && selectedSong.title.ja !== pickI18n(selectedSong.title, lang) && (
+                      <p className="text-xs" style={{ color: 'var(--uika-text-muted)' }}>
+                        {selectedSong.title.ja}
+                      </p>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(`song-${selectedSong.id}`, `/music?tab=tracks&song=${selectedSong.id}`)}
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 border px-2 py-1 text-[11px] font-medium"
+                    style={{ borderColor: 'var(--uika-border)', color: 'var(--uika-text-soft)' }}
+                  >
+                    {copiedId === `song-${selectedSong.id}` ? <IconCheck size={12} /> : <IconLink size={12} />}
+                    {copiedId === `song-${selectedSong.id}` ? t.common.copied : t.common.copyLink}
+                  </button>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
@@ -342,9 +447,7 @@ export const MusicPage: React.FC = () => {
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt style={{ color: 'var(--uika-text-muted)' }}>
-                      {m.arrangementLabel}
-                    </dt>
+                    <dt style={{ color: 'var(--uika-text-muted)' }}>{m.arrangementLabel}</dt>
                     <dd className="text-right font-medium" style={{ color: 'var(--uika-text)' }}>
                       {pickI18n(selectedSong.arranger, lang)}
                     </dd>
@@ -354,71 +457,78 @@ export const MusicPage: React.FC = () => {
             )}
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-8">
-              {filteredSongs.map((s) => {
-                const active = selectedSong?.id === s.id;
-                const rowPlayId = `juke-prev-${s.id}`;
-                const isPlaying = player.playingId === rowPlayId;
-                return (
-                  <div
-                    key={s.id}
-                    onClick={() => setSelectedSong(s)}
-                    className="uika-surface flex cursor-pointer items-center justify-between gap-3 p-3 transition-colors hover:border-[var(--uika-accent)]"
-                    style={{
-                      borderColor: active ? 'var(--uika-accent)' : undefined,
-                      backgroundColor: active ? 'var(--uika-accent-soft)' : undefined,
-                    }}
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <img src={s.jacketUrl} alt="" className="h-14 w-14 shrink-0 rounded-lg object-cover" loading="lazy" />
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <span className="truncate text-sm font-bold" style={{ color: 'var(--uika-text)' }}>
-                            {pickI18n(s.title, lang)}
-                          </span>
-                          {s.musicType === 'cover' && (
-                            <span
-                              className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold"
-                              style={{ backgroundColor: 'var(--uika-bg-subtle)', color: 'var(--uika-text-muted)' }}
-                            >
-                              Cover
+              {filteredSongs.length === 0 ? (
+                <div className="uika-surface col-span-full py-10 text-center text-xs" style={{ color: 'var(--uika-text-muted)' }}>
+                  <p className="font-semibold">{t.common.emptyTitle}</p>
+                  <p className="mt-1">{t.common.emptyHint}</p>
+                </div>
+              ) : (
+                filteredSongs.map((s) => {
+                  const active = selectedSong?.id === s.id;
+                  const rowPlayId = `juke-prev-${s.id}`;
+                  const isPlaying = player.playingId === rowPlayId;
+                  return (
+                    <div
+                      key={s.id}
+                      onClick={() => setSelectedSong(s)}
+                      className="uika-surface flex cursor-pointer items-center justify-between gap-3 p-3 transition-colors hover:border-[var(--uika-accent)]"
+                      style={{
+                        borderColor: active ? 'var(--uika-accent)' : undefined,
+                        backgroundColor: active ? 'var(--uika-accent-soft)' : undefined,
+                      }}
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <SafeImage src={s.jacketUrl} alt="" className="h-14 w-14 shrink-0 rounded-lg object-cover" />
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <span className="truncate text-sm font-bold" style={{ color: 'var(--uika-text)' }}>
+                              {pickI18n(s.title, lang)}
                             </span>
-                          )}
-                        </div>
-                        <div className="mt-0.5 truncate text-xs" style={{ color: 'var(--uika-text-muted)' }}>
-                          {m.lyricsShort}: {pickI18n(s.lyricist, lang)} · {m.musicShort}: {pickI18n(s.composer, lang)}
+                            {s.musicType === 'cover' && (
+                              <span
+                                className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold"
+                                style={{ backgroundColor: 'var(--uika-bg-subtle)', color: 'var(--uika-text-muted)' }}
+                              >
+                                Cover
+                              </span>
+                            )}
+                          </div>
+                          <div className="mt-0.5 truncate text-xs" style={{ color: 'var(--uika-text-muted)' }}>
+                            {m.lyricsShort}: {pickI18n(s.lyricist, lang)} · {m.musicShort}: {pickI18n(s.composer, lang)}
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    {s.previewAudioUrl && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedSong(s);
-                          player.play(rowPlayId, s.previewAudioUrl);
-                        }}
-                        className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border"
-                        style={{
-                          borderColor: 'var(--uika-accent)',
-                          backgroundColor: isPlaying ? 'var(--uika-accent)' : 'var(--uika-surface)',
-                          color: isPlaying ? '#0c0914' : 'var(--uika-accent-strong)',
-                        }}
-                        aria-label="Play song clip"
-                      >
-                        {isPlaying ? <IconStop size={13} /> : <IconVolume size={15} />}
-                      </button>
-                    )}
-                  </div>
-                );
-              })}
+                      {s.previewAudioUrl && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedSong(s);
+                            player.play(rowPlayId, s.previewAudioUrl);
+                          }}
+                          className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border"
+                          style={{
+                            borderColor: 'var(--uika-accent)',
+                            backgroundColor: isPlaying ? 'var(--uika-accent)' : 'var(--uika-surface)',
+                            color: isPlaying ? '#0c0914' : 'var(--uika-accent-strong)',
+                          }}
+                          aria-label="Play song clip"
+                        >
+                          {isPlaying ? <IconStop size={13} /> : <IconVolume size={15} />}
+                        </button>
+                      )}
+                    </div>
+                  );
+                })
+              )}
             </div>
           </div>
         </div>
       )}
 
-      {/* TAB 3: SCHECTER Signature 7-String Guitars */}
-      {tab === 'gear' && (
+      {/* TAB 3: SCHECTER Signature 7-String Guitars (Authoritative Single Source) */}
+      {normalizedTab === 'gear' && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {GUITAR_SPECS.map((g) => (
             <article key={g.id} className="ornate-card flex flex-col justify-between overflow-hidden p-6">
@@ -436,20 +546,17 @@ export const MusicPage: React.FC = () => {
                 </h3>
 
                 <div className="guitar-photo-stage my-4 p-3">
-                  <img
+                  <SafeImage
                     src={g.img}
+                    fallbackSrc={g.fallbackImg}
                     onLoad={(e) => {
                       const el = e.currentTarget;
                       if (el.naturalHeight > el.naturalWidth * 1.15) {
                         el.classList.add('is-vertical-guitar');
                       }
                     }}
-                    onError={(e) => {
-                      e.currentTarget.src = g.fallbackImg;
-                    }}
                     alt={g.model}
                     className="max-h-full max-w-full object-contain"
-                    loading="lazy"
                   />
                 </div>
 

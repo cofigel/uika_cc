@@ -1,8 +1,9 @@
 export interface UiMessages {
   nav: {
     home: string;
-    chronicle: string;
+    profile: string;
     music: string;
+    chronicle: string;
     gallery: string;
     goods: string;
     game: string;
@@ -27,12 +28,18 @@ export interface UiMessages {
     details: string;
     close: string;
     officialLink: string;
+    copyLink: string;
+    copied: string;
     emptyTitle: string;
     emptyHint: string;
     itemsUnit: string;
     serverLabel: string;
     errorFallbackDesc: string;
     retryLoad: string;
+  };
+  footer: {
+    disclaimer: string;
+    statsSummary: string;
   };
   home: {
     hallsTitle: string;
@@ -44,7 +51,41 @@ export interface UiMessages {
       badge: string;
       title: string;
       desc: string;
+      subLinks: { label: string; to: string }[];
     }[];
+    portal: {
+      heroKicker: string;
+      heroGoodsCta: string;
+      heroProfileCta: string;
+      heroSearchPlaceholder: string;
+      goodsRoman: string;
+      goodsTitleEn: string;
+      goodsTitleLocal: string;
+      goodsViewAll: string;
+      goodsShareBtn: string;
+      goodsCatLatest: string;
+      goodsCatAcrylic: string;
+      goodsCatFigure: string;
+      goodsCatDisc: string;
+      postcardsRoman: string;
+      postcardsTitleEn: string;
+      postcardsTitleLocal: string;
+      postcardsViewAll: string;
+      voiceStripLabel: string;
+    };
+    upcoming: {
+      roman: string;
+      titleEn: string;
+      titleLocal: string;
+      viewAll: string;
+      ongoingBadge: string;
+      upcomingBadge: string;
+      kindLive: string;
+      kindRelease: string;
+      kindCollab: string;
+      kindAnime: string;
+      empty: string;
+    };
     stats: {
       tracks: string;
       voices: string;
@@ -65,9 +106,11 @@ export interface UiMessages {
       themeColor: string;
     };
     hero: {
+      displayName: string;
       unmaskCta: string;
       donMaskCta: string;
       playMotifBgm: string;
+      profileCta: string;
       chronicleCta: string;
       portraitModes: {
         persona: string;
@@ -100,36 +143,56 @@ export interface UiMessages {
       pairVoiceLines: string;
     };
   };
-  chronicle: {
+  profile: {
     title: string;
     subtitle: string;
-    tabTimeline: string;
+    tabDossier: string;
+    tabBonds: string;
     tabAnime: string;
-    tabCollabs: string;
-    allEras: string;
-    viewEraGoods: string;
-    exploreDiscography: string;
+    dualStageTab: string;
+    dualDailyTab: string;
+    loreRoman: string;
+    loreTitle: string;
+    loreSub: string;
+    sumimiRoman: string;
+    sumimiTitle: string;
+    sumimiSub: string;
+    sumimiTracksTitle: string;
+    sumimiDiscLink: string;
+    animeFilterAll: string;
+    animeFilterFocus: string;
+    animeFilterTv: string;
+    animeFilterMovie: string;
     uikaCoreFocus: string;
     gameStoriesHint: string;
     openScriptReader: string;
-    collabs: {
-      catAll: string;
-      catCafeKtv: string;
-      catArcadeCvs: string;
-      catPopup: string;
-      catFigureGear: string;
-      statusAll: string;
+  };
+  chronicle: {
+    title: string;
+    subtitle: string;
+    tabUpcoming: string;
+    tabLives: string;
+    tabTimeline: string;
+    allEras: string;
+    orderNewest: string;
+    orderOldest: string;
+    viewEraGoods: string;
+    exploreDiscography: string;
+    upcomingIntro: string;
+    upcomingOngoingSection: string;
+    upcomingFutureSection: string;
+    lives: {
+      kindAll: string;
+      kindSolo: string;
+      kindTour: string;
+      kindJoint: string;
+      kindGuest: string;
       statusUpcoming: string;
       statusOngoing: string;
-      statusArchived: string;
-      regionAll: string;
-      regionJp: string;
-      regionCn: string;
-      regionGlobal: string;
-      highlightLabel: string;
-      relatedArchive: string;
-      officialSource: string;
-      introBanner: string;
+      statusPast: string;
+      relatedDisc: string;
+      relatedGoods: string;
+      officialInfo: string;
     };
   };
   music: {
@@ -143,7 +206,6 @@ export interface UiMessages {
     trackAll: string;
     trackOriginal: string;
     trackCover: string;
-    chartsQuizCta: string;
     searchPlaceholder: string;
     chorusClip: string;
     playTrack: string;
@@ -152,6 +214,9 @@ export interface UiMessages {
     arrangementLabel: string;
     lyricsShort: string;
     musicShort: string;
+    motifFilterHint: string;
+    motifFiltering: string;
+    clearMotif: string;
   };
   gallery: {
     title: string;
@@ -193,6 +258,8 @@ export interface UiMessages {
   goods: {
     title: string;
     desc: string;
+    tabCatalog: string;
+    tabCollabs: string;
     searchPlaceholder: string;
     sortNewest: string;
     sortOldest: string;
@@ -209,6 +276,31 @@ export interface UiMessages {
     importJson: string;
     showing: string;
     localCacheNote: string;
+    detail: {
+      price: string;
+      types: string;
+      size: string;
+      release: string;
+    };
+    collabs: {
+      catAll: string;
+      catCafeKtv: string;
+      catArcadeCvs: string;
+      catPopup: string;
+      catFigureGear: string;
+      statusAll: string;
+      statusUpcoming: string;
+      statusOngoing: string;
+      statusArchived: string;
+      regionAll: string;
+      regionJp: string;
+      regionCn: string;
+      regionGlobal: string;
+      highlightLabel: string;
+      relatedArchive: string;
+      officialSource: string;
+      introBanner: string;
+    };
   };
   wishlistModal: {
     title: string;
@@ -241,9 +333,7 @@ export interface UiMessages {
     subtitle: string;
     tabCards: string;
     tabStories: string;
-    tabCharts: string;
     tabEvents: string;
-    tabDeck: string;
     cards: {
       subMember: string;
       subSupport: string;
@@ -309,31 +399,6 @@ export interface UiMessages {
       loginBonusTitle: string;
       exchangeTitle: string;
       exchangeableItems: string;
-    };
-    chartsQuiz: {
-      subCharts: string;
-      subQuiz: string;
-      sortExLevel: string;
-      sortExNotes: string;
-      sortSongId: string;
-      filterSongPlaceholder: string;
-      colTrack: string;
-      colPreview: string;
-      quizTitle: string;
-      quizDesc: string;
-      stopClip: string;
-      playClip: string;
-      correct: string;
-      answerPrefix: string;
-      nextSong: string;
-    };
-    deck: {
-      step1Title: string;
-      useMaxStats: string;
-      step2Title: string;
-      step3Title: string;
-      totalPowerTitle: string;
-      live2dRegistryTitle: string;
     };
   };
 }

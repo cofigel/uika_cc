@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="nightBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07050a" />
+      <stop offset="60%" stop-color="#140d21" />
+      <stop offset="100%" stop-color="#1d112a" />
+    </linearGradient>
+    <linearGradient id="dayBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f0" />
+      <stop offset="100%" stop-color="#ece5d4" />
+    </linearGradient>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8c692e" />
+      <stop offset="50%" stop-color="#f3dc99" />
+      <stop offset="100%" stop-color="#b57f2a" />
+    </linearGradient>
+    <radialGradient id="nightGlow" cx="28%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#d4af6a" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#07050a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="dayGlow" cx="76%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#365a96" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#f7f4ec" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Split Background: Doloris Night (Left) & Uika Daylight (Right) -->
+  <rect width="1200" height="630" fill="url(#nightBg)" />
+  <polygon points="640,0 1200,0 1200,630 560,630" fill="url(#dayBg)" />
+  <rect width="1200" height="630" fill="url(#nightGlow)" />
+  <rect width="1200" height="630" fill="url(#dayGlow)" />
+
+  <!-- Outer & Inner Gothic Gold Frame -->
+  <rect x="24" y="24" width="1152" height="582" fill="none" stroke="url(#goldLine)" stroke-width="2" opacity="0.85" />
+  <rect x="34" y="34" width="1132" height="562" fill="none" stroke="url(#goldLine)" stroke-width="0.9" opacity="0.45" />
+
+  <!-- Diagonal Gold Seam -->
+  <line x1="640" y1="24" x2="560" y2="606" stroke="url(#goldLine)" stroke-width="2" opacity="0.8" />
+
+  <!-- Left Side: DOLORIS Night Emblem & Copy -->
+  <g transform="translate(150, 175)">
+    <circle cx="0" cy="0" r="68" fill="#0d0816" stroke="#d4af6a" stroke-width="2" />
+    <circle cx="0" cy="0" r="58" fill="none" stroke="#d4af6a" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 4" />
+    <path d="M 4,-32 C -14,-30 -28,-14 -26,4 C -24,22 -9,34 8,33 C 17,32 24,29 29,23 C 23,26 17,28 10,27 C -7,25 -19,11 -17,-6 C -16,-18 -8,-27 4,-32 Z" fill="#d4af6a" />
+    <path d="M 10,-28 L 13,-9 L 30,-6 L 13,-3 L 10,16 L 7,-3 L -10,-6 L 7,-9 Z" fill="#f5df9e" />
+  </g>
+  <text x="82" y="302" font-family="Georgia, serif" font-size="15" letter-spacing="5" fill="#d4af6a" opacity="0.9">AVE MUJICA // GT. &amp; VO.</text>
+  <text x="82" y="366" font-family="Georgia, serif" font-size="62" font-weight="700" letter-spacing="6" fill="#f5df9e">DOLORIS</text>
+  <text x="82" y="410" font-family="Georgia, serif" font-size="22" letter-spacing="3" fill="#e5d6b8">「我、悲しみを恐れるなかれ。」</text>
+  <text x="82" y="458" font-family="Georgia, serif" font-size="16" letter-spacing="1.5" fill="#b7a8c9">Masquerade of Sorrow · 7-String &amp; Lyricist</text>
+
+  <!-- Right Side: MISUMI UIKA Daylight Emblem & Copy -->
+  <g transform="translate(1050, 175)">
+    <circle cx="0" cy="0" r="68" fill="#fffdf8" stroke="#b57f2a" stroke-width="2" />
+    <circle cx="0" cy="0" r="58" fill="none" stroke="#b57f2a" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 4" />
+    <path d="M 0,-36 L 4,-6 L 34,-2 L 4,2 L 0,32 L -4,2 L -34,-2 L -4,-6 Z" fill="#b57f2a" />
+    <path d="M 0,-22 L 3,-5 L 20,-2 L 3,1 L 0,18 L -3,1 L -20,-2 L -3,-5 Z" transform="rotate(45 0 -2)" fill="#365a96" opacity="0.65" />
+    <circle cx="0" cy="-2" r="5" fill="#fffdf8" stroke="#b57f2a" stroke-width="1.5" />
+  </g>
+  <text x="1118" y="302" text-anchor="end" font-family="Georgia, serif" font-size="15" letter-spacing="5" fill="#365a96">SUMIMI // STARGAZER</text>
+  <text x="1118" y="366" text-anchor="end" font-family="Georgia, serif" font-size="56" font-weight="700" letter-spacing="4" fill="#1e293b">MISUMI UIKA</text>
+  <text x="1118" y="410" text-anchor="end" font-family="Georgia, serif" font-size="22" letter-spacing="3" fill="#8b6423">「詩って伝わる気がするよね」</text>
+  <text x="1118" y="458" text-anchor="end" font-family="Georgia, serif" font-size="16" letter-spacing="1.5" fill="#475569">三角初華 · Character Chronicle Archive</text>
+
+  <!-- Center Bottom Brand Pill -->
+  <rect x="440" y="518" width="320" height="50" rx="2" fill="#0d0915" stroke="url(#goldLine)" stroke-width="1.5" />
+  <text x="600" y="550" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" letter-spacing="8" fill="#f3dc99">UIKA.CC</text>
+</svg>

@@ -7,10 +7,11 @@ import { GothicSelect } from '../shared/GothicSelect';
 
 const PREFETCH_ROUTES: Record<string, () => Promise<unknown>> = {
   '/': () => import('../../pages/HomePage'),
-  '/chronicle': () => import('../../pages/ChroniclePage'),
-  '/music': () => import('../../pages/MusicPage'),
-  '/gallery': () => import('../../pages/GalleryPage'),
+  '/profile': () => import('../../pages/ProfilePage'),
   '/goods': () => import('../../pages/GoodsPage'),
+  '/music': () => import('../../pages/MusicPage'),
+  '/chronicle': () => import('../../pages/ChroniclePage'),
+  '/gallery': () => import('../../pages/GalleryPage'),
   '/game': () => import('../../pages/GamePage'),
 };
 
@@ -39,11 +40,11 @@ export const Header: React.FC = () => {
   }, []);
 
   const navItems = [
-    { to: '/', label: t.nav.home, end: true },
-    { to: '/chronicle', label: t.nav.chronicle },
-    { to: '/music', label: t.nav.music },
-    { to: '/gallery', label: t.nav.gallery },
+    { to: '/profile', label: t.nav.profile },
     { to: '/goods', label: t.nav.goods },
+    { to: '/music', label: t.nav.music },
+    { to: '/chronicle', label: t.nav.chronicle },
+    { to: '/gallery', label: t.nav.gallery },
     { to: '/game', label: t.nav.game },
   ];
 
@@ -79,7 +80,6 @@ export const Header: React.FC = () => {
             <NavLink
               key={item.to}
               to={item.to}
-              end={item.end}
               onMouseEnter={() => prefetchRoute(item.to)}
               onFocus={() => prefetchRoute(item.to)}
               className={({ isActive }) =>
@@ -174,7 +174,6 @@ export const Header: React.FC = () => {
               <NavLink
                 key={item.to}
                 to={item.to}
-                end={item.end}
                 onClick={() => setMobileOpen(false)}
                 className="px-3 py-2 text-center text-xs font-medium tracking-wider"
                 style={({ isActive }) => ({

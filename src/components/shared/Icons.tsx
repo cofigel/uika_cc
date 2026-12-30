@@ -166,6 +166,20 @@ export const IconCheck: React.FC<IconProps> = ({ size, className }) => (
   </svg>
 );
 
+export const IconLink: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...base(size, className)}>
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+  </svg>
+);
+
+export const IconUser: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...base(size, className)}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+  </svg>
+);
+
 export const IconCrest: React.FC<IconProps & { persona?: 'doloris' | 'uika' }> = ({
   size = 28,
   className,

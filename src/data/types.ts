@@ -64,4 +64,6 @@ export interface GoodsItem {
   officialUrl: string;
   imageUrl: string;
   desc: string;
+  /** Optional 5-language search keywords (CN/TW/JA/EN/KO) for instant cross-locale lookup */
+  searchAliases?: string;
 }

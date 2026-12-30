@@ -1,317 +1,382 @@
-import React, { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { formatMessage } from '../i18n/messages';
 import { pickI18n } from '../data/moenotes';
-import { ANIME_EPISODES, MULTIMEDIA_CHRONICLE } from '../data/extra';
-import {
-  COLLABORATIONS_ARCHIVE,
-  resolveCollabStatus,
-  type CollabCategory,
-  type CollabLifecycle,
-  type CollabRegion,
-} from '../data/collaborations';
+import { MULTIMEDIA_CHRONICLE } from '../data/extra';
+import { LIVES_ARCHIVE, resolveLiveStatus, type LiveKind, type LiveStatus } from '../data/lives';
+import { getUpcomingSchedule, type UpcomingKind } from '../utils/upcoming';
+import { copyDeepLink } from '../utils/deepLink';
 import { PageHeader } from '../components/shared/PageHeader';
-import { SafeImage } from '../components/shared/SafeImage';
-import { IconArrowRight, IconExternal } from '../components/shared/Icons';
+import { IconArrowRight, IconCheck, IconExternal, IconLink } from '../components/shared/Icons';
 
-type ChronicleTab = 'timeline' | 'anime' | 'collabs';
+type ChronicleTab = 'upcoming' | 'lives' | 'timeline';
 
 export const ChroniclePage: React.FC = () => {
   const { lang, t } = useApp();
   const c = t.chronicle;
-  const col = c.collabs;
   const [searchParams, setSearchParams] = useSearchParams();
-  const rawTab = searchParams.get('tab') as ChronicleTab | null;
-  const [tab, setTab] = useState<ChronicleTab>(
-    rawTab && ['timeline', 'anime', 'collabs'].includes(rawTab) ? rawTab : 'timeline'
-  );
+
+  const rawTab = searchParams.get('tab');
+  const focusLiveId = searchParams.get('live');
+
+  const upcomingList = useMemo(() => getUpcomingSchedule(), []);
+  const defaultTab: ChronicleTab = focusLiveId ? 'lives' : upcomingList.length > 0 ? 'upcoming' : 'lives';
+  const tab: ChronicleTab =
+    rawTab && ['upcoming', 'lives', 'timeline'].includes(rawTab) ? (rawTab as ChronicleTab) : defaultTab;
+
+  const [liveKind, setLiveKind] = useState<'all' | LiveKind>('all');
   const [eraFilter, setEraFilter] = useState<string>('all');
-  const [collabCat, setCollabCat] = useState<'all' | CollabCategory>('all');
-  const [collabStatus, setCollabStatus] = useState<'all' | CollabLifecycle>('all');
-  const [collabRegion, setCollabRegion] = useState<'all' | CollabRegion>('all');
+  const [timelineOrder, setTimelineOrder] = useState<'newest' | 'oldest'>('newest');
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const switchTab = (next: ChronicleTab) => {
-    setTab(next);
-    setSearchParams(next === 'timeline' ? {} : { tab: next });
+    setSearchParams(next === defaultTab ? {} : { tab: next });
   };
 
-  const filteredTimeline =
-    eraFilter === 'all' ? MULTIMEDIA_CHRONICLE : MULTIMEDIA_CHRONICLE.filter((m) => m.era === eraFilter);
+  useEffect(() => {
+    if (tab === 'lives' && focusLiveId) {
+      const el = document.getElementById(`live-${focusLiveId}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [tab, focusLiveId]);
 
-  const collabsWithStatus = useMemo(
-    () => COLLABORATIONS_ARCHIVE.map((item) => ({ item, status: resolveCollabStatus(item) })),
-    []
-  );
-
-  const statusCounts = useMemo(
-    () => ({
-      upcoming: collabsWithStatus.filter((x) => x.status === 'upcoming').length,
-      ongoing: collabsWithStatus.filter((x) => x.status === 'ongoing').length,
-      archived: collabsWithStatus.filter((x) => x.status === 'archived').length,
-    }),
-    [collabsWithStatus]
-  );
-
-  const filteredCollabs = useMemo(
-    () =>
-      collabsWithStatus.filter(({ item, status }) => {
-        if (collabCat !== 'all' && item.category !== collabCat) return false;
-        if (collabStatus !== 'all' && status !== collabStatus) return false;
-        if (collabRegion !== 'all' && item.region !== collabRegion) return false;
-        return true;
-      }),
-    [collabsWithStatus, collabCat, collabStatus, collabRegion]
-  );
-
-  const categoryLabels: Record<CollabCategory, string> = {
-    cafe_ktv: col.catCafeKtv,
-    arcade_cvs: col.catArcadeCvs,
-    popup_exhibition: col.catPopup,
-    figure_gear: col.catFigureGear,
+  const handleCopy = async (id: string, route: string) => {
+    if (await copyDeepLink(route)) {
+      setCopiedId(id);
+      window.setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 1800);
+    }
   };
 
-  const statusBadgeStyle = (status: CollabLifecycle): { label: string; bg: string; color: string } => {
+  const ongoingUpcoming = useMemo(() => upcomingList.filter((u) => u.status === 'ongoing'), [upcomingList]);
+  const futureUpcoming = useMemo(() => upcomingList.filter((u) => u.status === 'upcoming'), [upcomingList]);
+
+  const filteredLives = useMemo(() => {
+    return LIVES_ARCHIVE.filter((l) => liveKind === 'all' || l.kind === liveKind);
+  }, [liveKind]);
+
+  const filteredTimeline = useMemo(() => {
+    const base = eraFilter === 'all' ? MULTIMEDIA_CHRONICLE : MULTIMEDIA_CHRONICLE.filter((m) => m.era === eraFilter);
+    return timelineOrder === 'newest' ? [...base].reverse() : base;
+  }, [eraFilter, timelineOrder]);
+
+  const upcomingKindLabel = (kind: UpcomingKind): string => {
+    if (kind === 'live') return t.home.upcoming.kindLive;
+    if (kind === 'release') return t.home.upcoming.kindRelease;
+    if (kind === 'collab') return t.home.upcoming.kindCollab;
+    return t.home.upcoming.kindAnime;
+  };
+
+  const liveKindLabel = (kind: LiveKind): string => {
+    if (kind === 'solo') return c.lives.kindSolo;
+    if (kind === 'tour') return c.lives.kindTour;
+    if (kind === 'joint') return c.lives.kindJoint;
+    return c.lives.kindGuest;
+  };
+
+  const liveStatusBadge = (status: LiveStatus) => {
     if (status === 'upcoming') {
-      return { label: col.statusUpcoming, bg: 'var(--uika-status-warn-bg)', color: 'var(--uika-status-warn-text)' };
+      return { label: c.lives.statusUpcoming, bg: 'var(--uika-status-warn-bg)', color: 'var(--uika-status-warn-text)' };
     }
     if (status === 'ongoing') {
-      return { label: col.statusOngoing, bg: 'var(--uika-status-ok-bg)', color: 'var(--uika-status-ok-text)' };
+      return { label: c.lives.statusOngoing, bg: 'var(--uika-status-ok-bg)', color: 'var(--uika-status-ok-text)' };
     }
-    return { label: col.statusArchived, bg: 'var(--uika-status-info-bg)', color: 'var(--uika-status-info-text)' };
+    return { label: c.lives.statusPast, bg: 'var(--uika-status-info-bg)', color: 'var(--uika-status-info-text)' };
   };
 
-  const regionLabel = (region: CollabRegion): string => {
-    if (region === 'JP') return col.regionJp;
-    if (region === 'CN') return col.regionCn;
-    return col.regionGlobal;
-  };
+  // Legacy query-param redirects placed after all hooks so React hook order stays invariant
+  if (rawTab === 'anime') {
+    const ep = searchParams.get('ep');
+    return <Navigate to={ep ? `/profile?tab=anime&ep=${encodeURIComponent(ep)}` : '/profile?tab=anime'} replace />;
+  }
+  if (rawTab === 'collabs') {
+    const item = searchParams.get('item');
+    return <Navigate to={item ? `/goods?tab=collabs&item=${encodeURIComponent(item)}` : '/goods?tab=collabs'} replace />;
+  }
 
   return (
-    <div className="space-y-6">
+    <div className="uika-fade-in space-y-6">
       <PageHeader
-        roman="HALL I // MULTIMEDIA CHRONICLE & ANIME ARC"
+        roman="HALL III // UPCOMING SCHEDULE, LIVE STAGES & TIMELINE"
         enTitle="CHRONICLE"
         title={c.title}
         subtitle={c.subtitle}
         tabs={[
-          {
-            id: 'timeline',
-            label: formatMessage(c.tabTimeline, { count: MULTIMEDIA_CHRONICLE.length }),
-          },
-          {
-            id: 'anime',
-            label: formatMessage(c.tabAnime, { count: ANIME_EPISODES.length }),
-          },
-          {
-            id: 'collabs',
-            label: formatMessage(c.tabCollabs, { count: COLLABORATIONS_ARCHIVE.length }),
-          },
+          { id: 'upcoming', label: formatMessage(c.tabUpcoming, { count: upcomingList.length }) },
+          { id: 'lives', label: formatMessage(c.tabLives, { count: LIVES_ARCHIVE.length }) },
+          { id: 'timeline', label: formatMessage(c.tabTimeline, { count: MULTIMEDIA_CHRONICLE.length }) },
         ]}
         activeTab={tab}
         onTabChange={(id) => switchTab(id as ChronicleTab)}
       />
 
-      {tab === 'timeline' && (
-        <div className="flex flex-wrap justify-end gap-1.5">
-          {[
-            ['all', c.allEras],
-            ['2023-2024', '2023–2024'],
-            ['2025', '2025'],
-            ['2026', '2026–2027'],
-          ].map(([id, lbl]) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setEraFilter(id)}
-              className="cursor-pointer border px-3 py-1 text-xs font-semibold transition-colors"
-              style={{
-                borderColor: eraFilter === id ? 'var(--uika-accent)' : 'var(--uika-border)',
-                backgroundColor: eraFilter === id ? 'var(--uika-accent-soft)' : 'transparent',
-                color: eraFilter === id ? 'var(--uika-accent-strong)' : 'var(--uika-text-muted)',
-              }}
-            >
-              {lbl}
-            </button>
-          ))}
-        </div>
-      )}
+      {/* TAB 1: Auto-Aggregated Ongoing & Upcoming Schedule */}
+      {tab === 'upcoming' && (
+        <div className="space-y-6">
+          <div className="ornate-card p-4 text-xs leading-relaxed sm:p-5" style={{ color: 'var(--uika-text-soft)' }}>
+            {c.upcomingIntro}
+          </div>
 
-      {/* TAB 1: Unified Multimedia & Real-World Live Chronicle (Vertical Spine) */}
-      {tab === 'timeline' && (
-        <div className="relative space-y-5 pl-6 sm:pl-9">
-          <div
-            className="pointer-events-none absolute bottom-4 left-2 top-4 w-px sm:left-3"
-            style={{ background: 'linear-gradient(180deg, transparent, var(--uika-accent), var(--uika-border), transparent)' }}
-            aria-hidden="true"
-          />
-          {filteredTimeline.map((item, idx) => (
-            <div key={item.id} className="relative">
-              <span
-                className="pointer-events-none absolute -left-[21px] top-6 h-2.5 w-2.5 rotate-45 border sm:-left-[29px]"
-                style={{
-                  borderColor: 'var(--uika-accent-strong)',
-                  backgroundColor: 'var(--uika-accent)',
-                  boxShadow: '0 0 10px var(--uika-gold-glow)',
-                }}
-                aria-hidden="true"
-              />
-              <article className="ornate-card p-5 sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      className="uika-font-en border px-2.5 py-0.5 text-[10.5px] font-bold tracking-[0.16em]"
-                      style={{
-                        borderColor: 'var(--uika-border)',
-                        backgroundColor: 'var(--uika-accent-soft)',
-                        color: 'var(--uika-accent-strong)',
-                      }}
-                    >
-                      CHAPTER {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span className="font-mono text-xs font-semibold" style={{ color: 'var(--uika-text)' }}>
-                      {item.date}
-                    </span>
-                  </div>
-                  <span className="text-xs font-medium" style={{ color: 'var(--uika-text-muted)' }}>
-                    {pickI18n(item.venueOrMedia, lang)}
-                  </span>
-                </div>
-
-                <h3 className="mt-2.5 text-base font-bold sm:text-lg" style={{ color: 'var(--uika-text)' }}>
-                  {pickI18n(item.title, lang)}
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed sm:text-sm" style={{ color: 'var(--uika-text-soft)' }}>
-                  {pickI18n(item.desc, lang)}
-                </p>
-
-                <div className="mt-4 flex flex-wrap items-center gap-4 border-t pt-3 text-xs" style={{ borderColor: 'var(--uika-border-subtle)' }}>
-                  <Link
-                    to={`/goods?era=${encodeURIComponent(item.goodsEra)}`}
-                    className="inline-flex items-center gap-1 font-semibold hover:underline"
-                    style={{ color: 'var(--uika-accent-strong)' }}
-                  >
-                    {c.viewEraGoods}
-                    <IconArrowRight size={12} />
-                  </Link>
-                  <Link
-                    to="/music"
-                    className="inline-flex items-center gap-1 font-semibold hover:underline"
-                    style={{ color: 'var(--uika-text-soft)' }}
-                  >
-                    {c.exploreDiscography}
-                    <IconArrowRight size={12} />
-                  </Link>
-                </div>
-              </article>
+          {upcomingList.length === 0 ? (
+            <div className="ornate-card py-12 text-center text-sm" style={{ color: 'var(--uika-text-muted)' }}>
+              {t.home.upcoming.empty}
             </div>
-          ))}
+          ) : (
+            <>
+              {[
+                { key: 'ongoing', heading: c.upcomingOngoingSection, items: ongoingUpcoming },
+                { key: 'upcoming', heading: c.upcomingFutureSection, items: futureUpcoming },
+              ]
+                .filter((grp) => grp.items.length > 0)
+                .map((grp) => (
+                  <section key={grp.key} className="space-y-3">
+                    <h2
+                      className="uika-font-en border-b pb-2 text-xs font-bold tracking-[0.2em] uppercase"
+                      style={{ color: 'var(--uika-accent)', borderColor: 'var(--uika-border)' }}
+                    >
+                      {grp.heading} ({grp.items.length})
+                    </h2>
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                      {grp.items.map((item) => {
+                        const isOngoing = item.status === 'ongoing';
+                        return (
+                          <article
+                            key={item.id}
+                            className="ornate-card flex flex-col justify-between p-5"
+                            style={{ borderColor: isOngoing ? 'var(--uika-accent)' : undefined }}
+                          >
+                            <div>
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div className="flex items-center gap-1.5">
+                                  <span
+                                    className="px-2 py-0.5 text-[10.5px] font-bold tracking-wider"
+                                    style={{
+                                      backgroundColor: isOngoing ? 'var(--uika-status-ok-bg)' : 'var(--uika-status-warn-bg)',
+                                      color: isOngoing ? 'var(--uika-status-ok-text)' : 'var(--uika-status-warn-text)',
+                                    }}
+                                  >
+                                    {isOngoing ? t.home.upcoming.ongoingBadge : t.home.upcoming.upcomingBadge}
+                                  </span>
+                                  <span
+                                    className="border px-2 py-0.5 text-[10.5px] font-semibold"
+                                    style={{
+                                      borderColor: 'var(--uika-border-subtle)',
+                                      backgroundColor: 'var(--uika-bg-subtle)',
+                                      color: 'var(--uika-accent)',
+                                    }}
+                                  >
+                                    {upcomingKindLabel(item.kind)} · {item.badge}
+                                  </span>
+                                </div>
+                                <span className="font-mono text-xs font-semibold tabular-nums" style={{ color: 'var(--uika-accent-strong)' }}>
+                                  {item.dateDisplay}
+                                </span>
+                              </div>
+                              <h3 className="mt-2.5 text-base font-bold leading-snug" style={{ color: 'var(--uika-text)' }}>
+                                {pickI18n(item.title, lang)}
+                              </h3>
+                              <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--uika-text-soft)' }}>
+                                {pickI18n(item.subtitle, lang)}
+                              </p>
+                            </div>
+
+                            <div
+                              className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-3 text-xs"
+                              style={{ borderColor: 'var(--uika-border-subtle)' }}
+                            >
+                              <Link
+                                to={item.to}
+                                className="inline-flex items-center gap-1 font-semibold hover:underline"
+                                style={{ color: 'var(--uika-accent-strong)' }}
+                              >
+                                {t.common.details}
+                                <IconArrowRight size={12} />
+                              </Link>
+                              {item.officialUrl && (
+                                <a
+                                  href={item.officialUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 font-semibold hover:underline"
+                                  style={{ color: 'var(--uika-accent)' }}
+                                >
+                                  {t.common.officialLink}
+                                  <IconExternal size={12} />
+                                </a>
+                              )}
+                            </div>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  </section>
+                ))}
+            </>
+          )}
         </div>
       )}
 
-      {/* TAB 2: TV Anime (MyGO -> Ave Mujica Ep.1-13) & Theatrical Film Character Arc */}
-      {tab === 'anime' && (
+      {/* TAB 2: Structured Per-Concert Live Archive (0th–8th LIVE, Tours, Joint, Guest) */}
+      {tab === 'lives' && (
         <div className="space-y-5">
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {ANIME_EPISODES.map((ep) => (
-              <article
-                key={ep.id}
-                className={`ornate-card flex flex-col justify-between p-5 sm:p-6 ${ep.work === 'movie' ? 'md:col-span-2' : ''}`}
-                style={{ borderColor: ep.uikaFocus ? 'var(--uika-accent)' : undefined }}
+          <div className="flex flex-wrap gap-1.5">
+            {(
+              [
+                ['all', `${c.lives.kindAll} (${LIVES_ARCHIVE.length})`],
+                ['solo', c.lives.kindSolo],
+                ['tour', c.lives.kindTour],
+                ['joint', c.lives.kindJoint],
+                ['guest', c.lives.kindGuest],
+              ] as ['all' | LiveKind, string][]
+            ).map(([k, lbl]) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => setLiveKind(k)}
+                className="cursor-pointer border px-3 py-1.5 text-xs font-semibold transition-colors"
+                style={{
+                  borderColor: liveKind === k ? 'var(--uika-accent)' : 'var(--uika-border)',
+                  backgroundColor: liveKind === k ? 'var(--uika-accent)' : 'transparent',
+                  color: liveKind === k ? '#07050a' : 'var(--uika-text-soft)',
+                }}
               >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className="uika-font-en px-2.5 py-0.5 text-[11px] font-bold tracking-[0.14em]"
-                        style={{
-                          backgroundColor: ep.work === 'movie' ? 'var(--uika-accent)' : 'var(--uika-accent-soft)',
-                          color: ep.work === 'movie' ? '#07050a' : 'var(--uika-accent-strong)',
-                        }}
-                      >
-                        {ep.epCode}
-                      </span>
-                      <span
-                        className="text-base font-bold italic"
-                        style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '18px', color: 'var(--uika-text)' }}
-                      >
-                        {ep.latinTitle}
-                      </span>
-                    </div>
-                    {ep.uikaFocus && (
-                      <span
-                        className="border px-2.5 py-0.5 text-[10px] font-semibold tracking-wider"
-                        style={{ borderColor: 'var(--uika-accent)', color: 'var(--uika-accent-strong)' }}
-                      >
-                        {c.uikaCoreFocus}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="mt-1.5 text-xs font-semibold" style={{ color: 'var(--uika-accent)' }}>
-                    {pickI18n(ep.meaning, lang)}
-                  </div>
-
-                  <p className="mt-2.5 text-xs leading-relaxed sm:text-sm" style={{ color: 'var(--uika-text-soft)' }}>
-                    {pickI18n(ep.summary, lang)}
-                  </p>
-                </div>
-
-                <blockquote
-                  className="mt-4 border-l-2 pl-3 text-xs italic"
-                  style={{ borderColor: 'var(--uika-accent)', color: 'var(--uika-text-muted)' }}
-                >
-                  {pickI18n(ep.keyMoment, lang)}
-                </blockquote>
-              </article>
+                {lbl}
+              </button>
             ))}
           </div>
 
-          <div className="uika-surface flex flex-wrap items-center justify-between gap-3 p-4 text-xs">
-            <span style={{ color: 'var(--uika-text-muted)' }}>
-              {c.gameStoriesHint}
-            </span>
-            <Link
-              to="/game?section=stories"
-              className="inline-flex items-center gap-1 font-semibold"
-              style={{ color: 'var(--uika-accent-strong)' }}
-            >
-              {c.openScriptReader}
-              <IconArrowRight size={12} />
-            </Link>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {filteredLives.map((live) => {
+              const status = resolveLiveStatus(live);
+              const badge = liveStatusBadge(status);
+              const highlighted = focusLiveId === live.id;
+              const deepRoute = `/chronicle?tab=lives&live=${encodeURIComponent(live.id)}`;
+
+              return (
+                <article
+                  key={live.id}
+                  id={`live-${live.id}`}
+                  className="ornate-card flex flex-col justify-between p-5 sm:p-6"
+                  style={{
+                    borderColor: highlighted || status !== 'past' ? 'var(--uika-accent)' : undefined,
+                    boxShadow: highlighted ? '0 0 0 2px var(--uika-accent)' : undefined,
+                  }}
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className="uika-font-en px-2 py-0.5 text-[10.5px] font-bold tracking-[0.14em]"
+                          style={{ backgroundColor: 'var(--uika-accent-soft)', color: 'var(--uika-accent-strong)' }}
+                        >
+                          {live.code}
+                        </span>
+                        <span
+                          className="px-2 py-0.5 text-[10.5px] font-bold"
+                          style={{ backgroundColor: badge.bg, color: badge.color }}
+                        >
+                          {badge.label}
+                        </span>
+                        <span
+                          className="border px-1.5 py-0.5 text-[10px]"
+                          style={{ borderColor: 'var(--uika-border-subtle)', color: 'var(--uika-text-muted)' }}
+                        >
+                          {liveKindLabel(live.kind)}
+                        </span>
+                      </div>
+                      <span className="font-mono text-xs font-semibold tabular-nums" style={{ color: 'var(--uika-accent-strong)' }}>
+                        {live.dateDisplay}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-2.5 text-base font-bold leading-snug" style={{ color: 'var(--uika-text)' }}>
+                      {pickI18n(live.title, lang)}
+                    </h3>
+                    <div className="mt-1 text-xs" style={{ color: 'var(--uika-accent)' }}>
+                      {pickI18n(live.venue, lang)} · <span style={{ color: 'var(--uika-text-muted)' }}>{pickI18n(live.city, lang)}</span>
+                    </div>
+                    <p className="mt-2.5 text-xs leading-relaxed sm:text-sm" style={{ color: 'var(--uika-text-soft)' }}>
+                      {pickI18n(live.highlights, lang)}
+                    </p>
+                  </div>
+
+                  <div
+                    className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs"
+                    style={{ borderColor: 'var(--uika-border-subtle)' }}
+                  >
+                    <div className="flex flex-wrap items-center gap-3">
+                      {live.relatedDiscId && (
+                        <Link
+                          to={`/music?tab=discography&disc=${encodeURIComponent(live.relatedDiscId)}`}
+                          className="inline-flex items-center gap-1 font-semibold hover:underline"
+                          style={{ color: 'var(--uika-accent-strong)' }}
+                        >
+                          {c.lives.relatedDisc}
+                          <IconArrowRight size={11} />
+                        </Link>
+                      )}
+                      {live.relatedGoodsQuery && (
+                        <Link
+                          to={`/goods?q=${encodeURIComponent(live.relatedGoodsQuery)}`}
+                          className="inline-flex items-center gap-1 font-semibold hover:underline"
+                          style={{ color: 'var(--uika-text-soft)' }}
+                        >
+                          {c.lives.relatedGoods}
+                          <IconArrowRight size={11} />
+                        </Link>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(live.id, deepRoute)}
+                        className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium hover:underline"
+                        style={{ color: 'var(--uika-text-muted)' }}
+                      >
+                        {copiedId === live.id ? <IconCheck size={12} /> : <IconLink size={12} />}
+                        {copiedId === live.id ? t.common.copied : t.common.copyLink}
+                      </button>
+                      <a
+                        href={live.officialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-semibold hover:underline"
+                        style={{ color: 'var(--uika-accent)' }}
+                      >
+                        {c.lives.officialInfo}
+                        <IconExternal size={12} />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       )}
 
-      {/* TAB 3: Dedicated Official Collaborations & Tie-Ins Column (Past / Present / Future) */}
-      {tab === 'collabs' && (
+      {/* TAB 3: 2023–2027 Multimedia Chronological Timeline */}
+      {tab === 'timeline' && (
         <div className="space-y-5">
-          {/* Archive Intro & Multi-Axis Filter Panel */}
-          <div className="ornate-card space-y-3.5 p-4 sm:p-5">
-            <p className="text-xs leading-relaxed" style={{ color: 'var(--uika-text-soft)' }}>
-              {col.introBanner}
-            </p>
-
-            {/* Row 1: Category Sub-Columns */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap gap-1.5">
-              {(
-                [
-                  ['all', `${col.catAll} (${COLLABORATIONS_ARCHIVE.length})`],
-                  ['cafe_ktv', col.catCafeKtv],
-                  ['arcade_cvs', col.catArcadeCvs],
-                  ['popup_exhibition', col.catPopup],
-                  ['figure_gear', col.catFigureGear],
-                ] as ['all' | CollabCategory, string][]
-              ).map(([id, lbl]) => (
+              {[
+                ['all', c.allEras],
+                ['2027', '2027'],
+                ['2026', '2026'],
+                ['2025', '2025'],
+                ['2023-2024', '2023–2024'],
+              ].map(([id, lbl]) => (
                 <button
                   key={id}
                   type="button"
-                  onClick={() => setCollabCat(id)}
-                  className="cursor-pointer border px-3 py-1.5 text-xs font-semibold transition-colors"
+                  onClick={() => setEraFilter(id)}
+                  className="cursor-pointer border px-3 py-1 text-xs font-semibold transition-colors"
                   style={{
-                    borderColor: collabCat === id ? 'var(--uika-accent)' : 'var(--uika-border)',
-                    backgroundColor: collabCat === id ? 'var(--uika-accent)' : 'transparent',
-                    color: collabCat === id ? '#07050a' : 'var(--uika-text-soft)',
+                    borderColor: eraFilter === id ? 'var(--uika-accent)' : 'var(--uika-border)',
+                    backgroundColor: eraFilter === id ? 'var(--uika-accent-soft)' : 'transparent',
+                    color: eraFilter === id ? 'var(--uika-accent-strong)' : 'var(--uika-text-muted)',
                   }}
                 >
                   {lbl}
@@ -319,200 +384,101 @@ export const ChroniclePage: React.FC = () => {
               ))}
             </div>
 
-            {/* Row 2: Lifecycle Status & Region Filters */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3" style={{ borderColor: 'var(--uika-border-subtle)' }}>
-              <div className="flex flex-wrap gap-1.5">
-                {(
-                  [
-                    ['all', col.statusAll],
-                    ['upcoming', `${col.statusUpcoming} (${statusCounts.upcoming})`],
-                    ['ongoing', `${col.statusOngoing} (${statusCounts.ongoing})`],
-                    ['archived', `${col.statusArchived} (${statusCounts.archived})`],
-                  ] as ['all' | CollabLifecycle, string][]
-                ).map(([id, lbl]) => (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => setCollabStatus(id)}
-                    className="cursor-pointer border px-2.5 py-1 text-[11px] font-semibold transition-colors tabular-nums"
-                    style={{
-                      borderColor: collabStatus === id ? 'var(--uika-accent)' : 'var(--uika-border-subtle)',
-                      backgroundColor: collabStatus === id ? 'var(--uika-accent-soft)' : 'transparent',
-                      color: collabStatus === id ? 'var(--uika-accent-strong)' : 'var(--uika-text-muted)',
-                    }}
-                  >
-                    {lbl}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap gap-1.5">
-                {(
-                  [
-                    ['all', col.regionAll],
-                    ['JP', col.regionJp],
-                    ['CN', col.regionCn],
-                    ['GLOBAL', col.regionGlobal],
-                  ] as ['all' | CollabRegion, string][]
-                ).map(([id, lbl]) => (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => setCollabRegion(id)}
-                    className="cursor-pointer border px-2.5 py-1 text-[11px] font-semibold transition-colors"
-                    style={{
-                      borderColor: collabRegion === id ? 'var(--uika-accent)' : 'var(--uika-border-subtle)',
-                      backgroundColor: collabRegion === id ? 'var(--uika-accent-soft)' : 'transparent',
-                      color: collabRegion === id ? 'var(--uika-accent-strong)' : 'var(--uika-text-muted)',
-                    }}
-                  >
-                    {lbl}
-                  </button>
-                ))}
-              </div>
+            <div className="flex gap-1.5">
+              {(
+                [
+                  ['newest', c.orderNewest],
+                  ['oldest', c.orderOldest],
+                ] as const
+              ).map(([ord, lbl]) => (
+                <button
+                  key={ord}
+                  type="button"
+                  onClick={() => setTimelineOrder(ord)}
+                  className="cursor-pointer border px-2.5 py-1 text-[11px] font-semibold"
+                  style={{
+                    borderColor: timelineOrder === ord ? 'var(--uika-accent)' : 'var(--uika-border-subtle)',
+                    backgroundColor: timelineOrder === ord ? 'var(--uika-accent-soft)' : 'transparent',
+                    color: timelineOrder === ord ? 'var(--uika-accent-strong)' : 'var(--uika-text-muted)',
+                  }}
+                >
+                  {lbl}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Collaborations Grid */}
-          {filteredCollabs.length === 0 ? (
-            <div className="ornate-card py-12 text-center text-sm" style={{ color: 'var(--uika-text-muted)' }}>
-              <p className="font-semibold" style={{ color: 'var(--uika-text)' }}>
-                {t.common.emptyTitle}
-              </p>
-              <p className="mt-1 text-xs">{t.common.emptyHint}</p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              {filteredCollabs.map(({ item, status }) => {
-                const badge = statusBadgeStyle(status);
-                return (
-                  <article
-                    key={item.id}
-                    className="ornate-card group flex flex-col justify-between overflow-hidden"
-                    style={{ borderColor: status !== 'archived' ? 'var(--uika-accent)' : undefined }}
-                  >
-                    <div>
-                      {item.imageUrl && (
-                        <div
-                          className="relative aspect-[16/9] w-full overflow-hidden border-b"
-                          style={{ borderColor: 'var(--uika-border-subtle)', backgroundColor: 'var(--uika-stage-bg)' }}
-                        >
-                          <SafeImage
-                            src={item.imageUrl}
-                            alt={pickI18n(item.title, lang)}
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                            loading="lazy"
-                          />
-                          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/55 to-transparent" />
-                          <span
-                            className="absolute left-3 top-3 px-2.5 py-0.5 text-[10.5px] font-bold tracking-wider shadow-xs backdrop-blur-xs"
-                            style={{ backgroundColor: badge.bg, color: badge.color }}
-                          >
-                            {badge.label}
-                          </span>
-                          <span className="absolute bottom-2.5 right-3 rounded bg-black/75 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-100 tabular-nums">
-                            {item.periodDisplay}
-                          </span>
-                        </div>
-                      )}
-
-                      <div className="p-5 sm:p-6">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            {!item.imageUrl && (
-                              <span
-                                className="px-2 py-0.5 text-[10.5px] font-bold tracking-wider"
-                                style={{ backgroundColor: badge.bg, color: badge.color }}
-                              >
-                                {badge.label}
-                              </span>
-                            )}
-                            <span
-                              className="border px-2 py-0.5 text-[10.5px] font-semibold"
-                              style={{
-                                borderColor: 'var(--uika-border-subtle)',
-                                backgroundColor: 'var(--uika-bg-subtle)',
-                                color: 'var(--uika-text-soft)',
-                              }}
-                            >
-                              {categoryLabels[item.category]}
-                            </span>
-                            <span
-                              className="px-1.5 py-0.5 text-[10.5px] font-medium"
-                              style={{ color: 'var(--uika-text-muted)' }}
-                            >
-                              {regionLabel(item.region)}
-                            </span>
-                          </div>
-                          {!item.imageUrl && (
-                            <span className="font-mono text-[11px] font-semibold tabular-nums" style={{ color: 'var(--uika-accent-strong)' }}>
-                              {item.periodDisplay}
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="mt-2.5 text-[11px] font-semibold tracking-wider uppercase" style={{ color: 'var(--uika-accent)' }}>
-                          {item.partner}
-                        </div>
-                        <h3 className="mt-1 text-base font-bold leading-snug" style={{ color: 'var(--uika-text)' }}>
-                          {pickI18n(item.title, lang)}
-                        </h3>
-                        <div className="mt-1 text-xs" style={{ color: 'var(--uika-text-muted)' }}>
-                          {pickI18n(item.venue, lang)}
-                        </div>
-
-                        <p className="mt-2.5 text-xs leading-relaxed sm:text-sm" style={{ color: 'var(--uika-text-soft)' }}>
-                          {pickI18n(item.summary, lang)}
-                        </p>
-
-                        <div
-                          className="mt-3 border-l-2 px-3 py-2 text-xs"
+          <div className="relative space-y-5 pl-6 sm:pl-9">
+            <div
+              className="pointer-events-none absolute bottom-4 left-2 top-4 w-px sm:left-3"
+              style={{ background: 'linear-gradient(180deg, transparent, var(--uika-accent), var(--uika-border), transparent)' }}
+              aria-hidden="true"
+            />
+            {filteredTimeline.map((item) => {
+              const chapterIdx = MULTIMEDIA_CHRONICLE.findIndex((m) => m.id === item.id) + 1;
+              return (
+                <div key={item.id} className="relative">
+                  <span
+                    className="pointer-events-none absolute -left-[21px] top-6 h-2.5 w-2.5 rotate-45 border sm:-left-[29px]"
+                    style={{
+                      borderColor: 'var(--uika-accent-strong)',
+                      backgroundColor: 'var(--uika-accent)',
+                      boxShadow: '0 0 10px var(--uika-gold-glow)',
+                    }}
+                    aria-hidden="true"
+                  />
+                  <article className="ornate-card p-5 sm:p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className="uika-font-en border px-2.5 py-0.5 text-[10.5px] font-bold tracking-[0.16em]"
                           style={{
-                            borderColor: 'var(--uika-accent)',
-                            backgroundColor: 'var(--uika-bg-subtle)',
-                            color: 'var(--uika-text)',
+                            borderColor: 'var(--uika-border)',
+                            backgroundColor: 'var(--uika-accent-soft)',
+                            color: 'var(--uika-accent-strong)',
                           }}
                         >
-                          <div className="text-[10.5px] font-semibold tracking-wider uppercase" style={{ color: 'var(--uika-accent-strong)' }}>
-                            {col.highlightLabel}
-                          </div>
-                          <div className="mt-0.5 leading-relaxed">{pickI18n(item.uikaHighlights, lang)}</div>
-                        </div>
+                          CHAPTER {String(chapterIdx).padStart(2, '0')}
+                        </span>
+                        <span className="font-mono text-xs font-semibold" style={{ color: 'var(--uika-text)' }}>
+                          {item.date}
+                        </span>
                       </div>
+                      <span className="text-xs font-medium" style={{ color: 'var(--uika-text-muted)' }}>
+                        {pickI18n(item.venueOrMedia, lang)}
+                      </span>
                     </div>
 
-                    <div
-                      className="mx-5 mb-5 flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs sm:mx-6 sm:mb-6"
-                      style={{ borderColor: 'var(--uika-border-subtle)' }}
-                    >
-                      {item.goodsLink ? (
-                        <Link
-                          to={item.goodsLink}
-                          className="inline-flex items-center gap-1 font-semibold hover:underline"
-                          style={{ color: 'var(--uika-accent-strong)' }}
-                        >
-                          {col.relatedArchive}
-                          <IconArrowRight size={12} />
-                        </Link>
-                      ) : (
-                        <span />
-                      )}
-                      <a
-                        href={item.officialUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                    <h3 className="mt-2.5 text-base font-bold sm:text-lg" style={{ color: 'var(--uika-text)' }}>
+                      {pickI18n(item.title, lang)}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed sm:text-sm" style={{ color: 'var(--uika-text-soft)' }}>
+                      {pickI18n(item.desc, lang)}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap items-center gap-4 border-t pt-3 text-xs" style={{ borderColor: 'var(--uika-border-subtle)' }}>
+                      <Link
+                        to={`/goods?era=${encodeURIComponent(item.goodsEra)}`}
                         className="inline-flex items-center gap-1 font-semibold hover:underline"
-                        style={{ color: 'var(--uika-accent)' }}
+                        style={{ color: 'var(--uika-accent-strong)' }}
                       >
-                        {col.officialSource}
-                        <IconExternal size={12} />
-                      </a>
+                        {c.viewEraGoods}
+                        <IconArrowRight size={12} />
+                      </Link>
+                      <Link
+                        to="/music"
+                        className="inline-flex items-center gap-1 font-semibold hover:underline"
+                        style={{ color: 'var(--uika-text-soft)' }}
+                      >
+                        {c.exploreDiscography}
+                        <IconArrowRight size={12} />
+                      </Link>
                     </div>
                   </article>
-                );
-              })}
-            </div>
-          )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
     </div>

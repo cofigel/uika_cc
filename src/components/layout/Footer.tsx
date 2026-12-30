@@ -1,5 +1,10 @@
 import React from 'react';
-import { usePersona } from '../../context/AppContext';
+import { useApp, usePersona } from '../../context/AppContext';
+import { formatMessage } from '../../i18n/messages';
+import { moenotesMusic, moenotesVoices } from '../../data/moenotes';
+import { COLLABORATIONS_ARCHIVE } from '../../data/collaborations';
+import { LIVES_ARCHIVE } from '../../data/lives';
+import goodsDb from '../../data/goods.json';
 import { GothicDivider } from '../shared/GothicDivider';
 import { IconCrest, IconExternal } from '../shared/Icons';
 
@@ -12,7 +17,9 @@ const OFFICIAL_LINKS = [
 ];
 
 export const Footer: React.FC = () => {
+  const { t } = useApp();
   const { persona } = usePersona();
+
   return (
     <footer
       className="mt-14 border-t py-10 text-center text-xs sm:mt-20 sm:py-12"
@@ -21,12 +28,11 @@ export const Footer: React.FC = () => {
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="mb-2 flex flex-wrap items-center justify-center gap-2" style={{ color: 'var(--uika-accent)' }}>
           <IconCrest size={26} persona={persona} />
-          <span className="uika-font-display text-xs tracking-[0.16em] sm:text-sm sm:tracking-[0.26em]">DOLORIS ⇄ MISUMI UIKA</span>
+          <span className="uika-font-display text-xs tracking-[0.16em] sm:text-sm sm:tracking-[0.26em]">
+            MISUMI UIKA · DOLORIS
+          </span>
         </div>
-        <p
-          className="mb-4 text-xs tracking-[0.14em]"
-          style={{ color: 'var(--uika-text-muted)' }}
-        >
+        <p className="mb-4 text-xs tracking-[0.14em]" style={{ color: 'var(--uika-text-muted)' }}>
           「我、悲しみを恐れるなかれ。」 ／ 「詩って伝わる気がするよね」
         </p>
 
@@ -47,9 +53,17 @@ export const Footer: React.FC = () => {
             </a>
           ))}
         </div>
-        <p style={{ color: 'var(--uika-text-muted)' }}>
-          Fan-made Character Chronicle Archive for Misumi Uika / Doloris · Referenced from BanG Dream! Project / Ave Mujica Official Websites
+
+        <p className="mb-2 text-[11px] tabular-nums" style={{ color: 'var(--uika-text-soft)' }}>
+          {formatMessage(t.footer.statsSummary, {
+            tracks: moenotesMusic.length,
+            voices: moenotesVoices.length,
+            goods: goodsDb.length,
+            collabs: COLLABORATIONS_ARCHIVE.length,
+            lives: LIVES_ARCHIVE.length,
+          })}
         </p>
+        <p style={{ color: 'var(--uika-text-muted)' }}>{t.footer.disclaimer}</p>
       </div>
     </footer>
   );

@@ -2,22 +2,21 @@ import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { formatMessage } from '../i18n/messages';
-import { moenotesCards, moenotesExtras, moenotesMusic } from '../data/moenotes';
+import { moenotesCards, moenotesExtras } from '../data/moenotes';
 import { PageHeader } from '../components/shared/PageHeader';
 import { GameCardsPanel } from '../components/game/GameCardsPanel';
 import { GameStoriesPanel } from '../components/game/GameStoriesPanel';
-import { GameChartsQuizPanel } from '../components/game/GameChartsQuizPanel';
 import { GameEventsPanel } from '../components/game/GameEventsPanel';
-import { GameDeckPanel } from '../components/game/GameDeckPanel';
 
-type GameSection = 'cards' | 'stories' | 'charts' | 'events' | 'deck';
-const VALID_SECTIONS: GameSection[] = ['cards', 'stories', 'charts', 'events', 'deck'];
+type GameSection = 'cards' | 'stories' | 'events';
+const VALID_SECTIONS: GameSection[] = ['cards', 'stories', 'events'];
 
 export const GamePage: React.FC = () => {
   const { t } = useApp();
   const g = t.game;
   const [searchParams, setSearchParams] = useSearchParams();
   const rawSection = searchParams.get('section') as GameSection | null;
+  // Legacy ?section=charts / ?section=deck smoothly fall back to 'cards'
   const section: GameSection = rawSection && VALID_SECTIONS.includes(rawSection) ? rawSection : 'cards';
 
   const selectSection = (next: GameSection) => {
@@ -30,9 +29,9 @@ export const GamePage: React.FC = () => {
     moenotesExtras.otherStories.length;
 
   return (
-    <div className="space-y-6">
+    <div className="uika-fade-in space-y-6">
       <PageHeader
-        roman="HALL V // BANG DREAM! OUR NOTES · IN-GAME ARCHIVE"
+        roman="HALL VI // BANG DREAM! OUR NOTES · IN-GAME ARCHIVE"
         enTitle="OUR NOTES"
         title={g.title}
         subtitle={g.subtitle}
@@ -48,18 +47,10 @@ export const GamePage: React.FC = () => {
             label: formatMessage(g.tabStories, { count: totalStoryEps }),
           },
           {
-            id: 'charts',
-            label: formatMessage(g.tabCharts, { count: moenotesMusic.length }),
-          },
-          {
             id: 'events',
             label: formatMessage(g.tabEvents, {
               count: moenotesExtras.events.length + moenotesExtras.gachas.length,
             }),
-          },
-          {
-            id: 'deck',
-            label: g.tabDeck,
           },
         ]}
         activeTab={section}
@@ -68,9 +59,7 @@ export const GamePage: React.FC = () => {
 
       {section === 'cards' && <GameCardsPanel />}
       {section === 'stories' && <GameStoriesPanel />}
-      {section === 'charts' && <GameChartsQuizPanel />}
       {section === 'events' && <GameEventsPanel />}
-      {section === 'deck' && <GameDeckPanel />}
     </div>
   );
 };

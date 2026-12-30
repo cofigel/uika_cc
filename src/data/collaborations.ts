@@ -24,13 +24,29 @@ export interface CollaborationRecord {
   officialUrl: string;
   /** Verified official campaign key visual or product photo */
   imageUrl?: string;
-  /** Optional goods page link if items are also indexed in Hall IV */
+  /** Optional goods or gear archive link */
   goodsLink?: string;
+  /** Optional goods item IDs or search keywords associated with this collaboration */
+  relatedGoodsIds?: string[];
+  relatedGoodsQuery?: string;
+}
+
+export function getTokyoDateIso(now: Date = new Date()): string {
+  try {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Tokyo',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(now);
+  } catch {
+    return now.toISOString().slice(0, 10);
+  }
 }
 
 export function resolveCollabStatus(item: CollaborationRecord, now: Date = new Date()): CollabLifecycle {
   if (item.statusOverride) return item.statusOverride;
-  const today = now.toISOString().slice(0, 10);
+  const today = getTokyoDateIso(now);
   if (today < item.startDate) return 'upcoming';
   if (item.endDate && today > item.endDate) return 'archived';
   return 'ongoing';
@@ -76,8 +92,8 @@ export const COLLABORATIONS_ARCHIVE: CollaborationRecord[] = [
       en: 'Winter collaboration at Ikebukuro\'s Sunshine Aquarium celebrating the sequel TV anime "BanG Dream! MyGO!!!!! // Ave Mujica".',
       ko: '속편 TV 애니메이션 『BanG Dream! MyGO!!!!! // Ave Mujica』 방영을 기념해 이케부쿠로 선샤인 수족관에서 열리는 대형 콜라보 이벤트.',
     },
-    officialUrl: 'https://collabo-cafe.com/events/collabo/bangdream-mygo-avemujica-sunshine-aquarium-2027/',
-    imageUrl: 'https://collabo-cafe.com/wp-content/uploads/mygo-avemujica-aquarium-2027-eyecatch.jpg',
+    officialUrl: 'https://event.amnibus.com/bangdream-sunshineaquarium/',
+    imageUrl: '/images/collabs/sunshine-aquarium-2027.jpg',
   },
   {
     id: 'collab-gsc-nendoroid-2027',
@@ -85,7 +101,6 @@ export const COLLABORATIONS_ARCHIVE: CollaborationRecord[] = [
     region: 'GLOBAL',
     partner: 'Good Smile Company',
     startDate: '2027-02-01',
-    statusOverride: 'upcoming',
     periodDisplay: '2026 预约 · 2027/02 发售预定',
     title: {
       'zh-CN': 'GSC 黏土人「BanG Dream! Ave Mujica Doloris」',
@@ -117,7 +132,8 @@ export const COLLABORATIONS_ARCHIVE: CollaborationRecord[] = [
     },
     officialUrl: 'https://www.goodsmile.com/ja/product/1138601/',
     imageUrl: 'https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/1138601/8CWp5kvtDamYZxRPJUiMTG1e3gN02KuS.jpg',
-    goodsLink: '/goods?era=2026',
+    goodsLink: '/goods?item=gsc-nendoroid-doloris',
+    relatedGoodsIds: ['gsc-nendoroid-doloris'],
   },
   {
     id: 'collab-framed-figure-2027',
@@ -125,7 +141,6 @@ export const COLLABORATIONS_ARCHIVE: CollaborationRecord[] = [
     region: 'JP',
     partner: 'FURYU / Animate / Bushiroad',
     startDate: '2027-01-01',
-    statusOverride: 'upcoming',
     periodDisplay: '2027/01 发售预定',
     title: {
       'zh-CN': '「BanG Dream! Ave Mujica 立体画框手办」',
@@ -233,8 +248,8 @@ export const COLLABORATIONS_ARCHIVE: CollaborationRecord[] = [
       en: 'Three-month nationwide karaoke collaboration across 58 JOYSOUND venues featuring themed rooms, character drinks, and exclusive goods.',
       ko: '2026년 12월부터 3개월간 열리는 JOYSOUND 대형 콜라보. 테마 룸, 캐릭터 드링크, 한정 굿즈를 함께 전개.',
     },
-    officialUrl: 'https://shop.joysound.com/',
-    imageUrl: 'https://collabo-cafe.com/wp-content/uploads/bang-dream-shop-tieup-joysound-mygo-ave-mujica-2026-eyecatch.jpg',
+    officialUrl: 'https://shop.joysound.com/news/',
+    imageUrl: '/images/collabs/joysound-2026.jpg',
   },
   {
     id: 'collab-suipara-2026',
@@ -363,8 +378,8 @@ export const COLLABORATIONS_ARCHIVE: CollaborationRecord[] = [
     region: 'JP',
     partner: '名古屋 PARCO',
     startDate: '2026-01-31',
-    endDate: '2026-02-09',
-    periodDisplay: '2026/01/31 – 2026/02/09',
+    endDate: '2026-02-22',
+    periodDisplay: '2026/01/31 – 2026/02/22',
     title: {
       'zh-CN': '『It\'s MyGO!!!!! × Ave Mujica』合同企划展 in 名古屋',
       'zh-TW': '『It\'s MyGO!!!!! × Ave Mujica』合同企劃展 in 名古屋',
@@ -393,8 +408,8 @@ export const COLLABORATIONS_ARCHIVE: CollaborationRecord[] = [
       en: 'Joint exhibition at Nagoya PARCO celebrating the intertwined worlds of "It\'s MyGO!!!!!" and "Ave Mujica".',
       ko: '나고야 PARCO에서 열린 두 작품의 세계관을 아우르는 합동 기획전.',
     },
-    officialUrl: 'https://collabo-cafe.com/events/collabo/bang-dream-mygo-mujica-exhibition-nagoya-parco-2026/',
-    imageUrl: 'https://collabo-cafe.com/wp-content/uploads/f9fd259376f1bb114dea573e096635c6-102.jpg',
+    officialUrl: 'https://bang-dream.com/news/2231/',
+    imageUrl: '/images/collabs/nagoya-parco-2026.jpg',
   },
 
   // =========================================================================
@@ -698,21 +713,21 @@ export const COLLABORATIONS_ARCHIVE: CollaborationRecord[] = [
       ko: 'SCHECTER JAPAN 공식 · 일본 전국 악기점 수주 생산',
     },
     uikaHighlights: {
-      'zh-CN': '顶配完全同款 AC-AR-07-AveMujica/Doloris/SIG（¥638,000）与亲民联名款 BC-AveMujica/Doloris（¥132,000）',
-      'zh-TW': '頂配完全同款 AC-AR-07-AveMujica/Doloris/SIG（¥638,000）與親民聯名款 BC-AveMujica/Doloris（¥132,000）',
-      ja: 'アーティスト同仕様SIGモデル（税込638,000円）＆コラボBCモデル（税込132,000円）の2ライン展開',
-      en: 'Flagship artist-spec SIG model (¥638,000) and accessible collaboration BC model (¥132,000) 7-string guitars',
-      ko: '아티스트 동일 사양 SIG 모델(638,000엔) 및 콜라보 BC 모델(132,000엔) 7현 기타 2종 전개',
+      'zh-CN': '顶配完全同款 AC-AR-07-AveMujica/Doloris/SIG（¥715,000 含税）与官方联名量产款 BC-AveMujica/Doloris（¥203,500 含税）',
+      'zh-TW': '頂配完全同款 AC-AR-07-AveMujica/Doloris/SIG（¥715,000 含稅）與官方聯名量產款 BC-AveMujica/Doloris（¥203,500 含稅）',
+      ja: 'アーティスト同仕様SIGモデル（税込715,000円）＆公式コラボBCモデル（税込203,500円）の2ライン展開',
+      en: 'Flagship artist-spec SIG model (¥715,000 tax incl.) and official collaboration BC model (¥203,500 tax incl.)',
+      ko: '아티스트 동일 사양 SIG 모델(715,000엔) 및 공식 콜라보 BC 모델(203,500엔) 7현 기타 2종 전개',
     },
     summary: {
-      'zh-CN': '由著名吉他品牌 SCHECTER JAPAN 为 Doloris / 佐佐木李子量身打造的 7 弦暗夜金纹签名电吉他，含专属指板镶嵌与定制拾音器。',
-      'zh-TW': '由著名吉他品牌 SCHECTER JAPAN 為 Doloris / 佐佐木李子量身打造的 7 弦暗夜金紋簽名電吉他，含專屬指板鑲嵌與客製拾音器。',
-      ja: 'SCHECTER JAPANがドロリス／佐々木李子モデルとして製作した7弦シグネチャーギター。専用インレイ＆特別仕様を搭載。',
-      en: 'Official 7-string signature electric guitars crafted by SCHECTER JAPAN for Doloris / Rico Sasaki.',
-      ko: 'SCHECTER JAPAN이 돌로리스 / 사사키 리코 사양으로 제작한 공식 7현 시그니처 일렉트릭 기타.',
+      'zh-CN': '由著名吉他品牌 SCHECTER JAPAN 为 Doloris / 佐佐木李子量身打造的 7 弦暗夜金纹签名电吉他，含专属指板镶嵌与定制拾音器。详细规格请参阅音乐馆签名吉他档案。',
+      'zh-TW': '由著名吉他品牌 SCHECTER JAPAN 為 Doloris / 佐佐木李子量身打造的 7 弦暗夜金紋簽名電吉他，含專屬指板鑲嵌與客製拾音器。詳細規格請參閱音樂館簽名吉他檔案。',
+      ja: 'SCHECTER JAPANがドロリス／佐々木李子モデルとして製作した7弦シグネチャーギター。詳細スペックは音楽フロアの機材アーカイブをご参照ください。',
+      en: 'Official 7-string signature electric guitars crafted by SCHECTER JAPAN for Doloris / Rico Sasaki. See the Music Hall Gear tab for authoritative specifications.',
+      ko: 'SCHECTER JAPAN이 돌로리스 / 사사키 리코 사양으로 제작한 공식 7현 시그니처 일렉트릭 기타. 상세 사양은 음악관 시그니처 기타 아카이브에서 확인할 수 있습니다.',
     },
     officialUrl: 'https://schecter.co.jp/collaboration/4432/?products=ac-ar-07-avemujica%2Fdoloris%2Fsig',
     imageUrl: 'https://schecter.co.jp/wp-content/uploads/2025/08/doloris_fs2.png',
-    goodsLink: '/music',
+    goodsLink: '/music?tab=gear',
   },
 ];

@@ -3,15 +3,21 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 const ALLOWED_IMAGE_HOSTS = new Set([
-  'cdn.shopify.com',
-  'bushiroad-store.com',
+  'amnibus.com',
+  'anime.bang-dream.com',
+  'assets.bdon.moe',
+  'bang-dream.com',
   'bushiroad-creative.com',
-  'www.goodsmile.com',
+  'bushiroad-store.com',
+  'cdn.shopify.com',
+  'i0.hdslb.com',
+  'img.event.amnibus.com',
+  'prcdn.freetls.fastly.net',
   'prize.bushiroad-creative.com',
   'schecter.co.jp',
-  'bang-dream.com',
-  'assets.bdon.moe',
-  'amnibus.com',
+  'www.goodsmile.com',
+  'www.ikebe-gakki.com',
+  'www.lawson.co.jp',
   'www.sweets-paradise.jp',
 ]);
 
