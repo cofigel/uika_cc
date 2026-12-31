@@ -14,13 +14,23 @@ function createBokehSprite(isDoloris: boolean): HTMLCanvasElement {
     g.addColorStop(0, 'rgba(243, 220, 153, 1)');
     g.addColorStop(0.5, 'rgba(212, 175, 106, 0.35)');
     g.addColorStop(1, 'rgba(212, 175, 106, 0)');
+    octx.fillStyle = g;
+    octx.fillRect(0, 0, size, size);
   } else {
-    g.addColorStop(0, 'rgba(245, 206, 120, 1)');
-    g.addColorStop(0.55, 'rgba(181, 127, 42, 0.3)');
-    g.addColorStop(1, 'rgba(181, 127, 42, 0)');
+    // Rich sunlit amber-gold bokeh orb + delicate shimmering halo ring visible on bright ivory
+    g.addColorStop(0, 'rgba(255, 245, 212, 0.95)');
+    g.addColorStop(0.42, 'rgba(226, 172, 68, 0.52)');
+    g.addColorStop(0.74, 'rgba(196, 134, 34, 0.24)');
+    g.addColorStop(1, 'rgba(196, 134, 34, 0)');
+    octx.fillStyle = g;
+    octx.fillRect(0, 0, size, size);
+
+    octx.strokeStyle = 'rgba(204, 146, 42, 0.38)';
+    octx.lineWidth = 1.2;
+    octx.beginPath();
+    octx.arc(half, half, half * 0.68, 0, Math.PI * 2);
+    octx.stroke();
   }
-  octx.fillStyle = g;
-  octx.fillRect(0, 0, size, size);
   return off;
 }
 
@@ -173,17 +183,17 @@ export const AmbientStage: React.FC = () => {
     };
     window.addEventListener('resize', handleResize);
 
-    const particleCount = Math.min(48, Math.max(24, Math.floor(width / 32)));
+    const particleCount = Math.min(54, Math.max(28, Math.floor(width / 28)));
     const particles = Array.from({ length: particleCount }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: i < 7 ? Math.random() * 26 + 18 : Math.random() * 1.7 + 0.55,
-      vx: (Math.random() - 0.5) * (i < 7 ? 0.12 : 0.18),
-      vy: -(Math.random() * (i < 7 ? 0.14 : 0.25) + 0.06),
-      alpha: i < 7 ? Math.random() * 0.08 + 0.04 : Math.random() * 0.52 + 0.16,
+      r: i < 10 ? Math.random() * 28 + 18 : Math.random() * 1.9 + 0.75,
+      vx: (Math.random() - 0.5) * (i < 10 ? 0.16 : 0.22),
+      vy: -(Math.random() * (i < 10 ? 0.16 : 0.28) + 0.08),
+      alpha: i < 10 ? Math.random() * 0.1 + 0.06 : Math.random() * 0.55 + 0.2,
       phase: Math.random() * Math.PI * 2,
-      diamond: i >= 7 && Math.random() > 0.66,
-      bokeh: i < 7,
+      diamond: i >= 10 && Math.random() > 0.52,
+      bokeh: i < 10,
     }));
 
     const draw = () => {
@@ -203,13 +213,14 @@ export const AmbientStage: React.FC = () => {
         boost = 0;
       }
 
-      const baseFill = isDoloris ? 'rgb(232, 198, 128)' : 'rgb(185, 132, 46)';
-      const glintStroke = isDoloris ? 'rgb(255, 244, 214)' : 'rgb(214, 158, 56)';
+      const baseFill = isDoloris ? 'rgb(232, 198, 128)' : 'rgb(196, 134, 30)';
+      const glintStroke = isDoloris ? 'rgb(255, 244, 214)' : 'rgb(218, 154, 42)';
 
       for (const p of particles) {
-        p.x += p.vx;
+        p.phase += (p.bokeh ? 0.01 : 0.018) + boost * 0.03;
+        // Gentle horizontal breeze sway makes Daylight sunlit motes & petals dance gracefully
+        p.x += p.vx + (isDoloris ? 0 : Math.sin(p.phase * 0.7) * 0.18);
         p.y += p.vy * (1 + boost * 7.5);
-        p.phase += (p.bokeh ? 0.008 : 0.015) + boost * 0.03;
 
         if (p.y < -p.r - 12) {
           p.y = height + p.r + 12;
@@ -218,33 +229,37 @@ export const AmbientStage: React.FC = () => {
         if (p.x < -p.r - 12) p.x = width + p.r + 12;
         if (p.x > width + p.r + 12) p.x = -p.r - 12;
 
-        const twinkle = 0.52 + 0.48 * Math.sin(p.phase);
+        const twinkle = 0.5 + 0.5 * Math.sin(p.phase);
         const a = Math.min(0.96, p.alpha * twinkle * (1 + boost * 0.65));
 
         if (p.bokeh) {
-          ctx.globalAlpha = isDoloris ? a : Math.min(1, a * 1.15);
+          ctx.globalAlpha = isDoloris ? a : Math.min(0.52, a * 2.4);
           ctx.drawImage(bokehSprite, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
           continue;
         }
 
-        ctx.globalAlpha = isDoloris ? a : a * 0.88;
+        ctx.globalAlpha = isDoloris ? a : Math.min(0.92, a * 1.25);
         ctx.fillStyle = baseFill;
 
         if (p.diamond) {
-          const s = p.r * 2.25;
+          const s = p.r * (isDoloris ? 2.25 : 2.65);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y - s);
-          ctx.lineTo(p.x + s * 0.58, p.y);
+          ctx.lineTo(p.x + s * 0.45, p.y - s * 0.12);
+          ctx.lineTo(p.x + s, p.y);
+          ctx.lineTo(p.x + s * 0.45, p.y + s * 0.12);
           ctx.lineTo(p.x, p.y + s);
-          ctx.lineTo(p.x - s * 0.58, p.y);
+          ctx.lineTo(p.x - s * 0.45, p.y + s * 0.12);
+          ctx.lineTo(p.x - s, p.y);
+          ctx.lineTo(p.x - s * 0.45, p.y - s * 0.12);
           ctx.closePath();
           ctx.fill();
 
-          if (twinkle > 0.88) {
-            ctx.globalAlpha = a * (isDoloris ? 0.55 : 0.45);
+          if (twinkle > (isDoloris ? 0.86 : 0.72)) {
+            ctx.globalAlpha = Math.min(0.85, a * (isDoloris ? 0.58 : 0.72));
             ctx.strokeStyle = glintStroke;
-            ctx.lineWidth = 0.7;
-            const flare = s * 1.65;
+            ctx.lineWidth = isDoloris ? 0.7 : 0.9;
+            const flare = s * 1.8;
             ctx.beginPath();
             ctx.moveTo(p.x - flare, p.y);
             ctx.lineTo(p.x + flare, p.y);
@@ -254,7 +269,7 @@ export const AmbientStage: React.FC = () => {
           }
         } else {
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, isDoloris ? p.r : p.r * 1.22, 0, Math.PI * 2);
           ctx.fill();
         }
       }

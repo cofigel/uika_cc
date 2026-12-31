@@ -34,7 +34,7 @@ export const GamePage: React.FC = () => {
         roman="HALL VI // BANG DREAM! OUR NOTES · IN-GAME ARCHIVE"
         enTitle="OUR NOTES"
         title={g.title}
-        subtitle={g.subtitle}
+        subtitle={formatMessage(g.subtitle, { stories: totalStoryEps })}
         tabs={[
           {
             id: 'cards',

@@ -130,17 +130,17 @@ export const MusicPage: React.FC = () => {
       />
 
       {normalizedTab === 'discography' && (
-        <div className="flex justify-end gap-1.5">
+        <div className="flex justify-end gap-5">
           {(['all', 'Ave Mujica', 'sumimi'] as const).map((u) => (
             <button
               key={u}
               type="button"
               onClick={() => setUnitFilter(u)}
-              className="cursor-pointer border px-3 py-1 text-xs font-semibold transition-colors"
+              className="cursor-pointer pb-1 text-xs transition-colors"
               style={{
-                borderColor: unitFilter === u ? 'var(--uika-accent)' : 'var(--uika-border)',
-                backgroundColor: unitFilter === u ? 'var(--uika-accent-soft)' : 'transparent',
+                borderBottom: unitFilter === u ? '1.5px solid var(--uika-accent)' : '1.5px solid transparent',
                 color: unitFilter === u ? 'var(--uika-accent-strong)' : 'var(--uika-text-muted)',
+                fontWeight: unitFilter === u ? 600 : 400,
               }}
             >
               {u === 'all' ? m.allUnits : u}
@@ -178,35 +178,23 @@ export const MusicPage: React.FC = () => {
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className="rounded px-2 py-0.5 text-[10px] font-bold"
-                        style={{ backgroundColor: 'var(--uika-accent-soft)', color: 'var(--uika-accent-strong)' }}
-                      >
+                    <div className="flex flex-wrap items-center gap-2 text-[11px]" style={{ color: 'var(--uika-text-muted)' }}>
+                      <span style={{ color: disc.unit === 'sumimi' ? 'var(--uika-accent-strong)' : 'var(--uika-text-muted)' }}>
                         {disc.unit} · {disc.kind}
                       </span>
-                      <span className="font-mono text-[11px]" style={{ color: 'var(--uika-text-muted)' }}>
-                        {disc.releaseDate}
-                      </span>
+                      <span>·</span>
+                      <span className="font-mono tabular-nums">{disc.releaseDate}</span>
                     </div>
 
-                    <h3 className="mt-1.5 text-base font-bold" style={{ color: 'var(--uika-text)' }}>
+                    <h3 className="mt-1.5 text-base font-semibold" style={{ color: 'var(--uika-text)' }}>
                       {disc.title}
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--uika-text-muted)' }}>
+                    <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--uika-text-soft)' }}>
                       {pickI18n(disc.note, lang)}
                     </p>
 
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {disc.tracks.map((tr) => (
-                        <span
-                          key={tr}
-                          className="rounded border px-2 py-0.5 text-[11px]"
-                          style={{ borderColor: 'var(--uika-border)', backgroundColor: 'var(--uika-bg-subtle)', color: 'var(--uika-text-soft)' }}
-                        >
-                          ♪ {tr}
-                        </span>
-                      ))}
+                    <div className="mt-3 text-[11px] leading-relaxed" style={{ color: 'var(--uika-text-muted)' }}>
+                      {disc.tracks.map((tr) => `♪ ${tr}`).join('　')}
                     </div>
                   </div>
                 </div>
@@ -295,21 +283,23 @@ export const MusicPage: React.FC = () => {
                       {pickI18n(motif.desc, lang)}
                     </p>
                   </div>
-                  <div className="mt-3 flex flex-wrap gap-1 border-t pt-2.5" style={{ borderColor: 'var(--uika-border)' }}>
-                    {motif.representativeTracks.map((tr) => (
-                      <button
-                        key={tr}
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          const found = moenotesMusic.find((s) => s.title.ja.includes(tr.split(' ')[0]!));
-                          if (found) setSelectedSong(found);
-                        }}
-                        className="cursor-pointer rounded px-1.5 py-0.5 text-[10px] font-semibold"
-                        style={{ backgroundColor: 'var(--uika-accent-soft)', color: 'var(--uika-accent-strong)' }}
-                      >
-                        {tr}
-                      </button>
+                  <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t pt-3 text-[11px]" style={{ borderColor: 'var(--uika-border-subtle)' }}>
+                    {motif.representativeTracks.map((tr, ti) => (
+                      <React.Fragment key={tr}>
+                        {ti > 0 && <span style={{ color: 'var(--uika-border)' }}>·</span>}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            const found = moenotesMusic.find((s) => s.title.ja.includes(tr.split(' ')[0]!));
+                            if (found) setSelectedSong(found);
+                          }}
+                          className="cursor-pointer transition-colors hover:text-[var(--uika-accent-strong)] hover:underline"
+                          style={{ color: 'var(--uika-text-soft)' }}
+                        >
+                          {tr}
+                        </button>
+                      </React.Fragment>
                     ))}
                   </div>
                 </div>

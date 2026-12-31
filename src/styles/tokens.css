@@ -17,25 +17,25 @@
   /* Text Hierarchy */
   --uika-text: #222838;
   --uika-text-soft: #465066;
-  --uika-text-muted: #5b6478;
+  --uika-text-muted: #515a6e;
 
   /* Borders & Accents */
-  --uika-accent: #b57f2a;
-  --uika-accent-strong: #87570d;
-  --uika-accent-dim: #8c641f;
-  --uika-accent-soft: rgba(181, 127, 42, 0.14);
+  --uika-accent: #976518;
+  --uika-accent-strong: #784b08;
+  --uika-accent-dim: #7c5618;
+  --uika-accent-soft: rgba(151, 101, 24, 0.14);
   --uika-secondary: #365a96;
   --uika-secondary-glow: #4c78c2;
   --uika-secondary-soft: rgba(54, 90, 150, 0.12);
-  --uika-border: rgba(181, 127, 42, 0.34);
-  --uika-border-subtle: rgba(181, 127, 42, 0.2);
-  --uika-gold-glow: rgba(181, 127, 42, 0.22);
+  --uika-border: rgba(164, 122, 54, 0.2);
+  --uika-border-subtle: rgba(164, 122, 54, 0.11);
+  --uika-gold-glow: rgba(181, 127, 42, 0.16);
   --uika-rim-light: rgba(255, 252, 240, 0.85);
-  --uika-title-glow: rgba(214, 162, 66, 0.22);
-  --uika-cursor-glow: rgba(214, 162, 66, 0.14);
-  --uika-cursor-glow-outer: rgba(54, 90, 150, 0.06);
-  --uika-beam-primary: rgba(242, 198, 112, 0.2);
-  --uika-beam-secondary: rgba(76, 120, 194, 0.11);
+  --uika-title-glow: rgba(214, 162, 66, 0.24);
+  --uika-cursor-glow: rgba(224, 172, 68, 0.22);
+  --uika-cursor-glow-outer: rgba(196, 138, 42, 0.08);
+  --uika-beam-primary: rgba(235, 184, 78, 0.36);
+  --uika-beam-secondary: rgba(214, 154, 58, 0.24);
 
   /* Semantic Status */
   --uika-status-ok-bg: rgba(46, 204, 113, 0.14);
@@ -47,16 +47,17 @@
   --uika-danger: #b02315;
 
   /* Elevation & Gradients */
-  --uika-shadow: 0 10px 28px rgba(34, 40, 56, 0.08);
-  --uika-shadow-lg: 0 20px 48px rgba(34, 40, 56, 0.14);
-  --uika-codename-grad: linear-gradient(180deg, #365a96 0%, #b57f2a 58%, #7c5112 100%);
-  --uika-quote-bg: linear-gradient(90deg, rgba(54, 90, 150, 0.1) 0%, rgba(255, 252, 245, 0.85) 100%);
+  --uika-shadow: 0 4px 16px rgba(34, 40, 56, 0.04);
+  --uika-shadow-lg: 0 12px 32px rgba(34, 40, 56, 0.08);
+  --uika-codename-grad: linear-gradient(180deg, #5e3f10 0%, #a87522 50%, #6d4710 100%);
+  --uika-quote-bg: linear-gradient(90deg, rgba(181, 127, 42, 0.1) 0%, rgba(255, 252, 245, 0.88) 100%);
   --uika-btn-primary-bg: linear-gradient(135deg, #365a96 0%, #233b66 100%);
-  --uika-backdrop-glow: radial-gradient(circle at 50% 10%, rgba(229, 184, 105, 0.24) 0%, transparent 55%),
-    radial-gradient(circle at 85% 55%, rgba(54, 90, 150, 0.11) 0%, transparent 50%);
+  --uika-backdrop-glow: radial-gradient(circle at 50% 10%, rgba(234, 188, 102, 0.26) 0%, transparent 55%),
+    radial-gradient(circle at 85% 55%, rgba(212, 162, 76, 0.12) 0%, transparent 50%);
 
   /* Typography */
   --uika-font-display: 'Cinzel Decorative', 'Cinzel', 'Georgia', serif;
+  --uika-font-hero-name: 'Cinzel Decorative', 'Noto Serif SC', 'Shippori Mincho', 'Noto Serif JP', serif;
   --uika-font-en: 'Cinzel', 'Cormorant Garamond', 'Georgia', serif;
   --uika-font-serif: 'Noto Serif JP', 'Noto Serif SC', 'Noto Serif KR', 'Georgia', serif;
   --uika-font-body: 'Noto Serif SC', 'Noto Serif JP', 'Noto Serif KR', -apple-system, BlinkMacSystemFont, serif;
@@ -69,7 +70,13 @@
   --uika-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+:root:lang(ja),
+:root:lang(zh-TW) {
+  --uika-font-hero-name: 'Cinzel Decorative', 'Shippori Mincho', 'Noto Serif JP', 'Noto Serif TC', serif;
+}
+
 :root:lang(ko) {
+  --uika-font-hero-name: 'Cinzel Decorative', 'Noto Serif KR', 'Shippori Mincho', serif;
   --uika-font-serif: 'Noto Serif KR', 'Noto Serif JP', 'Georgia', serif;
   --uika-font-body: 'Noto Serif KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, serif;
 }

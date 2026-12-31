@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
-import { GothicDivider } from './GothicDivider';
 import { IconArrowLeft } from './Icons';
 
 export interface SubTab {
@@ -41,13 +40,13 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   const bodyText = desc || subtitle || '';
 
   return (
-    <header className="uika-fade-in mb-7 sm:mb-10">
+    <header className="uika-fade-in mb-7 sm:mb-9">
       {/* Top Breadcrumb & Right Slot */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5 text-xs sm:mb-6 sm:gap-3">
         <Link
           to="/"
-          className="uika-font-en inline-flex items-center gap-1.5 tracking-[0.14em] uppercase transition-colors hover:underline"
-          style={{ color: 'var(--uika-accent)' }}
+          className="uika-font-en inline-flex items-center gap-1.5 tracking-[0.14em] uppercase no-underline transition-colors hover:text-[var(--uika-accent-strong)]"
+          style={{ color: 'var(--uika-text-muted)' }}
         >
           <IconArrowLeft size={13} />
           <span>{t.common.backHome}</span>
@@ -55,8 +54,8 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
         {rightSlot}
       </div>
 
-      {/* Centered Historical Exhibition Header */}
-      <div className="section-header mb-4">
+      {/* Serene Centered Exhibition Title Block */}
+      <div className="section-header mb-3">
         <span className="section-roman">{badgeText}</span>
         {enTitle ? (
           <>
@@ -65,23 +64,26 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
           </>
         ) : (
           <h1
-            className="mt-1 text-2xl font-bold tracking-[0.16em] sm:text-3xl"
-            style={{ fontFamily: 'var(--uika-font-serif)', color: 'var(--uika-accent-strong)' }}
+            className="mt-1 text-2xl font-semibold tracking-[0.16em] sm:text-3xl"
+            style={{ fontFamily: 'var(--uika-font-serif)', color: 'var(--uika-text)' }}
           >
             {title}
           </h1>
         )}
         {bodyText && (
-          <p className="mx-auto mt-3 max-w-3xl text-xs leading-relaxed sm:text-sm" style={{ color: 'var(--uika-text-soft)' }}>
+          <p className="page-header-desc mx-auto mt-3 max-w-2xl text-xs leading-[1.9] sm:text-sm" style={{ color: 'var(--uika-text-muted)' }}>
             {bodyText}
           </p>
         )}
       </div>
 
-      <GothicDivider className="my-4" />
-
-      {tabs && tabs.length > 0 && onTabChange && (
-        <div className="mt-5 flex flex-wrap justify-center gap-2 sm:mt-6 sm:gap-2.5" role="tablist">
+      {/* Clean Hairline Underline Tab Bar (Single-Row Horizontal Scroll on Mobile) */}
+      {tabs && tabs.length > 0 && onTabChange ? (
+        <div
+          className="page-header-tabs mt-5 flex flex-wrap justify-center gap-x-7 gap-y-2 border-b sm:mt-6 sm:gap-x-10"
+          style={{ borderColor: 'var(--uika-border-subtle)' }}
+          role="tablist"
+        >
           {tabs.map((tab) => {
             const isActive = tab.id === activeTab;
             return (
@@ -91,11 +93,11 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => onTabChange(tab.id)}
-                className="cursor-pointer border px-3 py-2 text-[11px] font-semibold tracking-[0.08em] transition-colors sm:px-4 sm:py-2.5 sm:text-xs sm:tracking-[0.1em]"
+                className="relative -mb-px cursor-pointer pb-3 text-xs tracking-[0.1em] transition-colors sm:text-[13px]"
                 style={{
-                  backgroundColor: isActive ? 'var(--uika-accent)' : 'var(--uika-card)',
-                  color: isActive ? '#07050a' : 'var(--uika-text-soft)',
-                  borderColor: isActive ? 'var(--uika-accent)' : 'var(--uika-border)',
+                  color: isActive ? 'var(--uika-accent-strong)' : 'var(--uika-text-muted)',
+                  borderBottom: isActive ? '2px solid var(--uika-accent)' : '2px solid transparent',
+                  fontWeight: isActive ? 600 : 400,
                 }}
               >
                 {tab.label}
@@ -103,6 +105,8 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
             );
           })}
         </div>
+      ) : (
+        <div className="mt-6 border-b" style={{ borderColor: 'var(--uika-border-subtle)' }} />
       )}
     </header>
   );

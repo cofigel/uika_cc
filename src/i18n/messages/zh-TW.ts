@@ -38,6 +38,8 @@ export const zhTW: UiMessages = {
     serverLabel: '區服視角',
     errorFallbackDesc: '目前展館載入遇到暫時異常，其他展館不受影響。您可以重新載入本區或返回首頁。',
     retryLoad: '重新載入',
+    viewDetailed: '詳細',
+    viewCompact: '緊湊',
   },
   footer: {
     disclaimer: '三角初華 / Doloris 非官方角色百科檔案館 · 資料均整理自 BanG Dream! Project / Ave Mujica 公開情報與官方出版物',

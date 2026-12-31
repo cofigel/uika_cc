@@ -4,6 +4,7 @@ import { useApp } from '../../context/AppContext';
 import { formatMessage } from '../../i18n/messages';
 import { moenotesExtras, pickI18n, type GameEvent } from '../../data/moenotes';
 import { Modal } from '../shared/Modal';
+import { MobileDensityToggle } from '../shared/MobileDensityToggle';
 import { SafeImage } from '../shared/SafeImage';
 
 type EventSubTab = 'events' | 'gachas' | 'campaigns';
@@ -48,7 +49,9 @@ export const GameEventsPanel: React.FC = () => {
 
       {/* In-Game Events */}
       {tab === 'events' && (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div>
+          <MobileDensityToggle />
+          <div className="compactable-card-grid grid grid-cols-1 gap-5 md:grid-cols-2">
           {moenotesExtras.events.map((ev) => (
             <article
               key={ev.id}
@@ -151,6 +154,7 @@ export const GameEventsPanel: React.FC = () => {
               </div>
             </article>
           ))}
+          </div>
         </div>
       )}
 

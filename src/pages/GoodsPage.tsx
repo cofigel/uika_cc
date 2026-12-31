@@ -244,19 +244,19 @@ export const GoodsPage: React.FC = () => {
          ===================================================================== */}
       {tab === 'catalog' && (
         <div>
-          <section className="ornate-card mb-6 space-y-3.5 p-4 sm:mb-8 sm:space-y-4 sm:p-6">
-            {/* Item Types */}
-            <div className="flex flex-wrap items-center gap-2.5">
+          <section className="mb-7 space-y-4 border-b pb-6" style={{ borderColor: 'var(--uika-border-subtle)' }}>
+            {/* Item Types — Clean Single-Row Horizontal Scroll on Mobile */}
+            <div className="goods-filter-row flex flex-wrap items-center gap-x-5 gap-y-2">
               {([['all', t.common.all], ...ui.itemTypes] as [string, string][]).map(([id, label]) => (
                 <button
                   key={id}
                   type="button"
                   onClick={() => setItemType(id)}
-                  className="cursor-pointer border px-2.5 py-1 text-xs font-medium transition-colors"
+                  className="min-h-[32px] cursor-pointer pb-1 text-xs transition-colors"
                   style={{
-                    backgroundColor: itemType === id ? 'var(--uika-accent)' : 'var(--uika-bg-subtle)',
-                    color: itemType === id ? '#0b0811' : 'var(--uika-text-soft)',
-                    borderColor: itemType === id ? 'var(--uika-accent)' : 'var(--uika-border-subtle)',
+                    color: itemType === id ? 'var(--uika-accent-strong)' : 'var(--uika-text-muted)',
+                    borderBottom: itemType === id ? '1.5px solid var(--uika-accent)' : '1.5px solid transparent',
+                    fontWeight: itemType === id ? 600 : 400,
                   }}
                 >
                   {label}
@@ -264,8 +264,8 @@ export const GoodsPage: React.FC = () => {
               ))}
             </div>
 
-            {/* Era & Series Row */}
-            <div className="flex flex-wrap items-center gap-2.5 border-t pt-4" style={{ borderColor: 'var(--uika-border-subtle)' }}>
+            {/* Era & Series Row — Quiet Inline Text Filters (Single-Row Scroll on Mobile) */}
+            <div className="goods-filter-row flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs">
               {[
                 ['all', ui.allEras],
                 ['2027', '2027'],
@@ -277,19 +277,18 @@ export const GoodsPage: React.FC = () => {
                   key={id}
                   type="button"
                   onClick={() => setEra(id)}
-                  className="cursor-pointer border px-2.5 py-1 text-xs font-medium transition-colors"
+                  className="min-h-[32px] cursor-pointer transition-colors hover:text-[var(--uika-accent-strong)]"
                   style={{
-                    backgroundColor: era === id ? 'var(--uika-accent-soft)' : 'var(--uika-bg-subtle)',
                     color: era === id ? 'var(--uika-accent-strong)' : 'var(--uika-text-muted)',
-                    borderColor: era === id ? 'var(--uika-accent)' : 'var(--uika-border-subtle)',
+                    fontWeight: era === id ? 600 : 400,
                   }}
                 >
                   {label}
                 </button>
               ))}
 
-              <span className="mx-1 text-xs" style={{ color: 'var(--uika-border)' }}>
-                |
+              <span className="mx-1" style={{ color: 'var(--uika-border)' }}>
+                ·
               </span>
 
               {ui.series.map(([id, label]) => (
@@ -297,11 +296,10 @@ export const GoodsPage: React.FC = () => {
                   key={id}
                   type="button"
                   onClick={() => setCategory(id)}
-                  className="cursor-pointer border px-2.5 py-1 text-xs font-medium transition-colors"
+                  className="min-h-[32px] cursor-pointer transition-colors hover:text-[var(--uika-accent-strong)]"
                   style={{
-                    backgroundColor: category === id ? 'var(--uika-accent-soft)' : 'var(--uika-bg-subtle)',
                     color: category === id ? 'var(--uika-accent-strong)' : 'var(--uika-text-muted)',
-                    borderColor: category === id ? 'var(--uika-accent)' : 'var(--uika-border-subtle)',
+                    fontWeight: category === id ? 600 : 400,
                   }}
                 >
                   {label}
@@ -310,10 +308,7 @@ export const GoodsPage: React.FC = () => {
             </div>
 
             {/* Search + Sort + Reset + Share */}
-            <div
-              className="flex flex-wrap items-center justify-between gap-3 border-t pt-4"
-              style={{ borderColor: 'var(--uika-border-subtle)' }}
-            >
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <input
                 type="search"
                 value={search}
@@ -397,22 +392,16 @@ export const GoodsPage: React.FC = () => {
               <p className="mt-1 text-xs">{t.common.emptyHint}</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 2xl:grid-cols-4">
+            <div className="goods-mobile-grid grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 2xl:grid-cols-4">
               {filtered.map((item) => {
                 const wished = wishlistSet.has(item.id);
                 return (
-                  <article key={item.id} className="uika-card uika-card-interactive goods-card-item flex flex-col overflow-hidden">
+                  <article key={item.id} className="group goods-card-item flex flex-col">
                     <div
-                      className="relative flex h-56 cursor-pointer items-center justify-center p-5"
-                      style={{ background: 'var(--uika-stage-bg)' }}
+                      className="vitrine-stage relative flex h-56 cursor-pointer items-center justify-center overflow-hidden border p-5 transition-colors group-hover:border-[var(--uika-accent)]"
+                      style={{ borderColor: 'var(--uika-border-subtle)' }}
                       onClick={() => setSelectedItem(item)}
                     >
-                      <span
-                        className="absolute top-3 left-3 px-2 py-0.5 text-[10px] font-semibold"
-                        style={{ backgroundColor: 'var(--uika-glass)', color: 'var(--uika-accent-strong)', border: '1px solid var(--uika-border)' }}
-                      >
-                        {item.badge}
-                      </span>
                       <button
                         type="button"
                         aria-label={wished ? ui.inWishlist : ui.addWishlist}
@@ -420,49 +409,43 @@ export const GoodsPage: React.FC = () => {
                           e.stopPropagation();
                           toggleWishlist(item.id);
                         }}
-                        className="absolute top-3 right-3 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border transition-colors"
+                        className="absolute top-2 right-2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border opacity-100 transition-colors"
                         style={{
                           backgroundColor: wished ? 'var(--uika-accent)' : 'var(--uika-glass)',
-                          borderColor: 'var(--uika-accent)',
-                          color: wished ? '#0b0811' : 'var(--uika-accent-strong)',
+                          borderColor: wished ? 'var(--uika-accent)' : 'var(--uika-border-subtle)',
+                          color: wished ? '#ffffff' : 'var(--uika-text-muted)',
                         }}
                       >
                         <IconHeart size={14} filled={wished} />
                       </button>
-                      <SafeImage src={item.imageUrl} alt={item.title} className="max-h-full max-w-full object-contain" />
+                      <SafeImage
+                        src={item.imageUrl}
+                        alt={item.title}
+                        className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
                     </div>
 
-                    <div className="flex flex-1 flex-col justify-between p-5">
-                      <div>
-                        <div className="text-[11px] font-medium" style={{ color: 'var(--uika-accent)' }}>
-                          {item.itemTypeLabel} · {item.releaseDate}
-                        </div>
-                        <h3 className="mt-1 text-sm font-bold leading-snug" style={{ color: 'var(--uika-text)' }}>
-                          <button
-                            type="button"
-                            onClick={() => setSelectedItem(item)}
-                            className="cursor-pointer text-left hover:underline"
-                          >
-                            {item.title}
-                          </button>
-                        </h3>
-                      </div>
-
-                      <div
-                        className="mt-4 flex items-center justify-between border-t pt-3"
-                        style={{ borderColor: 'var(--uika-border-subtle)' }}
+                    <div className="mt-3 flex flex-1 flex-col justify-between space-y-2">
+                      <h3
+                        className="line-clamp-2 text-[13px] font-medium leading-[1.55] transition-colors group-hover:text-[var(--uika-accent-strong)]"
+                        style={{ color: 'var(--uika-text)', textWrap: 'pretty' }}
                       >
-                        <strong className="text-sm tabular-nums" style={{ color: 'var(--uika-accent-strong)' }}>
-                          {item.priceText}
-                        </strong>
                         <button
                           type="button"
                           onClick={() => setSelectedItem(item)}
-                          className="cursor-pointer rounded border px-2.5 py-1 text-xs font-medium hover:border-[var(--uika-accent)]"
-                          style={{ borderColor: 'var(--uika-border-subtle)', color: 'var(--uika-text-soft)' }}
+                          className="cursor-pointer text-left"
                         >
-                          {t.common.details}
+                          {item.title}
                         </button>
+                      </h3>
+
+                      <div className="goods-meta-row flex items-baseline justify-between gap-2 text-xs">
+                        <span className="max-w-full truncate" style={{ color: 'var(--uika-text-muted)' }}>
+                          {item.itemTypeLabel} · {item.releaseDate}
+                        </span>
+                        <span className="goods-price-value shrink-0 whitespace-nowrap tabular-nums">
+                          {item.priceText}
+                        </span>
                       </div>
                     </div>
                   </article>

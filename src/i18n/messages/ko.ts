@@ -38,6 +38,8 @@ export const ko: UiMessages = {
     serverLabel: '서버',
     errorFallbackDesc: '현재 전시관을 불러오는 중 일시적인 오류가 발생했습니다. 다시 시도하거나 홈으로 돌아가 주세요.',
     retryLoad: '다시 불러오기',
+    viewDetailed: '상세',
+    viewCompact: '컴팩트',
   },
   footer: {
     disclaimer: '미스미 우이카 / 돌로리스 비공식 캐릭터 백과 아카이브 · BanG Dream! Project / Ave Mujica 공식 공개 자료를 기반으로 정리',

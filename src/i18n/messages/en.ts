@@ -38,6 +38,8 @@ export const en: UiMessages = {
     serverLabel: 'Server',
     errorFallbackDesc: 'This exhibition hall encountered a temporary loading error. You can retry or return Home.',
     retryLoad: 'Retry',
+    viewDetailed: 'Detailed',
+    viewCompact: 'Compact',
   },
   footer: {
     disclaimer: 'Fan-made Character Encyclopedia Archive for Misumi Uika / Doloris · Compiled from official BanG Dream! Project / Ave Mujica releases',

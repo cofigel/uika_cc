@@ -4,6 +4,7 @@ import { AppProvider, useApp, usePersona } from './context/AppContext';
 import { AmbientStage, FloatingControls } from './components/layout/AmbientStage';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
+import { MobileBottomBar } from './components/layout/MobileBottomBar';
 import { GlobalSearchModal } from './components/layout/GlobalSearchModal';
 import { ErrorBoundary } from './components/shared/ErrorBoundary';
 
@@ -117,6 +118,7 @@ export const App: React.FC = () => {
             </ErrorBoundary>
           </main>
           <Footer />
+          <MobileBottomBar />
           <FloatingControls />
         </div>
       </HashRouter>

@@ -17,7 +17,7 @@ html[data-persona='doloris'] {
   /* Text Hierarchy */
   --uika-text: #ede6d6;
   --uika-text-soft: #c2b8aa;
-  --uika-text-muted: #9e9385;
+  --uika-text-muted: #aaa1b4;
 
   /* Borders & Accents */
   --uika-accent: #d4af6a;
@@ -27,9 +27,9 @@ html[data-persona='doloris'] {
   --uika-secondary: #7b182c;
   --uika-secondary-glow: #b32441;
   --uika-secondary-soft: rgba(123, 24, 44, 0.28);
-  --uika-border: rgba(212, 175, 106, 0.34);
-  --uika-border-subtle: rgba(212, 175, 106, 0.2);
-  --uika-gold-glow: rgba(212, 175, 106, 0.24);
+  --uika-border: rgba(212, 175, 106, 0.18);
+  --uika-border-subtle: rgba(212, 175, 106, 0.1);
+  --uika-gold-glow: rgba(212, 175, 106, 0.18);
   --uika-rim-light: rgba(243, 220, 153, 0.2);
   --uika-title-glow: rgba(212, 175, 106, 0.32);
   --uika-cursor-glow: rgba(223, 179, 104, 0.13);
@@ -47,8 +47,8 @@ html[data-persona='doloris'] {
   --uika-danger: #ff7666;
 
   /* Elevation & Gradients */
-  --uika-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-  --uika-shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.72);
+  --uika-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  --uika-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
   --uika-codename-grad: linear-gradient(180deg, #fff6df 0%, #d4af6a 55%, #8f6c32 100%);
   --uika-quote-bg: linear-gradient(90deg, rgba(123, 24, 44, 0.26) 0%, rgba(17, 12, 24, 0.65) 100%);
   --uika-btn-primary-bg: linear-gradient(135deg, #7b182c 0%, #2b1825 100%);

@@ -113,9 +113,9 @@ export const ChroniclePage: React.FC = () => {
       {/* TAB 1: Auto-Aggregated Ongoing & Upcoming Schedule */}
       {tab === 'upcoming' && (
         <div className="space-y-6">
-          <div className="ornate-card p-4 text-xs leading-relaxed sm:p-5" style={{ color: 'var(--uika-text-soft)' }}>
+          <p className="max-w-3xl text-xs leading-relaxed" style={{ color: 'var(--uika-text-muted)' }}>
             {c.upcomingIntro}
-          </div>
+          </p>
 
           {upcomingList.length === 0 ? (
             <div className="ornate-card py-12 text-center text-sm" style={{ color: 'var(--uika-text-muted)' }}>
@@ -146,33 +146,22 @@ export const ChroniclePage: React.FC = () => {
                             style={{ borderColor: isOngoing ? 'var(--uika-accent)' : undefined }}
                           >
                             <div>
-                              <div className="flex flex-wrap items-center justify-between gap-2">
-                                <div className="flex items-center gap-1.5">
+                              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]" style={{ color: 'var(--uika-text-muted)' }}>
+                                <span>
                                   <span
-                                    className="px-2 py-0.5 text-[10.5px] font-bold tracking-wider"
-                                    style={{
-                                      backgroundColor: isOngoing ? 'var(--uika-status-ok-bg)' : 'var(--uika-status-warn-bg)',
-                                      color: isOngoing ? 'var(--uika-status-ok-text)' : 'var(--uika-status-warn-text)',
-                                    }}
+                                    className="font-medium"
+                                    style={{ color: isOngoing ? 'var(--uika-accent-strong)' : 'var(--uika-text-soft)' }}
                                   >
                                     {isOngoing ? t.home.upcoming.ongoingBadge : t.home.upcoming.upcomingBadge}
                                   </span>
-                                  <span
-                                    className="border px-2 py-0.5 text-[10.5px] font-semibold"
-                                    style={{
-                                      borderColor: 'var(--uika-border-subtle)',
-                                      backgroundColor: 'var(--uika-bg-subtle)',
-                                      color: 'var(--uika-accent)',
-                                    }}
-                                  >
-                                    {upcomingKindLabel(item.kind)} · {item.badge}
-                                  </span>
-                                </div>
-                                <span className="font-mono text-xs font-semibold tabular-nums" style={{ color: 'var(--uika-accent-strong)' }}>
+                                  {' · '}
+                                  {upcomingKindLabel(item.kind)} · {item.badge}
+                                </span>
+                                <span className="font-mono tabular-nums">
                                   {item.dateDisplay}
                                 </span>
                               </div>
-                              <h3 className="mt-2.5 text-base font-bold leading-snug" style={{ color: 'var(--uika-text)' }}>
+                              <h3 className="mt-2.5 text-base font-semibold leading-snug" style={{ color: 'var(--uika-text)' }}>
                                 {pickI18n(item.title, lang)}
                               </h3>
                               <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--uika-text-soft)' }}>
@@ -219,7 +208,7 @@ export const ChroniclePage: React.FC = () => {
       {/* TAB 2: Structured Per-Concert Live Archive (0th–8th LIVE, Tours, Joint, Guest) */}
       {tab === 'lives' && (
         <div className="space-y-5">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {(
               [
                 ['all', `${c.lives.kindAll} (${LIVES_ARCHIVE.length})`],
@@ -233,11 +222,11 @@ export const ChroniclePage: React.FC = () => {
                 key={k}
                 type="button"
                 onClick={() => setLiveKind(k)}
-                className="cursor-pointer border px-3 py-1.5 text-xs font-semibold transition-colors"
+                className="cursor-pointer pb-1 text-xs transition-colors"
                 style={{
-                  borderColor: liveKind === k ? 'var(--uika-accent)' : 'var(--uika-border)',
-                  backgroundColor: liveKind === k ? 'var(--uika-accent)' : 'transparent',
-                  color: liveKind === k ? '#07050a' : 'var(--uika-text-soft)',
+                  borderBottom: liveKind === k ? '1.5px solid var(--uika-accent)' : '1.5px solid transparent',
+                  color: liveKind === k ? 'var(--uika-accent-strong)' : 'var(--uika-text-muted)',
+                  fontWeight: liveKind === k ? 600 : 400,
                 }}
               >
                 {lbl}
@@ -263,37 +252,28 @@ export const ChroniclePage: React.FC = () => {
                   }}
                 >
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span
-                          className="uika-font-en px-2 py-0.5 text-[10.5px] font-bold tracking-[0.14em]"
-                          style={{ backgroundColor: 'var(--uika-accent-soft)', color: 'var(--uika-accent-strong)' }}
-                        >
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]" style={{ color: 'var(--uika-text-muted)' }}>
+                      <span>
+                        <span className="uika-font-en font-semibold tracking-[0.1em]" style={{ color: 'var(--uika-text-soft)' }}>
                           {live.code}
                         </span>
-                        <span
-                          className="px-2 py-0.5 text-[10.5px] font-bold"
-                          style={{ backgroundColor: badge.bg, color: badge.color }}
-                        >
+                        {' · '}
+                        <span style={{ color: status !== 'past' ? 'var(--uika-accent-strong)' : 'var(--uika-text-muted)' }}>
                           {badge.label}
                         </span>
-                        <span
-                          className="border px-1.5 py-0.5 text-[10px]"
-                          style={{ borderColor: 'var(--uika-border-subtle)', color: 'var(--uika-text-muted)' }}
-                        >
-                          {liveKindLabel(live.kind)}
-                        </span>
-                      </div>
-                      <span className="font-mono text-xs font-semibold tabular-nums" style={{ color: 'var(--uika-accent-strong)' }}>
+                        {' · '}
+                        {liveKindLabel(live.kind)}
+                      </span>
+                      <span className="font-mono tabular-nums">
                         {live.dateDisplay}
                       </span>
                     </div>
 
-                    <h3 className="mt-2.5 text-base font-bold leading-snug" style={{ color: 'var(--uika-text)' }}>
+                    <h3 className="mt-2.5 text-base font-semibold leading-snug" style={{ color: 'var(--uika-text)' }}>
                       {pickI18n(live.title, lang)}
                     </h3>
-                    <div className="mt-1 text-xs" style={{ color: 'var(--uika-accent)' }}>
-                      {pickI18n(live.venue, lang)} · <span style={{ color: 'var(--uika-text-muted)' }}>{pickI18n(live.city, lang)}</span>
+                    <div className="mt-1 text-xs" style={{ color: 'var(--uika-text-muted)' }}>
+                      {pickI18n(live.venue, lang)} · {pickI18n(live.city, lang)}
                     </div>
                     <p className="mt-2.5 text-xs leading-relaxed sm:text-sm" style={{ color: 'var(--uika-text-soft)' }}>
                       {pickI18n(live.highlights, lang)}

@@ -66,7 +66,7 @@ export const Header: React.FC = () => {
               {persona === 'doloris' ? 'DOLORIS' : 'MISUMI UIKA'}
             </div>
             <div
-              className="uika-font-en hidden text-[9.5px] tracking-[0.26em] uppercase sm:block"
+              className="uika-font-en hidden text-[11px] tracking-[0.18em] uppercase sm:block"
               style={{ color: 'var(--uika-text-muted)' }}
             >
               {persona === 'doloris' ? 'AVE MUJICA · ARCHIVE' : 'STARLIGHT · CHRONICLE'}
@@ -99,7 +99,7 @@ export const Header: React.FC = () => {
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-2 text-xs transition-colors hover:border-[var(--uika-accent)] sm:h-auto sm:px-2.5 sm:py-1.5"
+            className="header-search-btn inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-2 text-xs transition-colors hover:border-[var(--uika-accent)] sm:h-auto sm:px-2.5 sm:py-1.5"
             style={{
               backgroundColor: 'var(--uika-bg-subtle)',
               borderColor: 'var(--uika-border)',
@@ -153,7 +153,7 @@ export const Header: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border lg:hidden"
+            className="header-menu-btn inline-flex h-9 w-9 cursor-pointer items-center justify-center border lg:hidden"
             style={{ borderColor: 'var(--uika-border)', color: 'var(--uika-accent)' }}
             aria-label="Toggle menu"
           >

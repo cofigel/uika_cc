@@ -11,6 +11,7 @@ import {
 } from '../../data/moenotes';
 import { useVoicePlayer } from '../../hooks/useVoicePlayer';
 import { Modal } from '../shared/Modal';
+import { MobileDensityToggle } from '../shared/MobileDensityToggle';
 import { IconSearch, IconStop, IconVolume } from '../shared/Icons';
 import { SafeImage } from '../shared/SafeImage';
 
@@ -165,7 +166,9 @@ export const GameCardsPanel: React.FC = () => {
 
       {/* Member Cards Grid */}
       {tab === 'member' && (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <MobileDensityToggle />
+          <div className="compactable-card-grid grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filteredMembers.map((card) => {
             const voiceId = `card-gacha-${card.id}`;
             const isPlaying = player.playingId === voiceId;
@@ -287,12 +290,13 @@ export const GameCardsPanel: React.FC = () => {
               </article>
             );
           })}
+          </div>
         </div>
       )}
 
       {/* Support Cards Grid */}
       {tab === 'support' && (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="compactable-card-grid grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filteredSupports.map((card) => (
             <article
               key={card.id}

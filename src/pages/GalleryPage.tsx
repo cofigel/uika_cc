@@ -14,6 +14,7 @@ import {
 import { useVoicePlayer } from '../hooks/useVoicePlayer';
 import { PageHeader } from '../components/shared/PageHeader';
 import { Modal } from '../components/shared/Modal';
+import { MobileDensityToggle } from '../components/shared/MobileDensityToggle';
 import { IconSearch, IconStop, IconVolume } from '../components/shared/Icons';
 import { SafeImage } from '../components/shared/SafeImage';
 
@@ -211,7 +212,7 @@ export const GalleryPage: React.FC = () => {
                 <h3 className="text-sm font-bold" style={{ color: 'var(--uika-text)' }}>
                   {g.switchOutfits}
                 </h3>
-                <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="gallery-outfit-grid mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {stageSprites.map((sp) => {
                     const active = sp.id === activeSprite.id;
                     return (
@@ -263,7 +264,7 @@ export const GalleryPage: React.FC = () => {
           </div>
 
           {/* Pure Illustration Grid */}
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="gallery-art-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {artworks.map((art) => (
               <button
                 key={art.id}
@@ -306,7 +307,9 @@ export const GalleryPage: React.FC = () => {
 
       {/* TAB 2: Literary Snap Diaries Reading Room */}
       {tab === 'diaries' && (
-        <div className="space-y-5">
+        <div>
+          <MobileDensityToggle />
+          <div className="compactable-card-grid grid grid-cols-1 gap-5">
           {diaryCards.map((card) => {
             const playId = `gallery-diary-${card.id}`;
             const isPlaying = player.playingId === playId;
@@ -369,6 +372,7 @@ export const GalleryPage: React.FC = () => {
               </article>
             );
           })}
+          </div>
         </div>
       )}
 
@@ -515,7 +519,7 @@ export const GalleryPage: React.FC = () => {
               <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider" style={{ color: 'var(--uika-text-muted)' }}>
                 {g.comicsTitle}
               </h2>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="gallery-art-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {moenotesExtras.comics.map((cm) => (
                   <div
                     key={cm.id}
@@ -556,7 +560,7 @@ export const GalleryPage: React.FC = () => {
             <h2 className="text-sm font-semibold uppercase tracking-wider" style={{ color: 'var(--uika-text-muted)' }}>
               {g.scenesTitle}
             </h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="gallery-art-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {moenotesExtras.backgrounds.map((bg) => (
                 <button
                   key={bg.id}

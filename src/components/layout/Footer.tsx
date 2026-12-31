@@ -46,7 +46,7 @@ export const Footer: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="uika-font-en inline-flex items-center gap-1 tracking-[0.08em] transition-opacity hover:opacity-80"
-              style={{ color: 'var(--uika-accent)' }}
+              style={{ color: 'var(--uika-accent-strong)' }}
             >
               <span>{link.label}</span>
               <IconExternal size={11} />

@@ -10,6 +10,7 @@
     color: var(--uika-text);
     font-family: var(--uika-font-serif);
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 
   body {
@@ -18,7 +19,19 @@
     background-color: var(--uika-bg);
     color: var(--uika-text);
     line-height: 1.72;
-    overflow-x: hidden;
+    overflow-x: clip;
+    line-break: strict;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -26,12 +39,23 @@
     color: #07050a;
   }
 
-  button:focus-visible,
-  a:focus-visible,
-  input:focus-visible,
-  select:focus-visible {
-    outline: 2px solid var(--uika-accent);
-    outline-offset: 2px;
+  :where(a, button, input, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--uika-accent-strong);
+    outline-offset: 3px;
+  }
+
+  :where(button):active {
+    opacity: 0.78;
+  }
+
+  time,
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type='search'] {
+    min-height: 40px;
+    text-overflow: ellipsis;
   }
 }
 
@@ -93,8 +117,8 @@ html.persona-swapping-fallback .ambient-backdrop {
 
 .ambient-backdrop.day-layer {
   background:
-    radial-gradient(circle at 50% 10%, rgba(229, 184, 105, 0.26) 0%, transparent 55%),
-    radial-gradient(circle at 85% 55%, rgba(54, 90, 150, 0.12) 0%, transparent 50%);
+    radial-gradient(circle at 50% 8%, rgba(235, 190, 104, 0.3) 0%, transparent 56%),
+    radial-gradient(circle at 82% 52%, rgba(222, 168, 74, 0.14) 0%, transparent 52%);
   opacity: 0;
 }
 
@@ -112,8 +136,12 @@ html[data-persona='uika'] .ambient-backdrop.day-layer {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 1;
-  opacity: 0.72;
+  z-index: 15;
+  opacity: 0.78;
+}
+
+html[data-persona='uika'] #moonlight-canvas {
+  opacity: 0.92;
 }
 
 /* Volumetric Stage Spotlights (Doloris) / Cathedral Sunbeams (Uika) */
@@ -199,9 +227,9 @@ html[data-persona='uika'] .ambient-backdrop.day-layer {
 .uika-card {
   position: relative;
   background-color: var(--uika-card);
-  border: 1px solid var(--uika-border);
+  border: 1px solid var(--uika-border-subtle);
   border-radius: var(--uika-radius-sm);
-  box-shadow: var(--uika-shadow), inset 0 1px 0 var(--uika-rim-light);
+  box-shadow: var(--uika-shadow);
   transition:
     border-color 0.26s var(--uika-ease),
     transform 0.28s var(--uika-ease),
@@ -209,17 +237,19 @@ html[data-persona='uika'] .ambient-backdrop.day-layer {
     background-color 0.3s var(--uika-ease);
 }
 
+/* Whisper-quiet filigree corner marks: hidden at rest to prevent visual clutter, emerging softly only on interactive hover */
 .ornate-card::before,
 .ornate-card::after {
   content: '';
   position: absolute;
-  width: 13px;
-  height: 13px;
+  width: 10px;
+  height: 10px;
   border-color: var(--uika-accent);
   border-style: solid;
   pointer-events: none;
   z-index: 2;
-  transition: width 0.28s var(--uika-ease), height 0.28s var(--uika-ease), border-color 0.26s ease;
+  opacity: 0;
+  transition: opacity 0.26s var(--uika-ease), width 0.28s var(--uika-ease), height 0.28s var(--uika-ease);
 }
 
 .ornate-card::before {
@@ -232,6 +262,11 @@ html[data-persona='uika'] .ambient-backdrop.day-layer {
   bottom: 6px;
   right: 6px;
   border-width: 0 1px 1px 0;
+}
+
+.ornate-card-interactive:hover::before,
+.ornate-card-interactive:hover::after {
+  opacity: 0.65;
 }
 
 .ornate-card:hover,
@@ -420,11 +455,42 @@ html[data-persona='doloris'] .home-hero-scrim {
 .hero-corner-bl { bottom: -4px; left: -4px; }
 .hero-corner-br { bottom: -4px; right: -4px; }
 
-/* Vitrine stage softening white-bg official goods in dark mode with warm champagne top glow */
+/* Vitrine stage softening white-bg official goods in dark mode with warm champagne top glow + subtle 4-corner gold ticks */
 .vitrine-stage {
+  position: relative;
   background:
     radial-gradient(ellipse 75% 42% at 50% 0%, var(--uika-gold-glow) 0%, transparent 72%),
     var(--uika-stage-bg);
+  transition: box-shadow 0.28s var(--uika-ease), border-color 0.26s var(--uika-ease);
+}
+
+.vitrine-stage::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  opacity: 0.55;
+  transition: inset 0.26s var(--uika-ease), opacity 0.26s var(--uika-ease);
+  --tick-g: linear-gradient(var(--uika-accent), var(--uika-accent));
+  background:
+    var(--tick-g) 0 0 / 14px 1px,
+    var(--tick-g) 0 0 / 1px 14px,
+    var(--tick-g) 100% 0 / 14px 1px,
+    var(--tick-g) 100% 0 / 1px 14px,
+    var(--tick-g) 0 100% / 14px 1px,
+    var(--tick-g) 0 100% / 1px 14px,
+    var(--tick-g) 100% 100% / 14px 1px,
+    var(--tick-g) 100% 100% / 1px 14px;
+  background-repeat: no-repeat;
+}
+
+.group:hover .vitrine-stage::after {
+  inset: 10px;
+  opacity: 1;
+}
+
+.group:hover .vitrine-stage {
+  box-shadow: 0 10px 28px var(--uika-gold-glow);
 }
 
 /* Lighter ornate card breathing variant for encyclopedia indexes & lore cards */
@@ -443,40 +509,304 @@ html[data-persona='uika'] .ornate-card-light {
   letter-spacing: 0.02em;
 }
 
+/* ==========================================================================
+   Boundless Full-Bleed Opera Proscenium Hero, Filigree CTAs & Astrolabe Directory
+   ========================================================================== */
+.opera-fullbleed-hero {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: -1.5rem;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .opera-fullbleed-hero {
+    margin-top: -2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .opera-fullbleed-hero {
+    margin-top: -3rem;
+  }
+}
+
+.opera-bg-layer {
+  position: absolute;
+  inset: -24px;
+  transform: scale(1.04);
+  transition: transform 0.35s ease-out;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.opera-fullbleed-scrim {
+  position: absolute;
+  inset: 0;
+  /* Pure Warm Sunlit Ivory & Champagne Gold Scrim (Zero distracting cold blue cast) */
+  background:
+    radial-gradient(ellipse 52% 64% at 69% 44%, rgba(255, 236, 188, 0.14) 0%, rgba(247, 244, 236, 0.56) 62%, rgba(247, 244, 236, 0.94) 100%),
+    linear-gradient(96deg, rgba(247, 244, 236, 0.96) 0%, rgba(247, 244, 236, 0.84) 37%, rgba(247, 244, 236, 0.1) 68%, rgba(247, 244, 236, 0.44) 100%),
+    linear-gradient(180deg, rgba(255, 250, 238, 0.34) 0%, transparent 18%, transparent 74%, #f7f4ec 100%);
+}
+
+html[data-persona='doloris'] .opera-fullbleed-scrim {
+  background:
+    radial-gradient(ellipse 56% 64% at 68% 44%, rgba(123, 24, 44, 0.14) 0%, rgba(7, 5, 10, 0.7) 64%, rgba(7, 5, 10, 0.96) 100%),
+    linear-gradient(90deg, rgba(7, 5, 10, 0.96) 0%, rgba(7, 5, 10, 0.82) 38%, rgba(7, 5, 10, 0.16) 72%, rgba(7, 5, 10, 0.6) 100%),
+    linear-gradient(180deg, rgba(7, 5, 10, 0.36) 0%, transparent 18%, transparent 72%, #07050a 100%);
+}
+
+/* Animated warm champagne sunlight breathing glow in Daylight mode */
+@keyframes dayAtmosphereBreathe {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(-1.5%, 1%, 0) scale(1.04);
+  }
+}
+
+.opera-day-atmosphere {
+  position: absolute;
+  inset: -4%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 460px at 70% 36%, rgba(246, 206, 118, 0.34) 0%, transparent 70%),
+    radial-gradient(circle 340px at 84% 64%, rgba(235, 180, 96, 0.22) 0%, transparent 72%);
+  animation: dayAtmosphereBreathe 7.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Soft bottom mist feather so every transparent cutout merges organically into the stage */
+.opera-char-mask {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+}
+
+/* Soft left/right PNG edge dissolve for full-bleed dark-aura cutouts (e.g. SSR 73) */
+.opera-char-feather-sides {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 13%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 13%, #000 88%, transparent 100%);
+}
+
+.opera-arch-layer,
+.opera-char-layer {
+  transition: transform 0.28s ease-out;
+  will-change: transform;
+}
+
+/* Bespoke Jewel-Filigree Theatrical Buttons matching Painterly Opera Aesthetic */
+.btn-filigree-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--uika-accent);
+  background: linear-gradient(135deg, rgba(181, 127, 42, 0.18) 0%, rgba(54, 90, 150, 0.14) 100%);
+  color: var(--uika-accent-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  box-shadow: 0 0 22px var(--uika-gold-glow), inset 0 1px 0 var(--uika-rim-light);
+  transition: transform 0.25s var(--uika-ease), background-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+html[data-persona='doloris'] .btn-filigree-primary {
+  background: linear-gradient(135deg, rgba(212, 175, 106, 0.22) 0%, rgba(123, 24, 44, 0.34) 100%);
+  color: #fff6df;
+}
+
+.btn-filigree-primary:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: var(--uika-accent-strong);
+  background: var(--uika-accent);
+  color: #07050a;
+  box-shadow: 0 8px 28px var(--uika-gold-glow);
+}
+
+.filigree-diamond {
+  font-size: 7px;
+  opacity: 0.78;
+}
+
+.btn-filigree-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--uika-border);
+  color: var(--uika-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  transition: color 0.24s ease, border-color 0.24s ease;
+}
+
+.btn-filigree-link:hover {
+  color: var(--uika-accent-strong);
+  border-color: var(--uika-accent);
+}
+
+.btn-filigree-link .filigree-link-arrow {
+  transition: transform 0.24s var(--uika-ease);
+}
+
+.btn-filigree-link:hover .filigree-link-arrow {
+  transform: translate3d(4px, 0, 0);
+}
+
+.btn-filigree-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--uika-border-subtle);
+  background: var(--uika-glass);
+  color: var(--uika-text-muted);
+  cursor: pointer;
+  transition: border-color 0.22s ease, color 0.22s ease;
+}
+
+.btn-filigree-search:hover {
+  border-color: var(--uika-accent);
+  color: var(--uika-accent-strong);
+}
+
+@keyframes slowOrbitCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slowOrbitCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.opera-ring-spin {
+  animation: slowOrbitCW 78s linear infinite;
+}
+
+.opera-ring-spin-reverse {
+  animation: slowOrbitCCW 54s linear infinite;
+}
+
+/* Ultra-slow 180s graduated compass tick ring behind Hero right cutout stage */
+.opera-stage-col {
+  isolation: isolate;
+}
+
+.opera-stage-col::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: min(100%, 520px);
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  opacity: 0.45;
+  background: repeating-conic-gradient(var(--uika-accent) 0 0.4deg, transparent 0.4deg 6deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 92%, #000 92.5% 97%, transparent 97.5%);
+  mask: radial-gradient(closest-side, transparent 92%, #000 92.5% 97%, transparent 97.5%);
+  animation: slowOrbitCW 180s linear infinite;
+}
+
+/* Expanded invisible touch hit-box for Hero stage plate dots */
+.stage-plate-dot {
+  position: relative;
+}
+
+.stage-plate-dot::after {
+  content: '';
+  position: absolute;
+  inset: -14px -4px;
+}
+
+/* Generous 40px touch height for exhibition tab bars */
+[role='tablist'] > button:not(.stage-plate-dot) {
+  min-height: 40px;
+}
+
+.celestial-star-node {
+  position: absolute;
+  z-index: 30;
+  transform: translate3d(-50%, -50%, 0);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--uika-border-subtle);
+  background-color: var(--uika-glass);
+  color: var(--uika-text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: transform 0.24s var(--uika-ease), border-color 0.24s ease, background-color 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.celestial-star-node:hover,
+.celestial-star-node.is-active {
+  transform: translate3d(-50%, -50%, 0) scale(1.07);
+  border-color: var(--uika-accent-strong);
+  background-color: var(--uika-accent);
+  color: #07050a;
+  box-shadow: 0 0 20px var(--uika-gold-glow);
+}
+
+html[data-persona='uika'] .celestial-star-node:hover,
+html[data-persona='uika'] .celestial-star-node.is-active {
+  color: #ffffff;
+}
+
+.celestial-star-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* Museum Spotlight Pedestal Vitrine */
+.vitrine-pedestal {
+  background:
+    radial-gradient(ellipse 74% 48% at 50% 6%, var(--uika-gold-glow) 0%, transparent 72%),
+    var(--uika-stage-bg);
+}
+
+/* Tactile Mini Vinyl Disc for Postcard & BGM Buttons */
+.mini-vinyl-disc {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid var(--uika-accent);
+  background:
+    radial-gradient(circle, var(--uika-accent-strong) 0 22%, #140f1d 23% 56%, var(--uika-accent-dim) 57% 66%, #140f1d 67% 100%);
+}
+
+.mini-vinyl-disc.is-spinning {
+  animation: slowOrbitCW 2.4s linear infinite;
+}
+
 @media (max-width: 640px) {
-  .home-artwork-hero {
-    height: auto;
-    min-height: 540px;
+  .celestial-star-node {
+    padding: 4px 8px;
+    gap: 4px;
   }
 
-  .home-hero-art {
-    object-position: 60% 18% !important;
-  }
-
-  .home-hero-frame {
-    inset: 8px;
-  }
-
-  .home-hero-scrim {
-    background:
-      linear-gradient(
-        0deg,
-        rgba(247, 244, 236, 0.98) 0%,
-        rgba(247, 244, 236, 0.94) 50%,
-        rgba(247, 244, 236, 0.32) 72%,
-        transparent 100%
-      );
-  }
-
-  html[data-persona='doloris'] .home-hero-scrim {
-    background:
-      linear-gradient(
-        0deg,
-        rgba(7, 5, 10, 0.98) 0%,
-        rgba(7, 5, 10, 0.94) 50%,
-        rgba(7, 5, 10, 0.35) 72%,
-        transparent 100%
-      );
+  .celestial-star-label {
+    font-size: 10px;
   }
 }
 
@@ -486,9 +816,39 @@ html[data-persona='uika'] .ornate-card-light {
   contain-intrinsic-size: 280px 390px;
 }
 
+.goods-card-item h3 {
+  min-height: 3.1em;
+}
+
+.goods-card-item h3 button {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.goods-price-value {
+  color: var(--uika-accent-strong);
+  font-weight: 600;
+}
+
 .below-fold-section {
   content-visibility: auto;
   contain-intrinsic-size: auto 640px;
+}
+
+/* Sticky Header fade-out gold hairline & Footer warm radial mist */
+body header.sticky::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--uika-accent), transparent);
+}
+
+footer {
+  background-image: radial-gradient(ellipse 60% 100% at 50% 0, var(--uika-gold-glow), transparent 70%);
 }
 
 /* Custom Antique Gold Scrollbar */
@@ -528,7 +888,8 @@ html[data-persona='uika'] .ornate-card-light {
 }
 
 .uika-codename {
-  font-family: var(--uika-font-display);
+  font-family: var(--uika-font-hero-name);
+  font-weight: 500;
   background: var(--uika-codename-grad);
   -webkit-background-clip: text;
   background-clip: text;
@@ -573,7 +934,7 @@ html[data-persona='uika'] .ornate-card-light {
 .section-roman {
   font-family: var(--uika-font-en);
   font-size: 11px;
-  letter-spacing: 0.4em;
+  letter-spacing: 0.22em;
   color: var(--uika-accent-dim);
   display: block;
   margin-bottom: 6px;
@@ -583,10 +944,22 @@ html[data-persona='uika'] .ornate-card-light {
 .section-title-en {
   font-family: var(--uika-font-display);
   font-size: clamp(24px, 3.6vw, 40px);
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   color: var(--uika-accent);
   font-weight: 400;
   line-height: 1.2;
+  text-shadow: 0 0 24px var(--uika-title-glow);
+}
+
+.section-header .section-title-en::after {
+  content: '';
+  display: block;
+  width: min(260px, 60%);
+  height: 9px;
+  margin: 8px auto 4px;
+  background:
+    radial-gradient(circle, var(--uika-accent) 0 2.4px, transparent 3px) center / 9px 9px no-repeat,
+    linear-gradient(90deg, transparent, var(--uika-accent) 40%, transparent 46% 54%, var(--uika-accent) 60%, transparent) center / 100% 1px no-repeat;
 }
 
 .section-title-jp {
@@ -745,25 +1118,25 @@ html[data-persona='uika'] .ornate-card-light {
   overflow: hidden;
 }
 
-/* Profile DL */
+/* Profile DL — Clean Editorial Key/Value Rows (Quiet Label, Crisp Value, Whisper Hairline) */
 .profile-dl {
   display: grid;
-  grid-template-columns: 112px 1fr;
-  row-gap: 10px;
-  column-gap: 14px;
+  grid-template-columns: 108px 1fr;
+  row-gap: 11px;
+  column-gap: 16px;
   font-size: 13px;
 }
 
 .profile-dl dt {
-  color: var(--uika-accent);
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  color: var(--uika-text-muted);
+  font-weight: 500;
+  letter-spacing: 0.06em;
 }
 
 .profile-dl dd {
   color: var(--uika-text);
-  border-bottom: 1px dashed var(--uika-border);
-  padding-bottom: 6px;
+  border-bottom: 1px solid var(--uika-border-subtle);
+  padding-bottom: 8px;
 }
 
 /* Animated Audio Equalizer Bars */
@@ -1200,8 +1573,8 @@ body.stage-entering-prep .persona-stage-item {
 
 .veil-caption-sub {
   font-family: var(--uika-font-en);
-  font-size: 10px;
-  letter-spacing: 0.28em;
+  font-size: 11px;
+  letter-spacing: 0.2em;
   opacity: 0.85;
 }
 
@@ -1614,37 +1987,359 @@ html[data-switch-ui='uika'] .astrolabe-fab svg {
   }
 }
 
+/* ==========================================================================
+   Multi-Viewport Responsive Polish, Mobile Bottom Bar & Compact Card Mode
+   ========================================================================== */
+
+/* Compact Laptops (1024px–1365px): keep all 6 nav items + controls on one spacious line */
+@media (min-width: 1024px) and (max-width: 1365px) {
+  header .nav-link-gothic {
+    padding-inline: 8px;
+    letter-spacing: 0.04em;
+    font-size: 11.5px;
+  }
+
+  header nav {
+    gap: 2px;
+  }
+
+  header .brand-logo .uika-font-en,
+  header kbd {
+    display: none;
+  }
+}
+
+/* Ultra-Wide Monitors (>= 1800px) */
+@media (min-width: 1800px) {
+  main {
+    max-width: 1600px;
+  }
+
+  .opera-fullbleed-hero > .grid {
+    max-width: 1600px;
+    min-height: 700px;
+  }
+}
+
+/* Mobile Landscape (short viewport height) */
+@media (orientation: landscape) and (max-height: 500px) {
+  header.sticky > div {
+    height: 48px;
+  }
+
+  .opera-fullbleed-hero > .grid {
+    grid-template-columns: 7fr 5fr;
+    min-height: 0;
+    gap: 16px;
+  }
+
+  .opera-fullbleed-hero > .grid > div {
+    grid-column: auto;
+  }
+
+  .opera-fullbleed-hero > .grid > div:last-child {
+    height: 300px;
+  }
+
+  .astrolabe-fab {
+    display: none;
+  }
+}
+
+/* Mobile Bottom Quick Navigation Bar (Native React component rendered inside App) */
+.mobile-bottom-bar {
+  display: none;
+}
+
+.mobile-density-toggle {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+
+  main {
+    padding-inline: 20px;
+    padding-block-start: 16px;
+  }
+
+  /* Hide duplicate floating persona orb on phones (header already has the pill switch) */
+  .astrolabe-fab {
+    display: none;
+  }
+
+  /* Uniform Header control proportions (36x36 buttons + 68x36 persona pill) */
+  header.sticky .header-search-btn,
+  header.sticky .header-menu-btn {
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  header.sticky .persona-switch {
+    width: 68px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  header.sticky .persona-switch-node {
+    justify-content: center;
+    padding: 0;
+  }
+
+  /* Fixed Bottom Bar */
+  .mobile-bottom-bar {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 35;
+    background: var(--uika-glass);
+    border-top: 1px solid var(--uika-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding-inline: 4px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .mobile-bottom-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 4px 2px;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.3;
+    white-space: nowrap;
+    color: var(--uika-text-muted);
+    border-top: 2px solid transparent;
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .mobile-bottom-bar a.is-active {
+    color: var(--uika-accent-strong);
+    border-top-color: var(--uika-accent);
+    background: var(--uika-accent-soft);
+    font-weight: 600;
+  }
+
+  /* Clear Back-to-Top above bottom bar */
+  .back-to-top-fab {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    right: 16px;
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Trim decorative mobile clutter so core content leads immediately */
+  main .section-roman,
+  .hero-kbd,
+  .page-header-desc {
+    display: none;
+  }
+
+  .page-header-tabs,
+  .goods-filter-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, #000 90%, transparent);
+    padding-right: 16px;
+  }
+
+  .page-header-tabs {
+    justify-content: safe center;
+    column-gap: 24px;
+  }
+
+  .goods-filter-row {
+    justify-content: flex-start;
+  }
+
+  .page-header-tabs > *,
+  .goods-filter-row > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Astrolabe mobile: crisp 44x44 circular Roman numeral medallions on orbit */
+  .celestial-star-label {
+    display: none;
+  }
+
+  .celestial-star-node {
+    width: 44px;
+    height: 44px;
+    min-width: 0;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .celestial-star-node > span:first-child {
+    font-size: 13px;
+  }
+
+  /* Two-column Goods & Home Showcase Grid on Mobile */
+  .goods-mobile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+
+  .goods-mobile-grid .vitrine-stage {
+    height: 168px;
+    padding: 10px;
+  }
+
+  .goods-mobile-grid .goods-meta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .goods-card-item h3 {
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 3.2em;
+  }
+
+  /* Gallery Outfit Selector: sleek single-row horizontal swipe */
+  .gallery-outfit-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+
+  .gallery-outfit-grid > button {
+    flex: 0 0 108px;
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .gallery-outfit-grid > button span {
+    white-space: normal;
+    line-height: 1.35;
+  }
+
+  /* Gallery Artwork & Scene Grid: 2 columns on mobile */
+  .gallery-art-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .gallery-art-grid > button > div:last-child {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 10px;
+    text-align: left;
+  }
+
+  /* Mobile Detailed / Compact Card Density Toggle */
+  .mobile-density-toggle {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .mobile-density-toggle button {
+    min-height: 34px;
+    padding: 0 14px;
+    font-size: 12px;
+    border: 1px solid var(--uika-border);
+    color: var(--uika-text-muted);
+    background: transparent;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .mobile-density-toggle button[aria-pressed='true'] {
+    border-color: var(--uika-accent);
+    color: var(--uika-accent-strong);
+    background: var(--uika-accent-soft);
+    font-weight: 600;
+  }
+
+  html.ux-compact .compactable-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  html.ux-compact .compactable-card-grid article.uika-surface > div {
+    padding: 10px;
+  }
+
+  html.ux-compact .compactable-card-grid article.uika-surface > div > div:first-child > :not(:first-child),
+  html.ux-compact .compactable-card-grid article.uika-surface > div > div:first-child > div:first-child > :not(:first-child),
+  html.ux-compact .compactable-card-grid article.uika-surface p,
+  html.ux-compact .compactable-card-grid article.uika-surface img.rounded-full {
+    display: none;
+  }
+
+  html.ux-compact .compactable-card-grid article.uika-surface > div > div:last-child {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  html.ux-compact .compactable-card-grid article.uika-surface h3 {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  main {
+    padding-inline: 14px;
+  }
+
+  header.sticky > div {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+
+  header .brand-logo .uika-font-display {
+    display: none;
+  }
+
+  .section-title-jp {
+    letter-spacing: 0.04em;
+  }
+
+  .goods-mobile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-bottom-bar {
+    display: flex;
+    overflow-x: auto;
+    justify-content: space-between;
+  }
+
+  .mobile-bottom-bar a {
+    padding-inline: 8px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .uika-fade-in,
-  .ambient-backdrop,
-  .ambient-beam,
-  .l2d-float-breath,
-  .eq-bar,
-  .brand-emblem,
-  .persona-switch-thumb,
-  .astrolabe-fab svg,
-  .btn-gothic.primary::before {
-    animation: none;
-    transition: none;
-  }
-
-  .brand-logo:hover .brand-emblem,
-  .ornate-card:hover,
-  .uika-card:hover,
-  .uika-card-interactive:hover,
-  .ornate-card-interactive:hover,
-  article.uika-surface:hover,
-  a.uika-surface:hover,
-  button.uika-surface:hover,
-  .btn-gothic.primary:hover,
-  .btn-gothic.secondary:hover,
-  .astrolabe-fab:hover,
-  .back-to-top-fab:hover {
-    transform: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 
   .cursor-light-aura {

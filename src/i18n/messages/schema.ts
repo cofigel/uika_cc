@@ -36,6 +36,8 @@ export interface UiMessages {
     serverLabel: string;
     errorFallbackDesc: string;
     retryLoad: string;
+    viewDetailed: string;
+    viewCompact: string;
   };
   footer: {
     disclaimer: string;

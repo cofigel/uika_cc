@@ -144,20 +144,20 @@ export const ProfilePage: React.FC = () => {
                 </div>
 
                 <div
-                  className="mb-5 flex items-center gap-4 border p-3.5"
-                  style={{ backgroundColor: 'var(--uika-bg-subtle)', borderColor: 'var(--uika-border)' }}
+                  className="mb-6 flex items-center gap-4 border-b pb-5"
+                  style={{ borderColor: 'var(--uika-border-subtle)' }}
                 >
                   <SafeImage
                     src={moenotesProfile.images.faceIcon}
                     alt={pickI18n(moenotesProfile.name, lang)}
-                    className="h-14 w-14 shrink-0 rounded-full border-2 object-cover object-top"
-                    style={{ borderColor: 'var(--uika-accent)' }}
+                    className="h-14 w-14 shrink-0 rounded-full border object-cover object-top"
+                    style={{ borderColor: 'var(--uika-border)' }}
                   />
                   <div className="min-w-0">
-                    <h3 className="text-base font-bold tracking-[0.12em]" style={{ color: 'var(--uika-accent-strong)' }}>
+                    <h3 className="text-base font-semibold tracking-[0.12em]" style={{ color: 'var(--uika-text)' }}>
                       {pickI18n(moenotesProfile.name, lang)}
                     </h3>
-                    <p className="mt-0.5 text-xs leading-relaxed" style={{ color: 'var(--uika-text-soft)' }}>
+                    <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--uika-text-muted)' }}>
                       {pickI18n(moenotesProfile.catchCopy, lang)}
                     </p>
                   </div>
@@ -227,17 +227,17 @@ export const ProfilePage: React.FC = () => {
                   {pickI18n(activeDossier.summary, lang)}
                 </p>
 
-                <div className="space-y-2.5">
+                <div className="divide-y" style={{ borderColor: 'var(--uika-border-subtle)' }}>
                   {activeDossier.rows.map((r) => (
                     <div
                       key={r.label.ja}
-                      className="border px-3.5 py-2.5"
-                      style={{ borderColor: 'var(--uika-border-subtle)', backgroundColor: 'var(--uika-bg-subtle)' }}
+                      className="py-3 first:pt-1 last:pb-1"
+                      style={{ borderColor: 'var(--uika-border-subtle)' }}
                     >
-                      <div className="text-[11px] font-semibold tracking-wider" style={{ color: 'var(--uika-accent)' }}>
+                      <div className="text-[11px] font-medium tracking-wider" style={{ color: 'var(--uika-text-muted)' }}>
                         {pickI18n(r.label, lang)}
                       </div>
-                      <div className="mt-0.5 text-xs leading-relaxed" style={{ color: 'var(--uika-text)' }}>
+                      <div className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--uika-text)' }}>
                         {pickI18n(r.value, lang)}
                       </div>
                     </div>
@@ -246,14 +246,14 @@ export const ProfilePage: React.FC = () => {
               </div>
 
               {currentVoice && (
-                <div className="mt-5 border-t pt-5" style={{ borderColor: 'var(--uika-border)' }}>
-                  <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-                    <span className="uika-font-en text-[11px] tracking-[0.2em] uppercase" style={{ color: 'var(--uika-accent)' }}>
+                <div className="mt-6 border-t pt-5" style={{ borderColor: 'var(--uika-border-subtle)' }}>
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <span className="uika-font-en text-[10.5px] tracking-[0.2em] uppercase" style={{ color: 'var(--uika-text-muted)' }}>
                       VOICE MONOLOGUE
                     </span>
                     <Link
                       to="/gallery?tab=voices"
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold hover:underline"
+                      className="inline-flex items-center gap-1 text-[11px] font-medium hover:underline"
                       style={{ color: 'var(--uika-accent-strong)' }}
                     >
                       {formatMessage(t.home.voices.allVoicesLink, { count: moenotesVoices.length })}
@@ -261,17 +261,17 @@ export const ProfilePage: React.FC = () => {
                     </Link>
                   </div>
 
-                  <div className="mb-3 flex flex-wrap gap-1.5">
+                  <div className="mb-3.5 flex flex-wrap gap-x-4 gap-y-1.5">
                     {featuredVoices.map((v, idx) => (
                       <button
                         key={v.id}
                         type="button"
                         onClick={() => setActiveVoiceIdx(idx)}
-                        className="cursor-pointer border px-2.5 py-1 text-[11px] transition-colors"
+                        className="cursor-pointer pb-0.5 text-[11px] transition-colors"
                         style={{
-                          borderColor: activeVoiceIdx === idx ? 'var(--uika-accent)' : 'var(--uika-border-subtle)',
-                          backgroundColor: activeVoiceIdx === idx ? 'var(--uika-accent-soft)' : 'var(--uika-bg-subtle)',
+                          borderBottom: activeVoiceIdx === idx ? '1.5px solid var(--uika-accent)' : '1.5px solid transparent',
                           color: activeVoiceIdx === idx ? 'var(--uika-accent-strong)' : 'var(--uika-text-muted)',
+                          fontWeight: activeVoiceIdx === idx ? 600 : 400,
                         }}
                       >
                         {pickI18n(v.subLabel, lang)}
@@ -280,14 +280,14 @@ export const ProfilePage: React.FC = () => {
                   </div>
 
                   <div
-                    className="border p-4"
-                    style={{ borderColor: 'var(--uika-border)', backgroundColor: 'var(--uika-bg-subtle)' }}
+                    className="border-l-2 pl-4"
+                    style={{ borderColor: 'var(--uika-accent)' }}
                   >
-                    <p className="text-sm font-semibold leading-relaxed" style={{ color: 'var(--uika-accent-strong)' }}>
+                    <p className="text-sm font-medium leading-relaxed" style={{ color: 'var(--uika-text)' }}>
                       “{currentVoice.text.ja}”
                     </p>
                     {lang !== 'ja' && currentVoice.text.ja !== pickI18n(currentVoice.text, lang) && (
-                      <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--uika-text)' }}>
+                      <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--uika-text-soft)' }}>
                         {pickI18n(currentVoice.text, lang)}
                       </p>
                     )}
@@ -298,11 +298,10 @@ export const ProfilePage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => player.play(currentVoice.id, currentVoice.audioUrl)}
-                        className="inline-flex cursor-pointer items-center gap-1.5 border px-3 py-1 text-xs font-semibold transition-colors"
+                        className="btn-filigree-search text-xs"
                         style={{
-                          borderColor: 'var(--uika-accent)',
-                          backgroundColor: player.playingId === currentVoice.id ? 'var(--uika-accent)' : 'transparent',
-                          color: player.playingId === currentVoice.id ? '#07050a' : 'var(--uika-accent-strong)',
+                          borderColor: player.playingId === currentVoice.id ? 'var(--uika-accent)' : undefined,
+                          color: player.playingId === currentVoice.id ? 'var(--uika-accent-strong)' : undefined,
                         }}
                       >
                         {player.playingId === currentVoice.id ? <IconStop size={12} /> : <IconVolume size={13} />}
@@ -331,41 +330,29 @@ export const ProfilePage: React.FC = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {UIKA_LORE_MOTIFS.map((card) => (
-                <article key={card.id} className="ornate-card ornate-card-light flex flex-col justify-between p-5 sm:p-6">
+                <article key={card.id} className="ornate-card ornate-card-light flex flex-col justify-between p-6">
                   <div>
                     <div
-                      className="uika-font-en flex items-center justify-between border-b pb-2 text-[10px] tracking-[0.22em] uppercase"
-                      style={{ color: 'var(--uika-accent)', borderColor: 'var(--uika-border-subtle)' }}
+                      className="uika-font-en flex items-center justify-between text-[10px] tracking-[0.2em] uppercase"
+                      style={{ color: 'var(--uika-text-muted)' }}
                     >
                       <span>{card.roman}</span>
                       <span>{card.latinTerm}</span>
                     </div>
-                    <h3 className="mt-3 text-sm font-bold tracking-wide" style={{ color: 'var(--uika-text)' }}>
+                    <h3 className="mt-2.5 text-base font-semibold tracking-wide" style={{ color: 'var(--uika-text)' }}>
                       {pickI18n(card.title, lang)}
                     </h3>
-                    <p className="editorial-prose mt-2 text-xs font-medium" style={{ color: 'var(--uika-accent-strong)' }}>
+                    <p className="editorial-prose mt-2.5 text-xs font-medium" style={{ color: 'var(--uika-text)' }}>
                       {pickI18n(card.summary, lang)}
                     </p>
-                    <p className="editorial-prose mt-2.5 text-xs" style={{ color: 'var(--uika-text-soft)' }}>
+                    <p className="editorial-prose mt-2 text-xs" style={{ color: 'var(--uika-text-soft)' }}>
                       {pickI18n(card.detail, lang)}
                     </p>
                   </div>
-                  <div className="mt-4 flex flex-wrap gap-1.5 border-t pt-3" style={{ borderColor: 'var(--uika-border-subtle)' }}>
-                    {card.relatedTerms.map((term) => (
-                      <span
-                        key={term}
-                        className="border px-2 py-0.5 text-[10.5px]"
-                        style={{
-                          borderColor: 'var(--uika-border-subtle)',
-                          backgroundColor: 'var(--uika-bg-subtle)',
-                          color: 'var(--uika-text-muted)',
-                        }}
-                      >
-                        {term}
-                      </span>
-                    ))}
+                  <div className="mt-5 border-t pt-3 text-[11px]" style={{ borderColor: 'var(--uika-border-subtle)', color: 'var(--uika-text-muted)' }}>
+                    {card.relatedTerms.join(' · ')}
                   </div>
                 </article>
               ))}

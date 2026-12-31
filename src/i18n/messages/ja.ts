@@ -38,6 +38,8 @@ export const ja: UiMessages = {
     serverLabel: 'サーバー',
     errorFallbackDesc: 'このフロアの読み込み中に一時的なエラーが発生しました。再読み込みするかホームへ戻ってください。',
     retryLoad: '再読み込み',
+    viewDetailed: '詳細',
+    viewCompact: 'コンパクト',
   },
   footer: {
     disclaimer: '三角初華 / ドロリス 非公式ファンアーカイブ · BanG Dream! Project / Ave Mujica 公開情報・公式リリースを参照して編纂',
